@@ -1,1 +1,1 @@
-ParentImage IN ("*/php-fpm*", "*/apache2*", "*/nginx*", "*/httpd*") Image IN ("*/sh", "*/bash", "*/dash", "*/zsh", "*/python", "*/python3", "*/perl", "*/ruby", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat", "*/socat") NOT User="*www-data*"
+ParentImage IN ("*/php-fpm*", "*/apache2*", "*/nginx*", "*/httpd*") Image IN ("*/sh", "*/bash", "*/dash", "*/zsh", "*/python", "*/python3", "*/perl", "*/ruby", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat", "*/socat")
