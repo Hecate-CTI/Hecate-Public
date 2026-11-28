@@ -1,0 +1,1 @@
+any where (process.parent.executable like~ ("*/apache2", "*/nginx", "*/php-fpm", "*/php-cgi", "*/httpd")) and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/python", "*/python3", "*/perl", "*/ruby", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat"))

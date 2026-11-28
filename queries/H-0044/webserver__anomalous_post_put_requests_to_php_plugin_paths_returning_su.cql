@@ -1,0 +1,1 @@
+"cs-method"=/^POST$/i or "cs-method"=/^PUT$/i "cs-uri-stem"=/\/wp-content\/plugins\//i or "cs-uri-stem"=/\/wp-content\/uploads\//i or "cs-uri-stem"=/\/wp-admin\/admin-ajax\.php/i "sc-status"=200 or "sc-status"=201 or "sc-status"=204 not ("cs-user-agent"=/WordPress\//i or "cs-user-agent"=/Jetpack\//i)

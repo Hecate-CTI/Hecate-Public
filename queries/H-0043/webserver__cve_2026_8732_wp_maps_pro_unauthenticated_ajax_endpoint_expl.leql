@@ -1,0 +1,1 @@
+where(http_method=/^POST$/i AND uri_path=/^.*\/wp-admin\/admin-ajax\.php$/i AND http_status=200)

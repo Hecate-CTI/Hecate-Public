@@ -1,0 +1,47 @@
+title: Web Server Process Spawning Shell or Download Utility - Possible CVE-2026-8713 Exploitation
+id: fa50f429-0ea0-459b-bde1-d632e4359f9a
+status: experimental
+description: Detects a web server or PHP process (apache2, nginx, php-fpm) spawning an interactive shell
+  or network retrieval utility (sh, bash, curl, wget). This pattern is characteristic of successful exploitation
+  of a public-facing web application vulnerability such as CVE-2026-8713 in avada_builder (T1190), where
+  the attacker achieves code execution through the web tier and immediately attempts post-exploitation
+  activity.
+references:
+- https://vulncheck.com/cve/CVE-2026-8713
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-11-28'
+tags:
+- attack.t1190
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_parent:
+    ParentImage|endswith:
+    - /apache2
+    - /nginx
+    - /php-fpm
+    - /php-fpm7
+    - /php-fpm8
+    - /php7.4-fpm
+    - /php8.1-fpm
+    - /php8.2-fpm
+  selection_child:
+    Image|endswith:
+    - /sh
+    - /bash
+    - /dash
+    - /curl
+    - /wget
+  condition: selection_parent and selection_child
+falsepositives:
+- Legitimate web application health checks or maintenance scripts that invoke shell utilities via PHP
+  exec or system calls
+- Configuration management tools such as Ansible or Chef that run through the web server process tree
+- Package managers or update scripts triggered by web application frameworks during normal operation
+level: high
+hunt_id: H-0044
+hecate_review:
+  verdict: keep
+x_hecate_replay_matched: true
+x_hecate_synthetic_holdout_status: failed

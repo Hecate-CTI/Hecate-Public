@@ -1,0 +1,1 @@
+any where (http.request.method like~ ("POST", "PUT")) and (url.path like~ ("*/wp-content/plugins/*", "*/wp-content/uploads/*", "*/wp-admin/admin-ajax.php*")) and (http.response.status_code like~ (200, 201, 204)) and (not (user_agent.original like~ ("*WordPress/*", "*Jetpack/*")))
