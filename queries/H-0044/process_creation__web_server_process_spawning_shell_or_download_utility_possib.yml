@@ -39,4 +39,5 @@ falsepositives:
 level: high
 hunt_id: H-0044
 hecate_review:
-  verdict: keep
+  verdict: park
+  note: "Generic web→shell/download; matches BAS canaries and non-Avada stacks. Do not credit as Avada-specific validation."

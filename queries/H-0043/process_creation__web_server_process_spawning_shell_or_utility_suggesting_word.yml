@@ -43,4 +43,5 @@ falsepositives:
 level: high
 hunt_id: H-0043
 hecate_review:
-  verdict: keep
+  verdict: park
+  note: "Generic web→shell; matches BAS hecate-bas-webworker-probe canaries and non-WP stacks. Do not credit as WP Maps Pro–specific validation."
