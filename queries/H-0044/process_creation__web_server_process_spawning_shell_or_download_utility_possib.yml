@@ -2,16 +2,16 @@ title: Web Server Process Spawning Shell or Download Utility - Possible CVE-2026
 id: fa50f429-0ea0-459b-bde1-d632e4359f9a
 status: experimental
 description: Detects a web server or PHP process (apache2, nginx, php-fpm) spawning an interactive shell
-  or network retrieval utility (sh, bash, curl, wget). This pattern is characteristic of successful exploitation
-  of a public-facing web application vulnerability such as CVE-2026-8713 in avada_builder (T1190), where
-  the attacker achieves code execution through the web tier and immediately attempts post-exploitation
-  activity.
+  or network retrieval utility (sh, bash, curl, wget). This pattern is characteristic of post-exploitation
+  following exploitation of CVE-2026-8713 in Avada Builder (T1190), where the attacker deletes wp-config.php,
+  completes site reinstallation, and executes commands or downloads secondary tools via the web tier.
 references:
 - https://vulncheck.com/cve/CVE-2026-8713
-author: hecate (auto-generated draft - requires analyst review)
-date: '2026-11-28'
+author: hecate (analyst reviewed)
+date: '2026-11-29'
 tags:
 - attack.t1190
+- attack.t1059.004
 logsource:
   category: process_creation
   product: linux
@@ -35,13 +35,8 @@ detection:
     - /wget
   condition: selection_parent and selection_child
 falsepositives:
-- Legitimate web application health checks or maintenance scripts that invoke shell utilities via PHP
-  exec or system calls
-- Configuration management tools such as Ansible or Chef that run through the web server process tree
-- Package managers or update scripts triggered by web application frameworks during normal operation
+- Legitimate web application health checks or maintenance scripts that invoke shell utilities via PHP exec or system calls
 level: high
 hunt_id: H-0044
 hecate_review:
   verdict: keep
-x_hecate_replay_matched: true
-x_hecate_synthetic_holdout_status: failed

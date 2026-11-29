@@ -1,0 +1,1 @@
+TargetFilename IN ("*/wp-config.php", "*/wp-config-sample.php", "*/.htaccess", "*/.user.ini") Image IN ("*/php-fpm*", "*/php-cgi*", "*/apache2*", "*/httpd*", "*/nginx*")

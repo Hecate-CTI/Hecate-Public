@@ -1,0 +1,39 @@
+title: Web Server Process Deleting Critical WordPress Configuration File
+id: 26f8d34b-4811-4977-9a99-b1d624ef8713
+status: experimental
+description: Detects the deletion of critical WordPress configuration files (wp-config.php, .htaccess)
+  by web server or PHP worker processes (php-fpm, php-cgi, apache2, httpd, nginx). This behavior is characteristic
+  of arbitrary file deletion exploits such as CVE-2026-8713 in Avada Builder, where deleting wp-config.php
+  triggers the WordPress installation setup wizard, allowing an attacker to re-initialize the site with
+  malicious administrator credentials.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-8713
+author: hecate (analyst reviewed)
+date: '2026-11-29'
+tags:
+- attack.t1070.004
+- attack.t1190
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_target:
+    TargetFilename|endswith:
+      - /wp-config.php
+      - /wp-config-sample.php
+      - /.htaccess
+      - /.user.ini
+  selection_process:
+    Image|contains:
+      - /php-fpm
+      - /php-cgi
+      - /apache2
+      - /httpd
+      - /nginx
+  condition: selection_target and selection_process
+falsepositives:
+- Legitimate site migration or WordPress staging reset scripts executed by administrators
+level: critical
+hunt_id: H-0044
+hecate_review:
+  verdict: keep

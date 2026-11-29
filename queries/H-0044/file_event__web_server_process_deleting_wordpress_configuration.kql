@@ -1,0 +1,2 @@
+DeviceFileEvents
+| where (FolderPath endswith "/wp-config.php" or FolderPath endswith "/wp-config-sample.php" or FolderPath endswith "/.htaccess" or FolderPath endswith "/.user.ini") and (InitiatingProcessFolderPath contains "/php-fpm" or InitiatingProcessFolderPath contains "/php-cgi" or InitiatingProcessFolderPath contains "/apache2" or InitiatingProcessFolderPath contains "/httpd" or InitiatingProcessFolderPath contains "/nginx")

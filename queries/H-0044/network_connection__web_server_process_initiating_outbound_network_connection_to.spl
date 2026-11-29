@@ -1,1 +1,0 @@
-Image IN ("*/apache2", "*/httpd", "*/nginx", "*/php-fpm", "*/php7.0-fpm", "*/php7.4-fpm", "*/php8.0-fpm", "*/php8.1-fpm", "*/php8.2-fpm", "*/php8.3-fpm") Initiated=true NOT (DestinationIp="127.0.0.0/8" OR DestinationIp="10.0.0.0/8" OR DestinationIp="172.16.0.0/12" OR DestinationIp="192.168.0.0/16" OR DestinationIp="::1/128")

@@ -1,0 +1,1 @@
+where((file.path=/^.*\/wp-config\.php$/i OR file.path=/^.*\/wp-config-sample\.php$/i OR file.path=/^.*\/\.htaccess$/i OR file.path=/^.*\/\.user\.ini$/i) AND (process.exe_path=/^.*\/php-fpm.*$/i OR process.exe_path=/^.*\/php-cgi.*$/i OR process.exe_path=/^.*\/apache2.*$/i OR process.exe_path=/^.*\/httpd.*$/i OR process.exe_path=/^.*\/nginx.*$/i))

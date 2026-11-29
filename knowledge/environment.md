@@ -7,7 +7,8 @@
 
 This environment profile establishes the locally verified configuration, active indices,
 sourcetypes, and field mappings for the threat hunting estate and validation lab.
-Credentials are kept in the untracked `.env`.
+Credentials for interactive CLI use are kept in the untracked `.env`. Isolated
+systemd services use `/etc/hecate/*.env` instead and ignore workspace dotenv.
 
 ## Workspace ownership and source of truth
 

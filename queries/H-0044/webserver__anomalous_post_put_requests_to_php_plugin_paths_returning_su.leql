@@ -1,1 +1,0 @@
-where((http_method=/^POST$/i OR http_method=/^PUT$/i) AND (uri_path=/^.*\/wp-content\/plugins\/.*$/i OR uri_path=/^.*\/wp-content\/uploads\/.*$/i OR uri_path=/^.*\/wp-admin\/admin-ajax\.php.*$/i) AND (http_status=200 OR http_status=201 OR http_status=204) AND NOT (cs-user-agent=/^.*WordPress\/.*$/i OR cs-user-agent=/^.*Jetpack\/.*$/i))

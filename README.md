@@ -51,6 +51,8 @@ Export `HECATE_WORKSPACE` before either CLI. Both use that workspace's `.env`;
 existing environment values win and a cwd `.env` can override workspace values.
 Installation creates no `.env` symlink or working API keys. Copy `.env.example`
 only when `.env` does not already exist, and configure only enabled features.
+Isolated systemd services ignore this file and read `/etc/hecate/*.env`; after
+rotating `TAVILY_API_KEY`, run Runner's `scripts/sync-tavily-to-services.sh`.
 
 Complete `knowledge/environment.md` with verified sources, fields, coverage and
 retention. The public profile is an **unverified template**. Adapt

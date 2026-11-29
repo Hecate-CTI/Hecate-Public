@@ -1,0 +1,1 @@
+any where (file.path like~ ("*/wp-config.php", "*/wp-config-sample.php", "*/.htaccess", "*/.user.ini")) and (process.executable like~ ("*/php-fpm*", "*/php-cgi*", "*/apache2*", "*/httpd*", "*/nginx*"))
