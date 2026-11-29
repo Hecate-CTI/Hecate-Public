@@ -1,0 +1,1 @@
+ParentImage IN ("*/nsppe*", "*/httpd*", "*/apache2*", "*/apache*", "*/lighttpd*", "*/pitboss*", "*/nsaa*") Image IN ("*/sh", "*/bash", "*/dash", "*/csh", "*/tcsh", "*/zsh", "*/curl", "*/wget", "*/fetch", "*/python", "*/python3", "*/perl", "*/nc", "*/ncat", "*/netcat")

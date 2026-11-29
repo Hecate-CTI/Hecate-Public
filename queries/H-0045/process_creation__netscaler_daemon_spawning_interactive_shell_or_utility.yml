@@ -1,0 +1,51 @@
+title: NetScaler ADC or Gateway Process Spawning Interactive Shell or Utility
+id: 8fe24cb1-9251-4091-8e99-b1d752c1e893
+status: experimental
+description: Detects core NetScaler ADC and Gateway daemons (nsppe, httpd, apache, lighttpd, pitboss, nsaa)
+  spawning interactive shells or command/download utilities (sh, bash, curl, wget, fetch, python, nc).
+  Under legitimate operation, NetScaler packet engines and web services do not fork shell interpreters.
+  This behavior indicates post-exploitation remote code execution following exploitation of CVE-2026-8451.
+references:
+- https://vulncheck.com/cve/CVE-2026-8451
+author: hecate (analyst reviewed)
+date: '2026-11-29'
+tags:
+- attack.t1059.004
+- attack.t1190
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_parent:
+    ParentImage|contains:
+      - /nsppe
+      - /httpd
+      - /apache2
+      - /apache
+      - /lighttpd
+      - /pitboss
+      - /nsaa
+  selection_child:
+    Image|endswith:
+      - /sh
+      - /bash
+      - /dash
+      - /csh
+      - /tcsh
+      - /zsh
+      - /curl
+      - /wget
+      - /fetch
+      - /python
+      - /python3
+      - /perl
+      - /nc
+      - /ncat
+      - /netcat
+  condition: selection_parent and selection_child
+falsepositives:
+- Authorized administrative troubleshooting scripts executed from interactive CLI sessions
+level: high
+hunt_id: H-0045
+hecate_review:
+  verdict: keep

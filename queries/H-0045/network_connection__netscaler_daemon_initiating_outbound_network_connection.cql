@@ -1,0 +1,1 @@
+Image=/\/nsppe$/i or Image=/\/httpd$/i or Image=/\/apache2$/i or Image=/\/apache$/i or Image=/\/lighttpd$/i or Image=/\/fetch$/i or Image=/\/curl$/i Initiated=true DestinationPort=80 or DestinationPort=443 or DestinationPort=8080 or DestinationPort=8443 or DestinationPort=4444 or DestinationPort=1337

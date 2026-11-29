@@ -1,0 +1,1 @@
+Image IN ("*/nsppe", "*/httpd", "*/apache2", "*/apache", "*/lighttpd", "*/fetch", "*/curl") Initiated=true DestinationPort IN (80, 443, 8080, 8443, 4444, 1337)
