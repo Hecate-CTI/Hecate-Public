@@ -20,21 +20,15 @@ detection:
     cs-method: POST
     cs-uri-stem|endswith: /api/v1/privileged/session
   selection_local:
-    cs-host|contains:
-    - 127.0.0.1:9191
-    - localhost:9191
+    cs-host|contains: ":9191" 
   selection_origin:
     Origin|contains: "://"
   selection_referer:
     cs-Referer|contains: "://"
   filter_same_origin:
-    Origin|contains:
-    - 127.0.0.1
-    - localhost
+    Origin|contains: ":9191" 
   filter_same_referer:
-    cs-Referer|contains:
-    - 127.0.0.1
-    - localhost
+    cs-Referer|contains: ":9191" 
   condition: selection_req and selection_local and (selection_origin or selection_referer) and not filter_same_origin and not filter_same_referer
 falsepositives:
 - Local troubleshooting tools that set an Origin header incorrectly

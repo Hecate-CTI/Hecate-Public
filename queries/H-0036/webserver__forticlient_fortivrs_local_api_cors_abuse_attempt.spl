@@ -1,0 +1,1 @@
+cs-method="POST" cs-uri-stem="*/api/v1/privileged/session" cs-host="*:9191*" (Origin="*://*" OR cs-Referer="*://*") NOT (Origin="*:9191*" OR cs-Referer="*:9191*")

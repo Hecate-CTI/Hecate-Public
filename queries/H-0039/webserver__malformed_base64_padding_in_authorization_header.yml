@@ -18,9 +18,9 @@ logsource:
   category: webserver
 detection:
   selection_auth_field:
-    cs-Authorization|re: "=[A-Za-z0-9+/]"
+    cs-Authorization|re: '=[A-Za-z0-9+\/]'
   selection_auth_alt:
-    Authorization|re: "=[A-Za-z0-9+/]"
+    Authorization|re: '=[A-Za-z0-9+\/]'
   condition: 1 of selection_auth*
 falsepositives:
 - Rare legitimate clients sending non-standard Authorization encodings
