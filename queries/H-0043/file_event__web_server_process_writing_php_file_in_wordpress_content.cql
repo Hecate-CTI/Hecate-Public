@@ -1,0 +1,1 @@
+TargetFilename=/\.php$/i or TargetFilename=/\.phtml$/i or TargetFilename=/\.php5$/i TargetFilename=/\/wp-content\/uploads\//i or TargetFilename=/\/wp-content\/plugins\//i or TargetFilename=/\/wp-content\/themes\//i Image=/\/php-fpm/i or Image=/\/php-cgi/i or Image=/\/apache2/i or Image=/\/httpd/i or Image=/\/nginx/i

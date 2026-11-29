@@ -1,1 +1,0 @@
-any where http.request.method:"POST" and url.path:"*/wp-admin/admin-ajax.php" and http.response.status_code:200

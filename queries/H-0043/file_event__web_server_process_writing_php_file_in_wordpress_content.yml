@@ -1,0 +1,42 @@
+title: Web Server Process Writing PHP File in WordPress Content Directory
+id: 9a7b21e0-32df-47ab-98e1-512c8732e001
+status: experimental
+description: Detects web server or PHP worker processes (php-fpm, php-cgi, apache2, httpd, nginx) writing
+  executable PHP files into WordPress content or upload directories (wp-content/uploads, wp-content/plugins).
+  This behavior is characteristic of webshell deployment (T1505.003) following initial compromise via
+  WordPress plugin vulnerabilities such as CVE-2026-8732.
+references:
+- https://vulncheck.com/cve/CVE-2026-8732
+author: hecate (analyst reviewed)
+date: '2026-11-29'
+tags:
+- attack.t1505.003
+- attack.t1190
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_target_ext:
+    TargetFilename|endswith:
+      - .php
+      - .phtml
+      - .php5
+  selection_target_dir:
+    TargetFilename|contains:
+      - /wp-content/uploads/
+      - /wp-content/plugins/
+      - /wp-content/themes/
+  selection_process:
+    Image|contains:
+      - /php-fpm
+      - /php-cgi
+      - /apache2
+      - /httpd
+      - /nginx
+  condition: selection_target_ext and selection_target_dir and selection_process
+falsepositives:
+- Legitimate plugin or theme installations through WordPress administration interface
+level: high
+hunt_id: H-0043
+hecate_review:
+  verdict: keep

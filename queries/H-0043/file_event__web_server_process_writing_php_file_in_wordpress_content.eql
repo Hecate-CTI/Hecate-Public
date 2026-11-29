@@ -1,0 +1,1 @@
+any where (file.path like~ ("*.php", "*.phtml", "*.php5")) and (file.path like~ ("*/wp-content/uploads/*", "*/wp-content/plugins/*", "*/wp-content/themes/*")) and (process.executable like~ ("*/php-fpm*", "*/php-cgi*", "*/apache2*", "*/httpd*", "*/nginx*"))

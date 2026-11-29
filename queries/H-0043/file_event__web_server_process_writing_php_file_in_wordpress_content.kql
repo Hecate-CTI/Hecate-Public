@@ -1,0 +1,2 @@
+DeviceFileEvents
+| where (FolderPath endswith ".php" or FolderPath endswith ".phtml" or FolderPath endswith ".php5") and (FolderPath contains "/wp-content/uploads/" or FolderPath contains "/wp-content/plugins/" or FolderPath contains "/wp-content/themes/") and (InitiatingProcessFolderPath contains "/php-fpm" or InitiatingProcessFolderPath contains "/php-cgi" or InitiatingProcessFolderPath contains "/apache2" or InitiatingProcessFolderPath contains "/httpd" or InitiatingProcessFolderPath contains "/nginx")

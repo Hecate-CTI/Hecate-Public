@@ -1,0 +1,1 @@
+where((uri_path=/^.*\/admin-ajax\.php.*$/i OR uri_path=/^.*\/wp-admin\/.*$/i) AND uri_query=/^.*wpgmp_temp_access_ajax.*$/i)

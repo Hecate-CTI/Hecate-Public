@@ -1,0 +1,1 @@
+TargetFilename IN ("*.php", "*.phtml", "*.php5") TargetFilename IN ("*/wp-content/uploads/*", "*/wp-content/plugins/*", "*/wp-content/themes/*") Image IN ("*/php-fpm*", "*/php-cgi*", "*/apache2*", "*/httpd*", "*/nginx*")

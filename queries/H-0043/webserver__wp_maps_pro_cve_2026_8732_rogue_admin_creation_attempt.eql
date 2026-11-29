@@ -1,0 +1,1 @@
+any where (url.path like~ ("*/admin-ajax.php*", "*/wp-admin/*")) and url.query:"*wpgmp_temp_access_ajax*"

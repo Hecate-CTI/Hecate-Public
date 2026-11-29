@@ -1,0 +1,30 @@
+title: WP Maps Pro CVE-2026-8732 Rogue Admin Creation Attempt
+id: 5df07a1b-e593-41bb-9271-4a46a6f18732
+status: experimental
+description: Detects HTTP requests targeting WordPress admin-ajax.php invoking the wpgmp_temp_access_ajax
+  action in WP Maps Pro (CVE-2026-8732). Attackers exploit missing capability checks to trigger vendor
+  temporary access callbacks, generating unauthorized administrator accounts and magic login URLs.
+references:
+- https://vulncheck.com/cve/CVE-2026-8732
+author: hecate (analyst reviewed)
+date: '2026-11-29'
+tags:
+- attack.t1190
+- attack.t1136.001
+logsource:
+  category: webserver
+detection:
+  selection_endpoint:
+    cs-uri-stem|contains:
+      - /admin-ajax.php
+      - /wp-admin/
+  selection_action:
+    cs-uri-query|contains:
+      - wpgmp_temp_access_ajax
+  condition: selection_endpoint and selection_action
+falsepositives:
+- Authorized administrative use of vendor temporary access features for troubleshooting
+level: critical
+hunt_id: H-0043
+hecate_review:
+  verdict: keep
