@@ -1,0 +1,1 @@
+where(uri_path=/^.*\/wp-content\/plugins\/w3-total-cache\/.*$/i AND uri_path=/^.*\.php$/i AND NOT (uri_path=/^.*\.css.*$/i OR uri_path=/^.*\.js.*$/i OR uri_path=/^.*\.png.*$/i OR uri_path=/^.*\.jpg.*$/i OR uri_path=/^.*\.gif.*$/i OR uri_path=/^.*\.woff.*$/i OR uri_path=/^.*\.svg.*$/i OR uri_path=/^.*\.ico.*$/i))

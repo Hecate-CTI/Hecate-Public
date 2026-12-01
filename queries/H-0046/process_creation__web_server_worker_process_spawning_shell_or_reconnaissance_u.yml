@@ -1,0 +1,59 @@
+title: Web Server Worker Process Spawning Shell or Reconnaissance Utility
+id: 394ab2ed-7139-47b9-b7b2-6a031db6c1ad
+status: experimental
+description: Detects a web server worker process (apache2, httpd, nginx, php-fpm, or php-cgi) spawning
+  a shell interpreter or common reconnaissance utility as a child process. This process lineage is consistent
+  with server-side code execution resulting from exploitation of a public-facing web application vulnerability
+  such as CVE-2026-9282 in the W3 Total Cache WordPress plugin (T1190), where a malicious HTTP request
+  causes the web worker to fork an unexpected interactive or scripting process under the web service user
+  identity.
+references:
+- https://vulncheck.com/cve/CVE-2026-9282
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-11-30'
+tags:
+- attack.t1190
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_parent:
+    ParentImage|endswith:
+    - /apache2
+    - /httpd
+    - /nginx
+    - /php-fpm
+    - /php-cgi
+  selection_child:
+    Image|endswith:
+    - /sh
+    - /bash
+    - /dash
+    - /zsh
+    - /python
+    - /python3
+    - /perl
+    - /curl
+    - /wget
+    - /nc
+    - /ncat
+    - /netcat
+    - /id
+    - /whoami
+    - /uname
+    - /cat
+    - /find
+    - /awk
+    - /sed
+  condition: selection_parent and selection_child
+falsepositives:
+- Legitimate administrative scripts or health-check hooks invoked by the web service user
+- Deployment automation that runs under the web server process account
+- PHP-based cron jobs or maintenance tasks that legitimately shell out to system utilities
+level: high
+hunt_id: H-0046
+hecate_review:
+  verdict: park
+  note: "Generic web→shell; matches BAS hecate-bas-webworker-probe canaries and non-WP stacks. Do not credit as W3 Total Cache–specific validation."
+x_hecate_replay_matched: true
+x_hecate_synthetic_holdout_status: failed

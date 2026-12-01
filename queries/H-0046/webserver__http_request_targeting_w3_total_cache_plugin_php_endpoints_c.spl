@@ -1,0 +1,1 @@
+"cs-uri-stem"="*/wp-content/plugins/w3-total-cache/*" "cs-uri-stem"="*.php" NOT ("cs-uri-stem" IN ("*.css*", "*.js*", "*.png*", "*.jpg*", "*.gif*", "*.woff*", "*.svg*", "*.ico*"))

@@ -1,0 +1,1 @@
+any where url.path:"*/wp-content/plugins/w3-total-cache/*" and url.path:"*.php" and (not (url.path like~ ("*.css*", "*.js*", "*.png*", "*.jpg*", "*.gif*", "*.woff*", "*.svg*", "*.ico*")))
