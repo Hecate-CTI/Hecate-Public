@@ -1,0 +1,1 @@
+"cs-uri-stem" IN ("*/vpn/*", "*/cgi/login*", "*/logon/LogonPoint*", "*/gateway/*", "*/nf/auth/*", "*/aaatm/*", "*/epa/*") "cs-cookie"="-" "sc-status" IN (500, 503, 400, 403)

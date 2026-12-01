@@ -1,0 +1,1 @@
+"cs-uri-stem"=/\/vpn\//i or "cs-uri-stem"=/\/cgi\/login/i or "cs-uri-stem"=/\/logon\/LogonPoint/i or "cs-uri-stem"=/\/gateway\//i or "cs-uri-stem"=/\/nf\/auth\//i or "cs-uri-stem"=/\/aaatm\//i or "cs-uri-stem"=/\/epa\//i "cs-cookie"=/^-$/i "sc-status"=500 or "sc-status"=503 or "sc-status"=400 or "sc-status"=403
