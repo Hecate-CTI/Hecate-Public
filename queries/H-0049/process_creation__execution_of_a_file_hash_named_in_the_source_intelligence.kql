@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where SHA256 startswith "db6d77971065aa846e97a88d7f8234ec2330977ed84e287c9337a5955c1d01ac" or MD5 startswith "d6c40b454014350b8589dd1cec322b2d" or SHA1 startswith "2e6b322e2e0fa968ba845bd35510a463599c659d"
