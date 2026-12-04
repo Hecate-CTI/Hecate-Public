@@ -1,0 +1,45 @@
+title: DNS lookup of a domain named in the source intelligence
+id: ed7b9a7d-3c37-40dd-9585-a73192171d31
+status: experimental
+description: Deterministic IOC rule built from the indicators the source intelligence published, with
+  no model involvement. Matches a DNS query for a current domain or host the source published. Indicators
+  the source marks historical are excluded.
+references:
+- https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
+author: hecate (auto-generated from source indicators - requires analyst review)
+date: '2026-12-03'
+tags: []
+logsource:
+  category: dns_query
+detection:
+  selection_exact:
+    QueryName:
+    - robot.avbliud.com
+    - fonts.tarotfree101.top
+    - fonts.chrorne.com
+  condition: 1 of selection_*
+falsepositives:
+- Security tooling or analysts resolving the indicators themselves
+level: high
+hecate_provenance:
+- value: robot.avbliud.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.tarotfree101.top
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.chrorne.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+hunt_id: H-0051
+x_hecate_replay_matched: true
+x_hecate_synthetic_holdout_status: passed

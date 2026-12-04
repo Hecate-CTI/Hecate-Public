@@ -1,0 +1,1 @@
+where((process.exe_path=/^.*\\wslc\.exe$/i OR process.exe_path=/^.*\\container\.exe$/i) AND direction=/^true$/i)

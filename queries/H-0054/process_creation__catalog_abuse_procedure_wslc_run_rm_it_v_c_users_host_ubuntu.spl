@@ -1,0 +1,1 @@
+Image="*\\wslc" CommandLine="*wslc run --rm -it -v C:\\Users:/host ubuntu:latest bash -c \"*"

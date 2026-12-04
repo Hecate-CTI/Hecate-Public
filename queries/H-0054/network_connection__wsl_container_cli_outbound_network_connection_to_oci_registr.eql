@@ -1,0 +1,1 @@
+any where (process.executable.caseless like~ ("*\\wslc.exe", "*\\container.exe")) and network.direction:"true"

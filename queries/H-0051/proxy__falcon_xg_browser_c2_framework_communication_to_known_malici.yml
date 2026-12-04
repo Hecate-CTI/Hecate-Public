@@ -1,0 +1,54 @@
+title: Falcon/XG Browser C2 Framework Communication to Known Malicious Hostnames
+id: 4fd34f59-92bb-42ca-866b-4afafb812497
+status: experimental
+description: Detects HTTP/S requests to hostnames associated with the Falcon (XG) browser-based C2 framework,
+  which operates via malicious Chrome and Firefox extensions to steal credentials, session cookies, and
+  email content. The three named C2 hostnames (robot.avbliud.com, fonts.tarotfree101.top, fonts.chrorne.com)
+  are explicitly attributed to this framework. fonts.chrorne.com is a typosquat of the legitimate fonts.chrome.com,
+  making it particularly deceptive. Matches on cs-host to avoid false positives from legitimate CDN or
+  font services.
+references:
+- https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-03'
+tags:
+- attack.t1056.001
+- attack.t1071.001
+- attack.t1189
+- attack.t1539
+logsource:
+  category: proxy
+detection:
+  selection_c2_hosts:
+    cs-host:
+    - robot.avbliud.com
+    - fonts.tarotfree101.top
+    - fonts.chrorne.com
+  condition: selection_c2_hosts
+falsepositives:
+- Extremely unlikely given these are attacker-registered domains with no legitimate use; a misconfigured
+  DNS sinkhole redirecting these domains to an internal proxy could generate benign hits
+level: high
+hecate_provenance:
+- value: robot.avbliud.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.tarotfree101.top
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.chrorne.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+hunt_id: H-0051
+hecate_review:
+  verdict: keep
+x_hecate_synthetic_holdout_status: failed

@@ -1,0 +1,1 @@
+ParentImage="*nginx*" Image IN ("*/sh", "*/bash", "*/dash", "*/zsh", "*/ksh", "*/python", "*/python3", "*/perl", "*/ruby", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat", "*/socat", "*/awk")

@@ -1,0 +1,1 @@
+Image IN ("*\\java.exe", "*\\javaw.exe") CommandLine="*JagexLauncher.jar*"

@@ -1,0 +1,1 @@
+(ObjectType In ("DNS","Url","IP")) AND (EndpointOS = "windows" AND ((SrcProcImagePath endswithCIS "\wslc.exe" OR SrcProcImagePath endswithCIS "\container.exe") AND Initiated = "true"))

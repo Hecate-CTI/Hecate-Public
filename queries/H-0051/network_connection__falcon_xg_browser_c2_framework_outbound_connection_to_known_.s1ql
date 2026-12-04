@@ -1,0 +1,1 @@
+(ObjectType In ("DNS","Url","IP")) AND (EndpointOS = "windows" AND ((Url In Contains AnyCase ("robot.avbliud.com","fonts.tarotfree101.top","fonts.chrorne.com")) OR (DnsRequest In Contains AnyCase ("robot.avbliud.com","fonts.tarotfree101.top","fonts.chrorne.com"))))

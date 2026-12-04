@@ -1,0 +1,1 @@
+any where process.executable.caseless:"*\\wslc" and process.command_line:"*wslc run --rm -it -v C:\\Users:/host ubuntu:latest bash -c \"*"

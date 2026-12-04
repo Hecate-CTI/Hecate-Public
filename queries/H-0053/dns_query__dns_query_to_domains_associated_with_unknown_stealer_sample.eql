@@ -1,0 +1,1 @@
+any where dns.question.name like~ ("api.ipify.org", "runewild.org")

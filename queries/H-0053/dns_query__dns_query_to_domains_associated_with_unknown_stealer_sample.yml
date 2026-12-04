@@ -1,0 +1,30 @@
+title: DNS Query to Domains Associated with Unknown Stealer Sample
+id: a8cc6b89-5d6d-4c6e-bc8c-25fed7c48dbd
+status: experimental
+description: Detects DNS queries to domains observed during sandbox execution of a SHA256-identified Unknown
+  Stealer sample (82596270fd1f24cdff3e28d6a9370ae3b73f4eac7585d685914fb7b644548083). The sample contacted
+  api.ipify.org for external IP discovery (T1016) and runewild.org as a likely C2 or exfiltration endpoint
+  (T1071). Presence of either query in endpoint telemetry warrants investigation.
+references:
+- https://threatfox.abuse.ch/ioc/2065054/
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-03'
+tags:
+- attack.t1016
+- attack.t1071
+logsource:
+  category: dns_query
+detection:
+  selection:
+    QueryName:
+    - api.ipify.org
+    - runewild.org
+  condition: selection
+falsepositives:
+- Legitimate applications querying api.ipify.org to determine their public IP address (common in network
+  utilities, VPN clients, and some developer tools)
+- Unrelated software that happens to resolve api.ipify.org for connectivity checks
+level: medium
+hunt_id: H-0053
+hecate_review:
+  verdict: keep

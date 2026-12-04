@@ -1,0 +1,35 @@
+title: WSL Container CLI Outbound Network Connection to OCI Registry
+id: 389c7d35-8149-4d63-b899-2b648802207a
+status: experimental
+description: Detects wslc.exe or container.exe (its byte-for-byte alias) initiating outbound network connections,
+  which is the host-side telemetry produced when the WSL container CLI pulls an OCI image from a remote
+  registry (T1105). Because child-process activity inside the resulting container is masked by the WSL
+  VM worker and invisible to Win32 EDR sensors, the outbound pull connection from wslc.exe or container.exe
+  may be the only host-visible signal of attacker-controlled image retrieval on Windows 11 hosts with
+  WSL pre-release installed.
+references:
+- https://github.com/LOLBAS-Project/LOLBAS/blob/98a39d57b0a3873d635cd5594f2dbffa83891bc3/yml/OtherMSBinaries/Wslc.yml
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-04'
+tags:
+- attack.t1105
+logsource:
+  category: network_connection
+detection:
+  selection_image:
+    Image|endswith:
+    - \wslc.exe
+    - \container.exe
+    Initiated: 'true'
+  condition: selection_image
+falsepositives:
+- Legitimate developer or DevOps use of wslc.exe to pull approved base images from public or private registries
+  on developer workstations
+- Automated CI/CD pipeline agents running on Windows 11 with WSL pre-release that invoke wslc pull as
+  part of a build workflow
+- IT administrators evaluating WSL container functionality pulling Microsoft or vendor-supplied images
+level: medium
+hunt_id: H-0054
+hecate_review:
+  verdict: keep
+x_hecate_synthetic_holdout_status: failed

@@ -1,0 +1,1 @@
+(Image="*/nginx" Initiated="true") OR (Image IN ("*/sh*", "*/bash*", "*/dash*", "*/python*", "*/python3*", "*/perl*", "*/ruby*", "*/curl*", "*/wget*", "*/nc*", "*/ncat*", "*/netcat*", "*/socat*") Initiated="true")

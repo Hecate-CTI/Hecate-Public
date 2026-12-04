@@ -1,0 +1,1 @@
+EventType = "Process Creation" AND (EndpointOS = "windows" AND (TgtProcImagePath endswithCIS "\wslc" AND TgtProcCmdLine containsCIS "wslc run --rm -it -v C:\Users:/host ubuntu:latest bash -c \""))

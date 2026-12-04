@@ -1,0 +1,1 @@
+(ObjectType In ("DNS","Url","IP")) AND (EndpointOS = "windows" AND ((Url = "robot.avbliud.com" OR DnsRequest = "robot.avbliud.com") OR (Url = "fonts.tarotfree101.top" OR DnsRequest = "fonts.tarotfree101.top") OR (Url = "fonts.chrorne.com" OR DnsRequest = "fonts.chrorne.com")))

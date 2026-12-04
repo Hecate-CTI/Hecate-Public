@@ -1,0 +1,1 @@
+ObjectType = "DNS" AND (EndpointOS = "windows" AND (DnsRequest In Contains AnyCase ("api.ipify.org","runewild.org")))

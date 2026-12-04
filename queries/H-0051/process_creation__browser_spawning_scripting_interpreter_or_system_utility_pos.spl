@@ -1,0 +1,1 @@
+ParentImage IN ("*\\chrome.exe", "*\\firefox.exe", "*\\chromium.exe", "*\\msedge.exe") Image IN ("*\\powershell.exe", "*\\pwsh.exe", "*\\cmd.exe", "*\\mshta.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\msiexec.exe", "*\\rundll32.exe")

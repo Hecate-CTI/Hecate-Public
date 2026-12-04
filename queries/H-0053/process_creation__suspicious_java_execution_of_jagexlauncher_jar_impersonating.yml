@@ -1,0 +1,35 @@
+title: Suspicious Java Execution of JagexLauncher JAR Impersonating Legitimate Launcher
+id: c6133c4b-13f2-4951-ad30-deec71453905
+status: experimental
+description: 'Detects execution of a Java process loading a JAR file named JagexLauncher.jar, observed
+  in sandbox analysis of an Unknown Stealer sample (SHA256: 82596270fd1f24cdff3e28d6a9370ae3b73f4eac7585d685914fb7b644548083).
+  The malware drops and executes this JAR, which impersonates the legitimate Jagex game launcher, while
+  performing system information discovery, security software enumeration, and contacting external infrastructure
+  for IP geolocation and C2 communication.'
+references:
+- https://threatfox.abuse.ch/ioc/2065054/
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-03'
+tags:
+- attack.t1082
+- attack.t1083
+- attack.t1564.001
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+    - \java.exe
+    - \javaw.exe
+  selection_cmdline:
+    CommandLine|contains: JagexLauncher.jar
+  condition: selection_image and selection_cmdline
+falsepositives:
+- Legitimate Jagex RuneScape launcher installations that bundle a JRE and invoke JagexLauncher.jar through
+  their own signed java.exe; analysts should verify the signing certificate and parent process of any
+  match
+level: medium
+hunt_id: H-0053
+hecate_review:
+  verdict: keep
+x_hecate_synthetic_holdout_status: failed

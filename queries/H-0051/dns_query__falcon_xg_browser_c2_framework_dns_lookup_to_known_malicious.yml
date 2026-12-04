@@ -1,0 +1,54 @@
+title: Falcon/XG Browser C2 Framework DNS Lookup to Known Malicious Hostnames
+id: 15ddc5eb-f6cc-40f4-9f11-655b75b97295
+status: experimental
+description: Detects DNS queries to hostnames associated with the Falcon (XG) browser-based C2 framework,
+  which operates via malicious Chrome and Firefox extensions to steal credentials, session cookies, and
+  email content. The three named C2 hostnames are used for command relay and data exfiltration from compromised
+  browser sessions. A match from a browser process is especially significant given the extension-sideloading
+  delivery mechanism described in the intelligence.
+references:
+- https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-03'
+tags:
+- attack.t1056.001
+- attack.t1071.001
+- attack.t1539
+logsource:
+  category: dns_query
+detection:
+  selection_domains:
+    QueryName:
+    - robot.avbliud.com
+    - fonts.tarotfree101.top
+    - fonts.chrorne.com
+  condition: selection_domains
+falsepositives:
+- Highly unlikely given the specificity of these domains; possible if an internal DNS sinkhole resolves
+  these names for blocking purposes and generates query logs
+- Security researcher sandboxes or malware analysis environments intentionally resolving these indicators
+level: high
+hecate_provenance:
+- value: robot.avbliud.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.tarotfree101.top
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.chrorne.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+hunt_id: H-0051
+hecate_review:
+  verdict: keep
+x_hecate_replay_matched: true
+x_hecate_synthetic_holdout_status: passed

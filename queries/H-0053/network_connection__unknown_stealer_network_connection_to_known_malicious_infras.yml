@@ -1,0 +1,35 @@
+title: Unknown Stealer Network Connection to Known Malicious Infrastructure
+id: c577dbe0-dbba-42c9-aeea-d62cc257e211
+status: experimental
+description: 'Detects outbound network connections to IP addresses and domains associated with an Unknown
+  Stealer sample (SHA256: 82596270fd1f24cdff3e28d6a9370ae3b73f4eac7585d685914fb7b644548083) observed in
+  sandbox execution. The malware contacted these endpoints, likely for C2 communication or IP geolocation
+  lookup as part of its reconnaissance and exfiltration activity (T1573, T1071).'
+references:
+- https://threatfox.abuse.ch/ioc/2065054/
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-03'
+tags:
+- attack.t1071
+- attack.t1573
+logsource:
+  category: network_connection
+detection:
+  selection_ip:
+    DestinationIp:
+    - 172.67.74.152
+    - 192.142.10.5
+  selection_domain:
+    DestinationHostname:
+    - api.ipify.org
+    - runewild.org
+  condition: selection_ip or selection_domain
+falsepositives:
+- Legitimate software querying api.ipify.org for external IP address discovery (common in network diagnostics
+  tools, VPN clients, and some legitimate applications)
+- 172.67.74.152 is a Cloudflare IP and may be shared with unrelated legitimate services hosted behind
+  Cloudflare CDN
+level: high
+hunt_id: H-0053
+hecate_review:
+  verdict: keep

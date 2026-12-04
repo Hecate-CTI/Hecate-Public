@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where FolderPath endswith "\\wslc" and ProcessCommandLine contains "wslc run --rm -it -v C:\\Users:/host ubuntu:latest bash -c \""

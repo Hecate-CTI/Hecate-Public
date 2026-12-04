@@ -1,0 +1,1 @@
+any where (process.executable:"*/nginx" and network.direction:"true") or ((process.executable like~ ("*/sh*", "*/bash*", "*/dash*", "*/python*", "*/python3*", "*/perl*", "*/ruby*", "*/curl*", "*/wget*", "*/nc*", "*/ncat*", "*/netcat*", "*/socat*")) and network.direction:"true")

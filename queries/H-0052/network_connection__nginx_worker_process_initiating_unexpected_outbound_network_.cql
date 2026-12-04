@@ -1,0 +1,1 @@
+(Image=/\/nginx$/i Initiated=/^true$/i) or (Image=/\/sh/i or Image=/\/bash/i or Image=/\/dash/i or Image=/\/python/i or Image=/\/python3/i or Image=/\/perl/i or Image=/\/ruby/i or Image=/\/curl/i or Image=/\/wget/i or Image=/\/nc/i or Image=/\/ncat/i or Image=/\/netcat/i or Image=/\/socat/i Initiated=/^true$/i)

@@ -1,0 +1,56 @@
+title: Falcon/XG Browser C2 Framework Outbound Connection to Known Malicious Hostnames
+id: 280d24ff-65f1-4b45-9dfe-fb7c71d57585
+status: experimental
+description: Detects outbound network connections to hostnames associated with the Falcon/XG JavaScript
+  C2 framework (also known as XG or Xiàng Gē). These hostnames are used by malicious browser extensions
+  to relay operator commands and exfiltrate credentials, session cookies, and email content from authenticated
+  browser sessions. The three hostnames are named indicators from threat intelligence and have no known
+  legitimate purpose.
+references:
+- https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-03'
+tags:
+- attack.t1041
+- attack.t1071.001
+- attack.t1189
+- attack.t1567.002
+- attack.t1573.001
+logsource:
+  category: network_connection
+detection:
+  selection_hosts:
+    DestinationHostname:
+    - robot.avbliud.com
+    - fonts.tarotfree101.top
+    - fonts.chrorne.com
+  condition: selection_hosts
+falsepositives:
+- No legitimate services are known to use these hostnames; fonts.chrorne.com is a typosquat of chrome.com
+  with no legitimate use; robot.avbliud.com and fonts.tarotfree101.top have no known legitimate purpose;
+  false positives are considered extremely unlikely
+level: high
+hecate_provenance:
+- value: robot.avbliud.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.tarotfree101.top
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+- value: fonts.chrorne.com
+  type: hostname
+  role: c2
+  status: unknown
+  confidence: unknown
+  source: cti
+hunt_id: H-0051
+hecate_review:
+  verdict: keep
+x_hecate_replay_matched: true
+x_hecate_synthetic_holdout_status: failed

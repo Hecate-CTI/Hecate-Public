@@ -1,0 +1,27 @@
+title: Suspicious Temporary File Creation Matching Unknown Stealer Artifact
+id: 60042d85-673a-4a9a-b1e0-5f9530ec8636
+status: experimental
+description: 'Detects creation of a file matching the naming pattern of a dropped temporary file observed
+  during sandbox execution of a sample (sha256: 82596270fd1f24cdff3e28d6a9370ae3b73f4eac7585d685914fb7b644548083)
+  attributed to Unknown Stealer. The file fcinfo7532418622040756561.tmp was dropped during sandbox analysis
+  and may indicate stealer activity on disk.'
+references:
+- https://threatfox.abuse.ch/ioc/2065054/
+author: hecate (auto-generated draft - requires analyst review)
+date: '2026-12-03'
+tags:
+- attack.t1083
+- attack.t1564.001
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith: fcinfo7532418622040756561.tmp
+  condition: selection
+falsepositives:
+- Legitimate software that generates temporary files with numeric suffixes in a similar pattern, though
+  the exact filename match makes false positives unlikely
+level: high
+hunt_id: H-0053
+hecate_review:
+  verdict: keep

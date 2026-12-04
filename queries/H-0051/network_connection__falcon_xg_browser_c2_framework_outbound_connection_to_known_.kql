@@ -1,0 +1,2 @@
+DeviceNetworkEvents
+| where RemoteUrl in~ ("robot.avbliud.com", "fonts.tarotfree101.top", "fonts.chrorne.com")

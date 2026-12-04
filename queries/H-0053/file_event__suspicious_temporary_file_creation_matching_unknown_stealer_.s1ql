@@ -1,0 +1,1 @@
+ObjectType = "File" AND (EndpointOS = "windows" AND TgtFilePath endswithCIS "fcinfo7532418622040756561.tmp")

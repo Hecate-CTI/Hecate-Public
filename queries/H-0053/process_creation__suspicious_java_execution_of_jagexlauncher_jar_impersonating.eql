@@ -1,0 +1,1 @@
+any where (process.executable.caseless like~ ("*\\java.exe", "*\\javaw.exe")) and process.command_line:"*JagexLauncher.jar*"
