@@ -17,6 +17,7 @@ secrets/
 .hunt_id.lock
 .research_id_counter
 .research_id.lock
+.*.lock
 *.sqlite
 *.sqlite3
 *.sqlite-journal
