@@ -1,1 +1,1 @@
-"cs-uri-stem"="/jsonapi/*" "cs-uri-query" IN ("*filter[*", "*filter%5B*", "*filter%5b*")
+"cs-uri-stem"="*/jsonapi/*" ("cs-uri-query" IN ("*filter[*", "*filter%5B*", "*filter%5b*")) ("cs-uri-query" IN ("*'*", "*%27*", "*--*", "*/*", "*pg_sleep*", "*union*", "*select*", "*chr(*", "*copy *", "*program *"))

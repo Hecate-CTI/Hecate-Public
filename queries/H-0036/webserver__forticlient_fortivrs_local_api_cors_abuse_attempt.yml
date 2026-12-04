@@ -1,16 +1,12 @@
 title: Cross-Origin POST to FortiVRS Local Privileged Session API
 id: 82aa498b-a7b0-471d-b4e7-95d8d21a58d7
 status: experimental
-description: Detects POST /api/v1/privileged/session against the FortiVRS local API
-  (127.0.0.1/localhost:9191) when an Origin/Referer indicates a cross-site browser
-  caller. This is the CORS abuse shape for CVE-2026-121529; same-origin or non-browser
-  management clients should be filtered. Map Origin/Referer field names to your proxy
-  or browser telemetry at deploy time.
+description: Detects POST /api/v1/privileged/session against the FortiVRS local API (127.0.0.1/localhost:9191) when an Origin/Referer indicates a cross-site browser caller. This is the CORS abuse shape for CVE-2026-121529; same-origin or non-browser management clients should be filtered. Map Origin/Referer field names to your proxy or browser telemetry at deploy time.
 references:
 - https://github.com/tc4dy/CVE-2026-121529-Toolkit
 author: hecate (portfolio triage)
-date: "2026-11-14"
-modified: "2026-11-26"
+date: '2026-11-14'
+modified: '2026-11-26'
 tags:
 - attack.t1190
 logsource:
@@ -20,16 +16,18 @@ detection:
     cs-method: POST
     cs-uri-stem|endswith: /api/v1/privileged/session
   selection_local:
-    cs-host|contains: ":9191" 
+    cs-host|contains: :9191
   selection_origin:
-    Origin|contains: "://"
+    Origin|contains: ://
+  selection_origin_null:
+    Origin: 'null'
   selection_referer:
-    cs-Referer|contains: "://"
+    cs-Referer|contains: ://
   filter_same_origin:
-    Origin|contains: ":9191" 
+    Origin|re: ^https?://(?:127\.0\.0\.1|localhost):9191(?:/|$)
   filter_same_referer:
-    cs-Referer|contains: ":9191" 
-  condition: selection_req and selection_local and (selection_origin or selection_referer) and not filter_same_origin and not filter_same_referer
+    cs-Referer|re: ^https?://(?:127\.0\.0\.1|localhost):9191(?:/|$)
+  condition: selection_req and selection_local and (selection_origin or selection_origin_null or selection_referer) and not filter_same_origin and not filter_same_referer
 falsepositives:
 - Local troubleshooting tools that set an Origin header incorrectly
 - Browser extensions probing localhost APIs

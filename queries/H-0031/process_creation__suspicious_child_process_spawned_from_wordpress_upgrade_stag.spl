@@ -1,1 +1,1 @@
-Image="*/wp-content/upgrade/*"
+(ParentImage IN ("*/php-fpm*", "*/php-cgi*", "*/apache2*", "*/httpd*")) (Image IN ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget")) OR CommandLine="*/wp-content/upgrade/*"

@@ -1,1 +1,1 @@
-where(http_method=/^POST$/i AND uri_path=/^\/api\/v1\/privileged\/session$/i)
+where(http_method=/^POST$/i AND uri_path=/^.*\/api\/v1\/privileged\/session$/i AND cs-host=/^.*:9191.*$/i AND (Origin=/^.*:\/\/.*$/i OR Origin=/^null$/i OR cs-Referer=/^.*:\/\/.*$/i) AND NOT Origin=/^https?:\/\/(?:127\\.0\\.0\\.1|localhost):9191(?:\/|$)/i AND NOT cs-Referer=/^https?:\/\/(?:127\\.0\\.0\\.1|localhost):9191(?:\/|$)/i)

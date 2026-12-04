@@ -1,0 +1,2 @@
+DeviceFileEvents
+| where FolderPath contains "/Library/Application Support/Google/Chrome/External Extensions/" or FolderPath contains "/Library/Application Support/Google/Chrome/NativeMessagingHosts/" or FolderPath contains "/Library/Application Support/Firefox/Extensions/"

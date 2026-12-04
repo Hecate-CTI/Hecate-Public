@@ -1,1 +1,0 @@
-DestinationIp IN ("172.67.74.152", "192.142.10.5") OR DestinationHostname IN ("api.ipify.org", "runewild.org")

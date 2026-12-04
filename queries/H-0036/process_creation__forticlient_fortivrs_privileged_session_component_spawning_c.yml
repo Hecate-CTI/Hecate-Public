@@ -1,15 +1,12 @@
 title: FortiVRS Spawning Script Interpreter or LOLBIN After Privileged Session Abuse
 id: 0682b89f-ea69-4abb-8a79-0e7b81c9c8c4
 status: experimental
-description: Detects FortiVRS.exe (FortiPAM privileged session component) spawning a
-  script interpreter or common living-off-the-land binary. Tuned for CVE-2026-121529
-  CORS/local-API abuse rather than any child of FortiVRS. Correlate with cross-origin
-  POSTs to the local privileged-session API on 127.0.0.1:9191.
+description: Detects FortiVRS.exe (FortiPAM privileged session component) spawning a script interpreter or common living-off-the-land binary. Tuned for CVE-2026-121529 CORS/local-API abuse rather than any child of FortiVRS. Correlate with cross-origin POSTs to the local privileged-session API on 127.0.0.1:9191.
 references:
 - https://github.com/tc4dy/CVE-2026-121529-Toolkit
 author: hecate (portfolio triage)
-date: "2026-11-14"
-modified: "2026-11-26"
+date: '2026-11-14'
+modified: '2026-11-26'
 tags:
 - attack.t1059.001
 - attack.t1059.003
@@ -34,6 +31,10 @@ detection:
     - \bitsadmin.exe
     - \rundll32.exe
     - \regsvr32.exe
+    - \python.exe
+    - \python3.exe
+    - \python.exe
+    - \python3.exe
   condition: selection_parent and selection_child
 falsepositives:
 - Rare FortiClient maintenance that legitimately shells out (validate publisher and command line)

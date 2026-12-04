@@ -1,1 +1,1 @@
-ParentImage="*/node" ParentCommandLine="*node-red*" Image IN ("*/bin/sh", "*/bin/dash", "*/bin/bash", "*/usr/bin/sh", "*/usr/bin/bash") CommandLine="* -c *"
+(ParentImage IN ("*/node", "*/nodejs")) ParentCommandLine="*node-red*" (Image IN ("*/sh", "*/bash", "*/dash", "*/ash", "*/zsh", "*/busybox", "*/curl", "*/wget", "*/python3", "*/nc"))

@@ -1,1 +1,1 @@
-Image="*\\wslc" CommandLine="*wslc run --rm -it -v C:\\Users:/host ubuntu:latest bash -c \"*"
+(Image IN ("*\\wslc.exe", "*\\container.exe")) (CommandLine IN ("* run *", "* exec *")) (CommandLine IN ("*-v *", "*--volume*", "*bash*", "*sh -c*"))

@@ -1,11 +1,7 @@
 title: Unauthenticated HTTP Requests to NetScaler Gateway and AAA URI Paths with Error Responses
 id: cf80f42e-a5fb-48c9-b645-594d009ae045
 status: experimental
-description: Detects unauthenticated HTTP requests targeting NetScaler ADC and NetScaler Gateway authentication
-  and virtual server URI paths that result in server error or access denial responses, consistent with
-  exploitation attempts of CVE-2026-8452. Attackers probe or exploit these endpoints without supplying
-  session cookies, and 5xx or 4xx responses may indicate active exploitation or denial-of-service attempts
-  against internet-facing NetScaler appliances.
+description: Detects unauthenticated HTTP requests targeting NetScaler ADC and NetScaler Gateway authentication and virtual server URI paths that result in server error or access denial responses, consistent with exploitation attempts of CVE-2026-8452. Attackers probe or exploit these endpoints without supplying session cookies, and 5xx or 4xx responses may indicate active exploitation or denial-of-service attempts against internet-facing NetScaler appliances.
 references:
 - https://vulncheck.com/cve/CVE-2026-8452
 author: hecate (auto-generated draft - requires analyst review)
@@ -24,18 +20,13 @@ detection:
     - /nf/auth/
     - /aaatm/
     - /epa/
-  selection_no_cookie:
-    cs-cookie: '-'
-  selection_error_response:
+  selection_status:
     sc-status:
     - 500
     - 503
-    - 400
-    - 403
-  condition: selection_uri and selection_no_cookie and selection_error_response
+  condition: selection_uri and selection_status
 falsepositives:
-- Legitimate unauthenticated users accessing login pages for the first time before a session cookie is
-  issued
+- Legitimate unauthenticated users accessing login pages for the first time before a session cookie is issued
 - Vulnerability scanners and web crawlers probing known application paths
 - Load balancer health checks that do not supply cookies and receive expected error responses
 level: medium

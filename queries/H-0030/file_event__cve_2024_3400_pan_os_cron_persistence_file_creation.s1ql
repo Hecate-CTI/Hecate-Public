@@ -1,1 +1,1 @@
-ObjectType = "File" AND (EndpointOS = "linux" AND TgtFilePath startswithCIS "/etc/cron.d/")
+ObjectType = "File" AND (EndpointOS = "linux" AND (TgtFilePath startswithCIS "/etc/cron.d/" OR TgtFilePath startswithCIS "/var/spool/cron/" OR TgtFilePath startswithCIS "/var/appweb/sslvpndocs/"))

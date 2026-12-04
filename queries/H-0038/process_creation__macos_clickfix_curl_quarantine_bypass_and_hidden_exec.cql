@@ -1,0 +1,1 @@
+event_platform=/^Mac$/i (ImageFileName=/\/curl$/i CommandLine=/\/tmp\/\./i or CommandLine=/-o \./i) or (ImageFileName=/\/xattr$/i CommandLine=/com\.apple\.quarantine/i) or (ImageFileName=/\/sh$/i or ImageFileName=/\/bash$/i or ImageFileName=/\/zsh$/i or ImageFileName=/\/osascript$/i CommandLine=/\/tmp\/\./i or CommandLine=/\/Users\/Shared\/\./i)

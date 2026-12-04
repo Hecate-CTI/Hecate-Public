@@ -1,0 +1,1 @@
+any where url.path:"*/SOGo/*" and (url.query like~ ("*<svg*", "*%3Csvg*", "*onrepeat*", "*onload=*", "*onerror=*", "*javascript:*"))

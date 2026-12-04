@@ -1,1 +1,1 @@
-any where (url.path like~ ("*/salt/*", "*/key/*", "*/minion/*")) and (url.query like~ ("*;*", "*|*", "*`*", "*$(*", "*${*", "*&&*", "*||*"))
+any where (url.path like~ ("*/salt/*", "*/salt/key*", "*/minion/*")) and (url.query like~ ("*;*", "*|*", "*`*", "*$(*", "*${*", "*&&*", "*||*", "*%3b*", "*%3B*", "*%7c*", "*%7C*", "*%60*", "*%24(*", "*%26%26*"))

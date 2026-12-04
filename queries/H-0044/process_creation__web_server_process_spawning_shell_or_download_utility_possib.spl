@@ -1,1 +1,1 @@
-ParentImage IN ("*/apache2", "*/nginx", "*/php-fpm", "*/php-fpm7", "*/php-fpm8", "*/php7.4-fpm", "*/php8.1-fpm", "*/php8.2-fpm") Image IN ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget")
+(ParentImage IN ("*/apache2*", "*/nginx*", "*/php-fpm*", "*/php-cgi*", "*/httpd*")) (Image IN ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget"))

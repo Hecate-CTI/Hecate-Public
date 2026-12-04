@@ -1,11 +1,7 @@
 title: Suspicious Process Spawned by NGINX Worker Process
 id: 9aefd811-7ca3-4385-9f4f-e52750183604
 status: experimental
-description: Detects shell interpreters, scripting runtimes, or network utility binaries spawned as child
-  processes of an NGINX worker process. Successful exploitation of critical HTTP/2 vulnerabilities (CVE-2026-123633,
-  CVE-2026-123007) in NGINX would result in remote code execution under the NGINX worker account, typically
-  manifesting as an unexpected child process. This rule hunts for that post-exploitation foothold behaviour
-  on Linux web servers.
+description: Detects shell interpreters, scripting runtimes, or network utility binaries spawned as child processes of an NGINX worker process. Successful exploitation of critical HTTP/2 vulnerabilities (CVE-2026-123633, CVE-2026-123007) in NGINX would result in remote code execution under the NGINX worker account, typically manifesting as an unexpected child process. This rule hunts for that post-exploitation foothold behaviour on Linux web servers.
 references:
 - https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities
 author: hecate (auto-generated draft - requires analyst review)
@@ -17,7 +13,7 @@ logsource:
   product: linux
 detection:
   selection_parent:
-    ParentImage|contains: nginx
+    ParentImage|endswith: /nginx
   selection_child:
     Image|endswith:
     - /sh
@@ -36,10 +32,12 @@ detection:
     - /netcat
     - /socat
     - /awk
+    - /busybox
+    - /openssl
+    - /base64
   condition: selection_parent and selection_child
 falsepositives:
-- Custom NGINX modules or health-check scripts that legitimately invoke shell utilities as part of application
-  logic
+- Custom NGINX modules or health-check scripts that legitimately invoke shell utilities as part of application logic
 - Configuration management or deployment automation running under the NGINX worker account during provisioning
 - Monitoring agents that fork from the NGINX process tree on some Linux distributions
 level: high

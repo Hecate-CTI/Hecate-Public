@@ -1,1 +1,1 @@
-Image=/\\FortiVRS\.exe$/i TargetFilename=/\.exe$/i or TargetFilename=/\.dll$/i or TargetFilename=/\.bat$/i or TargetFilename=/\.ps1$/i or TargetFilename=/\.vbs$/i or TargetFilename=/\.cmd$/i
+Image=/\\FortiVRS\.exe$/i TargetFilename=/\.exe$/i or TargetFilename=/\.dll$/i or TargetFilename=/\.bat$/i or TargetFilename=/\.ps1$/i or TargetFilename=/\.vbs$/i or TargetFilename=/\.cmd$/i or TargetFilename=/\.js$/i or TargetFilename=/\.jse$/i or TargetFilename=/\.py$/i or TargetFilename=/\.hta$/i or TargetFilename=/\.msi$/i

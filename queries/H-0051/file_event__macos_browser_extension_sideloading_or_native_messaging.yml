@@ -1,0 +1,26 @@
+title: macOS Browser Extension or NativeMessagingHosts Creation Outside Official Store
+id: b1f23c4d-5e6f-4789-9abc-def012345678
+status: experimental
+description: Detects creation of unpacked browser extensions or NativeMessagingHosts manifests on macOS endpoints consistent with Falcon/XG extension sideloading.
+references:
+- https://unit42.paloaltonetworks.com/
+author: hecate (detection engineering review)
+date: '2026-12-04'
+tags:
+- attack.t1176
+logsource:
+  category: file_event
+  product: macos
+detection:
+  selection_path:
+    TargetFilename|contains:
+    - /Library/Application Support/Google/Chrome/External Extensions/
+    - /Library/Application Support/Google/Chrome/NativeMessagingHosts/
+    - /Library/Application Support/Firefox/Extensions/
+  condition: selection_path
+falsepositives:
+- IT-managed browser extension deployments and approved password-manager native helpers
+level: medium
+hunt_id: H-0051
+hecate_review:
+  verdict: keep

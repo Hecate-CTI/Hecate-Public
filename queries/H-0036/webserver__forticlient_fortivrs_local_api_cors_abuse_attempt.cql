@@ -1,1 +1,1 @@
-"cs-method"=/^POST$/i "cs-uri-stem"=/^\/api\/v1\/privileged\/session$/i
+"cs-method"=/^POST$/i "cs-uri-stem"=/\/api\/v1\/privileged\/session$/i "cs-host"=/:9191/i Origin=/:\/\//i or Origin=/^null$/i or "cs-Referer"=/:\/\//i not Origin=/^https?://(?:127\.0\.0\.1|localhost):9191(?:/|$)/ not "cs-Referer"=/^https?://(?:127\.0\.0\.1|localhost):9191(?:/|$)/

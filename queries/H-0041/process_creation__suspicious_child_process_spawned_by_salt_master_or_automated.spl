@@ -1,1 +1,1 @@
-ParentImage IN ("*salt-master*", "*AutomatedProvisioner*") Image IN ("*/id", "*/curl", "*/wget", "*/bash", "*/sh")
+(ParentImage IN ("*salt-master*", "*AutomatedProvisioner*") OR ParentImage="*/python*" (ParentCommandLine IN ("*salt-master*", "*AutomatedProvisioner*"))) (Image IN ("*/id", "*/curl", "*/wget", "*/bash", "*/sh", "*/dash", "*/zsh", "*/python3", "*/nc", "*/ncat", "*/socat", "*/whoami", "*/uname"))

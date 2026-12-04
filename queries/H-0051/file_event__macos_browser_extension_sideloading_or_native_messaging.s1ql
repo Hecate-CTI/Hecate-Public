@@ -1,0 +1,1 @@
+ObjectType = "File" AND (EndpointOS = "osx" AND (TgtFilePath containsCIS "/Library/Application Support/Google/Chrome/External Extensions/" OR TgtFilePath containsCIS "/Library/Application Support/Google/Chrome/NativeMessagingHosts/" OR TgtFilePath containsCIS "/Library/Application Support/Firefox/Extensions/"))

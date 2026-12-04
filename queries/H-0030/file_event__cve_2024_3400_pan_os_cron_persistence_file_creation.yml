@@ -1,22 +1,25 @@
 title: CVE-2024-3400 PAN-OS Cron Persistence File Creation
 id: 49e72e3a-1552-4930-90b3-f68bd6d0ac73
 status: experimental
-description: Detects file creation or modification in /etc/cron.d/ directory on PAN-OS appliances, consistent
-  with CVE-2024-3400 exploitation establishing cron-based persistence after command injection via GlobalProtect
-  gateway. Attackers write malicious cron schedules to regularly download secondary payloads or maintain
-  backdoor access.
+description: Detects file creation or modification in /etc/cron.d/ directory on PAN-OS appliances, consistent with CVE-2024-3400 exploitation establishing cron-based persistence after command injection via GlobalProtect gateway. Attackers write malicious cron schedules to regularly download secondary payloads or maintain backdoor access.
 references:
 - https://security.paloaltonetworks.com/CVE-2024-3400
 author: hecate (auto-generated draft - requires analyst review)
 date: '2026-11-09'
 tags:
+- attack.t1053.003
 - attack.t1105
+- attack.t1190
 logsource:
   category: file_event
+  product: linux
 detection:
-  selection:
-    TargetFilename|startswith: /etc/cron.d/
-  condition: selection
+  selection_cron_or_staging:
+    TargetFilename|startswith:
+    - /etc/cron.d/
+    - /var/spool/cron/
+    - /var/appweb/sslvpndocs/
+  condition: selection_cron_or_staging
 falsepositives:
 - Legitimate PAN-OS system updates or administrative cron job configuration
 - Authorized maintenance scripts deployed by network administrators

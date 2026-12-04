@@ -1,1 +1,1 @@
-"cs-uri-stem"="*/ssl-vpn/hipreport.esp" "cs-cookie" IN ("*`*", "*$(*", "*;wget*", "*;curl*", "*|sh*", "*|bash*", "*&&*", "*;echo*")
+"cs-method"="POST" "cs-uri-stem"="*/ssl-vpn/hipreport.esp*" ("cs-cookie" IN ("*`*", "*$(*", "*${*", "*;*", "*|*", "*&&*", "*||*", "*../*", "*%3b*", "*%3B*", "*%60*", "*%24(*"))

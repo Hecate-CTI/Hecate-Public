@@ -1,1 +1,1 @@
-ParentImage IN ("*/apache2", "*/httpd", "*/nginx", "*/php-fpm", "*/php-cgi") Image IN ("*/sh", "*/bash", "*/dash", "*/zsh", "*/python", "*/python3", "*/perl", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat", "*/id", "*/whoami", "*/uname", "*/cat", "*/find", "*/awk", "*/sed")
+(ParentImage IN ("*/apache2*", "*/httpd*", "*/nginx*", "*/php-fpm*", "*/php-cgi*")) (Image IN ("*/sh", "*/bash", "*/dash", "*/zsh", "*/python", "*/python3", "*/perl", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat", "*/id", "*/whoami", "*/uname", "*/cat", "*/find", "*/awk", "*/sed"))

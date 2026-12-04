@@ -1,1 +1,1 @@
-"cs-uri-stem"=/\/ssl-vpn\/hipreport\.esp$/i "cs-cookie"=/`/i or "cs-cookie"=/\$\(/i or "cs-cookie"=/;wget/i or "cs-cookie"=/;curl/i or "cs-cookie"=/\|sh/i or "cs-cookie"=/\|bash/i or "cs-cookie"=/&&/i or "cs-cookie"=/;echo/i
+"cs-method"=/^POST$/i "cs-uri-stem"=/\/ssl-vpn\/hipreport\.esp/i "cs-cookie"=/`/i or "cs-cookie"=/\$\(/i or "cs-cookie"=/\$\{/i or "cs-cookie"=/;/i or "cs-cookie"=/\|/i or "cs-cookie"=/&&/i or "cs-cookie"=/\|\|/i or "cs-cookie"=/\.\.\//i or "cs-cookie"=/%3b/i or "cs-cookie"=/%3B/i or "cs-cookie"=/%60/i or "cs-cookie"=/%24\(/i

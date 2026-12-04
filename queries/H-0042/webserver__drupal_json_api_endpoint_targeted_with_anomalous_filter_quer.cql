@@ -1,1 +1,1 @@
-"cs-uri-stem"=/^\/jsonapi\//i "cs-uri-query"=/filter\[/i or "cs-uri-query"=/filter%5B/i or "cs-uri-query"=/filter%5b/i
+"cs-uri-stem"=/\/jsonapi\//i "cs-uri-query"=/filter\[/i or "cs-uri-query"=/filter%5B/i or "cs-uri-query"=/filter%5b/i "cs-uri-query"=/'/i or "cs-uri-query"=/%27/i or "cs-uri-query"=/--/i or "cs-uri-query"=/\//i or "cs-uri-query"=/pg_sleep/i or "cs-uri-query"=/union/i or "cs-uri-query"=/select/i or "cs-uri-query"=/chr\(/i or "cs-uri-query"=/copy /i or "cs-uri-query"=/program /i

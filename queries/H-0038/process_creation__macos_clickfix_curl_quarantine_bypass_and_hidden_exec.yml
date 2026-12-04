@@ -1,0 +1,40 @@
+title: macOS ClickFix Behavioral Curl Staging, Quarantine Removal, or Hidden /tmp Execution
+id: e4d12f0c-9a3b-4c5e-8d1a-3b9f7e12c042
+status: experimental
+description: 'Detects behavioral macOS ClickFix loader patterns independent of specific C2 IPs: curl downloading hidden dotfiles into /tmp, xattr stripping com.apple.quarantine, or shells/osascript executing hidden files in /tmp or /Users caches.'
+references:
+- https://www.huntress.com/blog/mac-crypto-draining-malware
+author: hecate (detection engineering review)
+date: '2026-12-04'
+tags:
+- attack.t1105
+- attack.t1204.004
+- attack.t1553.001
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_curl_hidden:
+    Image|endswith: /curl
+    CommandLine|contains:
+    - /tmp/.
+    - -o .
+  selection_xattr:
+    Image|endswith: /xattr
+    CommandLine|contains: com.apple.quarantine
+  selection_hidden_exec:
+    Image|endswith:
+    - /sh
+    - /bash
+    - /zsh
+    - /osascript
+    CommandLine|contains:
+    - /tmp/.
+    - /Users/Shared/.
+  condition: 1 of selection_*
+falsepositives:
+- Developer installer scripts temporarily writing dotfiles under /tmp or clearing quarantine attributes in local tests
+level: high
+hunt_id: H-0038
+hecate_review:
+  verdict: keep

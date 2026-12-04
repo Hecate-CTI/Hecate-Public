@@ -1,0 +1,1 @@
+where(uri_path=/^.*\/SOGo\/.*$/i AND (uri_query=/^.*<svg.*$/i OR uri_query=/^.*%3Csvg.*$/i OR uri_query=/^.*onrepeat.*$/i OR uri_query=/^.*onload=.*$/i OR uri_query=/^.*onerror=.*$/i OR uri_query=/^.*javascript:.*$/i))

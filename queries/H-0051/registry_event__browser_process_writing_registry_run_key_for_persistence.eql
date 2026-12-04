@@ -1,1 +1,0 @@
-any where (process.executable.caseless like~ ("*\\chrome.exe", "*\\firefox.exe", "*\\msedge.exe", "*\\brave.exe")) and (registry.path like~ ("*\\Software\\Microsoft\\Windows\\CurrentVersion\\Run*", "*\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce*", "*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run*", "*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce*"))

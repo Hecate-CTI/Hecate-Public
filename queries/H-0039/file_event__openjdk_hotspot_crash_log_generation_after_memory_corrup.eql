@@ -1,1 +1,1 @@
-any where (file.path like~ ("*/hs_err_pid*", "*/core.*")) and process.executable:"*/java*"
+any where file.path:"*/hs_err_pid*" and process.executable:"*/java"

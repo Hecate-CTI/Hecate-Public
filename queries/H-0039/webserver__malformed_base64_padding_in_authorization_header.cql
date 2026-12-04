@@ -1,1 +1,1 @@
-Authorization matches malformed base64 padding (= followed by alphabet)
+"cs-Authorization"=/=[A-Za-z0-9+\/]/ or Authorization=/=[A-Za-z0-9+\/]/

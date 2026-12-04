@@ -1,2 +1,2 @@
 DeviceFileEvents
-| where FolderPath startswith "/etc/cron.d/"
+| where FolderPath startswith "/etc/cron.d/" or FolderPath startswith "/var/spool/cron/" or FolderPath startswith "/var/appweb/sslvpndocs/"

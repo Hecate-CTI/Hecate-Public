@@ -1,1 +1,1 @@
-any where (Image:"*/launchctl" and CommandLine:"*bootstrap*") and CommandLine:"*/Library/LaunchAgents/com.apple.softwareupdated.plist"
+any where (process.executable:"*/launchctl" and process.command_line:"*bootstrap*") and process.command_line:"*/Library/LaunchAgents/com.apple.softwareupdated.plist"

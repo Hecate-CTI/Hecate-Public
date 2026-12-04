@@ -1,10 +1,7 @@
 title: Web Server Process Spawning Shell or Utility Following WP Maps Pro Exploitation
 id: f07513b0-0de4-4db7-9b51-8e1f2a4eaf50
 status: experimental
-description: Detects apache2, nginx, php-fpm, php-cgi, or httpd processes spawning interactive shells or network
-  utilities as child processes. This pattern is consistent with remote code execution following exploitation
-  of a vulnerable WordPress plugin AJAX endpoint (such as CVE-2026-8732), where the web server worker
-  process executes attacker-supplied commands.
+description: Detects apache2, nginx, php-fpm, php-cgi, or httpd processes spawning interactive shells or network utilities as child processes. This pattern is consistent with remote code execution following exploitation of a vulnerable WordPress plugin AJAX endpoint (such as CVE-2026-8732), where the web server worker process executes attacker-supplied commands.
 references:
 - https://vulncheck.com/cve/CVE-2026-8732
 author: hecate (analyst reviewed)
@@ -17,26 +14,26 @@ logsource:
   product: linux
 detection:
   selection_parent:
-    ParentImage|endswith:
-      - /apache2
-      - /nginx
-      - /php-fpm
-      - /php-cgi
-      - /httpd
+    ParentImage|contains:
+    - /apache2
+    - /nginx
+    - /php-fpm
+    - /php-cgi
+    - /httpd
   selection_child:
     Image|endswith:
-      - /sh
-      - /bash
-      - /dash
-      - /python
-      - /python3
-      - /perl
-      - /ruby
-      - /curl
-      - /wget
-      - /nc
-      - /ncat
-      - /netcat
+    - /sh
+    - /bash
+    - /dash
+    - /python
+    - /python3
+    - /perl
+    - /ruby
+    - /curl
+    - /wget
+    - /nc
+    - /ncat
+    - /netcat
   condition: selection_parent and selection_child
 falsepositives:
 - Legitimate WordPress plugins or maintenance scripts executing shell commands
@@ -44,4 +41,4 @@ level: high
 hunt_id: H-0043
 hecate_review:
   verdict: park
-  note: "Generic web→shell; matches BAS hecate-bas-webworker-probe canaries and non-WP stacks. Do not credit as WP Maps Pro–specific validation."
+  note: Generic web→shell; matches BAS hecate-bas-webworker-probe canaries and non-WP stacks. Do not credit as WP Maps Pro–specific validation.

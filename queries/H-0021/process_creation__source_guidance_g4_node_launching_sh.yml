@@ -1,33 +1,38 @@
-title: "Source guidance G4: Node launching sh"
+title: 'Source guidance G4: Node launching sh'
 id: 287970fb-1f86-4536-b929-cde93d7ccdfb
 status: experimental
-description: >-
-  Deterministic rule built from the detection guidance the source published, with no model
-  involvement. The source advises hunting for: "Host-side: the Node-RED process (`node` running `node-red`)
-  spawning `/bin/sh -c`. The `exec` node is the only stock node that does that, and on an industrial gateway
-  it should be rare enough to alert on.". Scope: one event of the chain the source describes.
+description: 'Deterministic rule built from the detection guidance the source published, with no model involvement. The source advises hunting for: "Host-side: the Node-RED process (`node` running `node-red`) spawning `/bin/sh -c`. The `exec` node is the only stock node that does that, and on an industrial gateway it should be rare enough to alert on.". Scope: one event of the chain the source describes.'
 references:
-  - https://github.com/al4n4n/CVE-2026-58115
+- https://github.com/al4n4n/CVE-2026-58115
 author: hecate (auto-generated from source detection guidance - requires analyst review)
-date: "2026-11-05"
+date: '2026-11-05'
 tags:
-  - attack.t1059.004
+- attack.t1059.004
+- attack.t1190
 logsource:
   category: process_creation
+  product: linux
 detection:
-  selection:
-    ParentImage|endswith: /node
+  selection_parent:
+    ParentImage|endswith:
+    - /node
+    - /nodejs
     ParentCommandLine|contains: node-red
+  selection_child:
     Image|endswith:
-      - /bin/sh
-      - /bin/dash
-      - /bin/bash
-      - /usr/bin/sh
-      - /usr/bin/bash
-    CommandLine|contains: " -c "
-  condition: selection
+    - /sh
+    - /bash
+    - /dash
+    - /ash
+    - /zsh
+    - /busybox
+    - /curl
+    - /wget
+    - /python3
+    - /nc
+  condition: selection_parent and selection_child
 falsepositives:
-  - Legitimate activity that matches the guidance; tune against the environment
+- Legitimate activity that matches the guidance; tune against the environment
 level: medium
 hunt_id: H-0021
 hecate_review:

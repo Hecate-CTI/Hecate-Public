@@ -1,0 +1,1 @@
+event_platform=/^Win$/i event_simpleName=/^ProcessRollup2$/i or event_simpleName=/^SyntheticProcessRollup2$/i ImageFileName=/\\wslc\.exe$/i or ImageFileName=/\\container\.exe$/i CommandLine=/ run /i or CommandLine=/ exec /i CommandLine=/-v /i or CommandLine=/--volume/i or CommandLine=/bash/i or CommandLine=/sh -c/i

@@ -1,39 +1,35 @@
 title: Browser Spawning Scripting Interpreter or System Utility - Possible Malicious Extension C2
 id: 4fc4d79a-1555-4de0-a3cb-3226d3f16f80
 status: experimental
-description: Detects Chrome or Firefox spawning scripting interpreters (PowerShell, cmd, mshta, wscript,
-  cscript) or shell utilities as child processes. This behavior is consistent with the Falcon/XG browser-based
-  C2 framework, which sideloads malicious extensions into browsers and relays operator commands through
-  the browser context, causing the browser to execute system-level commands. Legitimate browsers do not
-  spawn these processes under normal operation.
+description: Detects Chrome or Firefox spawning scripting interpreters (PowerShell, cmd, mshta, wscript, cscript) or shell utilities as child processes. This behavior is consistent with the Falcon/XG browser-based C2 framework, which sideloads malicious extensions into browsers and relays operator commands through the browser context, causing the browser to execute system-level commands. Legitimate browsers do not spawn these processes under normal operation.
 references:
 - https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
 author: hecate (auto-generated draft - requires analyst review)
 date: '2026-12-03'
 tags:
-- attack.t1059.001
-- attack.t1059.003
-- attack.t1106
-- attack.t1218.001
+- attack.t1176
+- attack.t1059.004
+- attack.t1105
 logsource:
   category: process_creation
+  product: macos
 detection:
   selection_parent:
-    ParentImage|endswith:
-    - \chrome.exe
-    - \firefox.exe
-    - \chromium.exe
-    - \msedge.exe
+    ParentImage|contains:
+    - Google Chrome
+    - Firefox
+    - Chromium
+    - /chrome
+    - /firefox
   selection_child:
     Image|endswith:
-    - \powershell.exe
-    - \pwsh.exe
-    - \cmd.exe
-    - \mshta.exe
-    - \wscript.exe
-    - \cscript.exe
-    - \msiexec.exe
-    - \rundll32.exe
+    - /sh
+    - /bash
+    - /zsh
+    - /osascript
+    - /python3
+    - /curl
+    - /wget
   condition: selection_parent and selection_child
 falsepositives:
 - Browser-based enterprise management portals that legitimately invoke local helper scripts

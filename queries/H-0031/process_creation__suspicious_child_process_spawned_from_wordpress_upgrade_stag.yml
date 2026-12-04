@@ -8,14 +8,26 @@ author: hecate (reviewed)
 date: '2026-11-09'
 tags:
 - attack.t1190
-- attack.t1059.006
+- attack.t1059.004
 logsource:
   category: process_creation
   product: linux
 detection:
-  selection:
-    Image|contains: /wp-content/upgrade/
-  condition: selection
+  selection_web_child:
+    ParentImage|contains:
+    - /php-fpm
+    - /php-cgi
+    - /apache2
+    - /httpd
+    Image|endswith:
+    - /sh
+    - /bash
+    - /dash
+    - /curl
+    - /wget
+  selection_upgrade_cli:
+    CommandLine|contains: /wp-content/upgrade/
+  condition: selection_web_child or selection_upgrade_cli
 falsepositives:
 - Legitimate WordPress upgrade processes that spawn helper utilities (rare)
 - Custom WordPress maintenance scripts executed from staging directories

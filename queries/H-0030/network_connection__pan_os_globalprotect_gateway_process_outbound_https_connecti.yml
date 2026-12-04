@@ -1,10 +1,7 @@
 title: PAN-OS GlobalProtect Gateway Process Outbound HTTPS Connection
 id: 1bc76660-558f-4d4f-a381-0176af73dab0
 status: experimental
-description: Detects outbound HTTPS connections initiated by PAN-OS GlobalProtect gateway processes (pan_comm,
-  nginx, httpd), which may indicate data exfiltration following CVE-2024-3400 exploitation. After successful
-  command injection, adversaries deploy the UPSTYLE backdoor to harvest credentials and session tokens,
-  then exfiltrate data via outbound HTTPS connections from the compromised gateway.
+description: Detects outbound HTTPS connections initiated by PAN-OS GlobalProtect gateway processes (pan_comm, nginx, httpd), which may indicate data exfiltration following CVE-2024-3400 exploitation. After successful command injection, adversaries deploy the UPSTYLE backdoor to harvest credentials and session tokens, then exfiltrate data via outbound HTTPS connections from the compromised gateway.
 references:
 - https://security.paloaltonetworks.com/CVE-2024-3400
 author: hecate (auto-generated draft - requires analyst review)
@@ -16,15 +13,22 @@ logsource:
   category: network_connection
   product: linux
 detection:
-  selection_process:
+  selection_pan_comm:
+    Image|endswith: /pan_comm
+    Initiated: true
+  selection_web_outbound:
     Image|endswith:
-    - /pan_comm
     - /nginx
     - /httpd
-  selection_network:
     DestinationPort: 443
     Initiated: true
-  condition: selection_process and selection_network
+  filter_internal:
+    DestinationIp|cidr:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 127.0.0.0/8
+  condition: (selection_pan_comm or selection_web_outbound) and not filter_internal
 falsepositives:
 - Legitimate software updates or telemetry from PAN-OS gateway processes
 - Certificate validation or CRL checks initiated by gateway services

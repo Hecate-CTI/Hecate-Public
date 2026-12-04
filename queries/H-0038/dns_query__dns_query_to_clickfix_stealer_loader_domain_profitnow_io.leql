@@ -1,1 +1,1 @@
-where(query=/^profitnow\.io$/i)
+where(query=/^profitnow\.io$/i OR query=/^.*\.profitnow\.io$/i)

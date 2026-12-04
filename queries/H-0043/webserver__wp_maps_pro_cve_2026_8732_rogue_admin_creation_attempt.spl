@@ -1,1 +1,1 @@
-"cs-uri-stem" IN ("*/admin-ajax.php*", "*/wp-admin/*") "cs-uri-query"="*wpgmp_temp_access_ajax*"
+("cs-uri-stem" IN ("*/admin-ajax.php*", "*/wp-admin/*")) "cs-uri-query"="*wpgmp_temp_access_ajax*"

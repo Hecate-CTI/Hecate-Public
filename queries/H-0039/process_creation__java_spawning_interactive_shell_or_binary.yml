@@ -1,16 +1,13 @@
 title: Java Process Spawning Interactive Shell or Binary (Secondary Post-Exploit)
 id: d7a1b8c2-3e4f-4a5b-9c6d-1a2b3c4d5e6f
-status: stable
-description: Secondary signal for Java4Shell (CVE-2026-114938). Detects a Java parent
-  spawning a shell or common living-off-the-land binary. High false-positive rate on
-  app servers that shell out for health checks; triage only with the malformed-Base64
-  web lead and/or hs_err_pid crash near the same host/time.
+status: experimental
+description: Secondary signal for Java4Shell (CVE-2026-114938). Detects a Java parent spawning a shell or common living-off-the-land binary. High false-positive rate on app servers that shell out for health checks; triage only with the malformed-Base64 web lead and/or hs_err_pid crash near the same host/time.
 references:
 - https://calif.io/java4shell
 - https://www.sysdig.com/blog/java4shell-cve-2026-114938-pre-auth-rce-in-openjdk
 author: hecate (portfolio triage)
-date: "2026-11-19"
-modified: "2026-11-26"
+date: '2026-11-19'
+modified: '2026-11-26'
 tags:
 - attack.execution
 - attack.t1059.004
@@ -23,15 +20,16 @@ detection:
   selection_parent:
     ParentImage|endswith:
     - /java
-    - /java.exe
   selection_child:
     Image|endswith:
-    - /bin/sh
-    - /bin/bash
-    - /bin/dash
-    - /bin/zsh
+    - /sh
+    - /bash
+    - /dash
+    - /zsh
     - /curl
     - /wget
+    - /python3
+    - /nc
     - /whoami
     - /id
   condition: selection_parent and selection_child

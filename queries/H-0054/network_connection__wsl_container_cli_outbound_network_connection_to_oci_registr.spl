@@ -1,1 +1,1 @@
-Image IN ("*\\wslc.exe", "*\\container.exe") Initiated="true"
+(Image IN ("*\\wslc.exe", "*\\container.exe")) Initiated="true"

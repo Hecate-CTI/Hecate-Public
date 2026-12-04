@@ -1,2 +1,0 @@
-DeviceFileEvents
-| where FolderPath endswith "fcinfo7532418622040756561.tmp"

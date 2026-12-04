@@ -1,1 +1,1 @@
-any where url.path:"*/wp-content/plugins/w3-total-cache/*" and url.path:"*.php" and (not (url.path like~ ("*.css*", "*.js*", "*.png*", "*.jpg*", "*.gif*", "*.woff*", "*.svg*", "*.ico*")))
+any where url.path:"*/wp-content/plugins/w3-total-cache/*" and url.path:"*.php" and (url.query like~ ("*f_array*", "*f_array%5B*", "*../*", "*%2e%2e*", "*wp-config*", "*/etc/passwd*"))

@@ -1,9 +1,7 @@
-title: 'Catalog abuse procedure: wslc run --rm -it -v C:\Users:/host ubuntu:latest bash -c "'
+title: WSL Container CLI (wslc.exe / container.exe) Host Filesystem Mount & Shell Execution
 id: d94f6dbc-be2a-4e17-b421-f4d7a28474b3
 status: experimental
-description: 'Deterministic candidate from a documented reference procedure; not evidence of an observed
-  intrusion or successful exploitation. The source documents this procedure: "wslc run --rm -it -v C:\Users:/host
-  ubuntu:latest bash -c "{CMD}"".'
+description: 'Deterministic candidate from a documented reference procedure; not evidence of an observed intrusion or successful exploitation. The source documents this procedure: "wslc run --rm -it -v C:\Users:/host ubuntu:latest bash -c "{CMD}"".'
 references:
 - https://github.com/LOLBAS-Project/LOLBAS/blob/98a39d57b0a3873d635cd5594f2dbffa83891bc3/yml/OtherMSBinaries/Wslc.yml
 author: hecate (auto-generated from commands quoted in the source - requires analyst review)
@@ -14,10 +12,21 @@ logsource:
   category: process_creation
   product: windows
 detection:
-  selection:
-    Image|endswith: \wslc
-    CommandLine|contains: wslc run --rm -it -v C:\Users:/host ubuntu:latest bash -c "
-  condition: selection
+  selection_image:
+    Image|endswith:
+    - \wslc.exe
+    - \container.exe
+  selection_args:
+    CommandLine|contains:
+    - ' run '
+    - ' exec '
+  selection_mount_or_shell:
+    CommandLine|contains:
+    - '-v '
+    - --volume
+    - bash
+    - sh -c
+  condition: selection_image and selection_args and selection_mount_or_shell
 falsepositives:
 - Administrators or software running the same command or creating the task for legitimate reasons
 level: medium

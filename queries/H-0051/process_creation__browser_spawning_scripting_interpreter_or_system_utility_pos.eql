@@ -1,1 +1,1 @@
-any where (process.parent.executable.caseless like~ ("*\\chrome.exe", "*\\firefox.exe", "*\\chromium.exe", "*\\msedge.exe")) and (process.executable.caseless like~ ("*\\powershell.exe", "*\\pwsh.exe", "*\\cmd.exe", "*\\mshta.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\msiexec.exe", "*\\rundll32.exe"))
+any where (process.parent.executable like~ ("*Google Chrome*", "*Firefox*", "*Chromium*", "*/chrome*", "*/firefox*")) and (process.executable like~ ("*/sh", "*/bash", "*/zsh", "*/osascript", "*/python3", "*/curl", "*/wget"))

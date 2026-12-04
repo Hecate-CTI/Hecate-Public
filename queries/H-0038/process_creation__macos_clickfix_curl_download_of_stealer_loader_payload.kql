@@ -1,2 +1,2 @@
 DeviceProcessEvents
-| where FolderPath endswith "/curl" and ProcessCommandLine matches regex ".*http://193\\.29\\.224\\.151/92392991a0cca55.force=1.*"
+| where FolderPath endswith "/curl" and (ProcessCommandLine contains "193.29.224.151/" or ProcessCommandLine contains "77.221.152.34/") and ProcessCommandLine contains "force=1"

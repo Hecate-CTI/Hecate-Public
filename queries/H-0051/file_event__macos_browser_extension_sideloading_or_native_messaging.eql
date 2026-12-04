@@ -1,0 +1,1 @@
+any where file.path like~ ("*/Library/Application Support/Google/Chrome/External Extensions/*", "*/Library/Application Support/Google/Chrome/NativeMessagingHosts/*", "*/Library/Application Support/Firefox/Extensions/*")

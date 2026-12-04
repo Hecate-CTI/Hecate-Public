@@ -1,12 +1,7 @@
 title: HTTP Request Targeting W3 Total Cache Plugin PHP Endpoints - CVE-2026-9282
 id: f8c732b8-2cf0-47d8-a0c5-7ebe16607d42
 status: experimental
-description: Detects HTTP requests directed at W3 Total Cache WordPress plugin PHP endpoints (cs-uri-stem),
-  which are actively exploited under CVE-2026-9282 (T1190) to achieve initial access and sensitive file
-  exposure. The rule matches on the plugin URI path and restricts to PHP script requests, which represent
-  the executable attack surface. Static asset requests are excluded to reduce noise. Authentication state
-  is not observable in this log source; analyst triage should correlate with server-side process telemetry
-  to confirm exploitation.
+description: Detects HTTP requests directed at W3 Total Cache WordPress plugin PHP endpoints (cs-uri-stem), which are actively exploited under CVE-2026-9282 (T1190) to achieve initial access and sensitive file exposure. The rule matches on the plugin URI path and restricts to PHP script requests, which represent the executable attack surface. Static asset requests are excluded to reduce noise. Authentication state is not observable in this log source; analyst triage should correlate with server-side process telemetry to confirm exploitation.
 references:
 - https://vulncheck.com/cve/CVE-2026-9282
 author: hecate (auto-generated draft - requires analyst review)
@@ -20,22 +15,18 @@ detection:
     cs-uri-stem|contains: /wp-content/plugins/w3-total-cache/
   selection_php_endpoint:
     cs-uri-stem|endswith: .php
-  filter_static_assets:
-    cs-uri-stem|contains:
-    - .css
-    - .js
-    - .png
-    - .jpg
-    - .gif
-    - .woff
-    - .svg
-    - .ico
-  condition: selection_plugin_path and selection_php_endpoint and not filter_static_assets
+  selection_disclosure:
+    cs-uri-query|contains:
+    - f_array
+    - f_array%5B
+    - ../
+    - '%2e%2e'
+    - wp-config
+    - /etc/passwd
+  condition: selection_plugin_path and selection_php_endpoint and selection_disclosure
 falsepositives:
-- Legitimate WordPress installations with W3 Total Cache where administrators or automated processes access
-  plugin PHP endpoints directly
-- Security scanners and vulnerability assessment tools performing routine web application scanning against
-  WordPress installations
+- Legitimate WordPress installations with W3 Total Cache where administrators or automated processes access plugin PHP endpoints directly
+- Security scanners and vulnerability assessment tools performing routine web application scanning against WordPress installations
 - WordPress cron jobs or internal health checks that invoke plugin PHP files
 level: high
 hunt_id: H-0046

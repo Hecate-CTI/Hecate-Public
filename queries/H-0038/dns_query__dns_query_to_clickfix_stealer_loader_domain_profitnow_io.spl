@@ -1,1 +1,1 @@
-QueryName="profitnow.io"
+QueryName IN ("profitnow.io", "*.profitnow.io")

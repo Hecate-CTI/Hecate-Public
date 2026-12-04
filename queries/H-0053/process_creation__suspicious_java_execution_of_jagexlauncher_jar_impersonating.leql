@@ -1,1 +1,1 @@
-where((process.exe_path=/^.*\\java\.exe$/i OR process.exe_path=/^.*\\javaw\.exe$/i) AND process.cmd_line=/^.*JagexLauncher\.jar.*$/i)
+where((process.exe_path=/^.*\/java$/i OR process.exe_path=/^.*\/javaw$/i OR process.exe_path=/^.*\\java\.exe$/i OR process.exe_path=/^.*\\javaw\.exe$/i) AND process.cmd_line=/^.*JagexLauncher\.jar.*$/i)

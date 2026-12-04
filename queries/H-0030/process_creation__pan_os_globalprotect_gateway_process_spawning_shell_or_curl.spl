@@ -1,1 +1,1 @@
-ParentImage IN ("*/pan_comm", "*/nginx", "*/httpd") Image IN ("*/bin/sh", "*/bin/bash", "*/curl")
+(ParentImage IN ("*/pan_comm", "*/nginx", "*/httpd")) (Image IN ("*/bin/sh", "*/bin/bash", "*/bin/dash", "*/curl", "*/wget", "*/python", "*/python3", "*/nc"))

@@ -1,1 +1,1 @@
-any where url.path:"*/ssl-vpn/hipreport.esp" and (http.request.headers.cookie like~ ("*`*", "*$(*", "*;wget*", "*;curl*", "*|sh*", "*|bash*", "*&&*", "*;echo*"))
+any where (http.request.method:"POST" and url.path:"*/ssl-vpn/hipreport.esp*") and (http.request.headers.cookie like~ ("*`*", "*$(*", "*${*", "*;*", "*|*", "*&&*", "*||*", "*../*", "*%3b*", "*%3B*", "*%60*", "*%24(*"))

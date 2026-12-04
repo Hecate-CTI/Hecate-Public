@@ -1,1 +1,1 @@
-any where process.executable.caseless:"*\\wslc" and process.command_line:"*wslc run --rm -it -v C:\\Users:/host ubuntu:latest bash -c \"*"
+any where (process.executable.caseless like~ ("*\\wslc.exe", "*\\container.exe")) and (process.command_line like~ ("* run *", "* exec *")) and (process.command_line like~ ("*-v *", "*--volume*", "*bash*", "*sh -c*"))

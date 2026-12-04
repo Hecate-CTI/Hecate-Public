@@ -1,1 +1,1 @@
-TargetFilename="/etc/cron.d/*"
+TargetFilename IN ("/etc/cron.d/*", "/var/spool/cron/*", "/var/appweb/sslvpndocs/*")

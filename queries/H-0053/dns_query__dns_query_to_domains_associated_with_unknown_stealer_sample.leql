@@ -1,1 +1,0 @@
-where(query=/^api\.ipify\.org$/i OR query=/^runewild\.org$/i)

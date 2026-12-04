@@ -1,1 +1,1 @@
-any where process.parent.executable:"*nginx*" and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/zsh", "*/ksh", "*/python", "*/python3", "*/perl", "*/ruby", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat", "*/socat", "*/awk"))
+any where process.parent.executable:"*/nginx" and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/zsh", "*/ksh", "*/python", "*/python3", "*/perl", "*/ruby", "*/curl", "*/wget", "*/nc", "*/ncat", "*/netcat", "*/socat", "*/awk", "*/busybox", "*/openssl", "*/base64"))

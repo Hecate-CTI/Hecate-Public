@@ -1,1 +1,1 @@
-Image IN ("*/pan_comm", "*/nginx", "*/httpd") DestinationPort=443 Initiated=true
+(Image="*/pan_comm" Initiated=true OR (Image IN ("*/nginx", "*/httpd")) DestinationPort=443 Initiated=true) NOT (DestinationIp="10.0.0.0/8" OR DestinationIp="172.16.0.0/12" OR DestinationIp="192.168.0.0/16" OR DestinationIp="127.0.0.0/8")

@@ -1,1 +1,1 @@
-any where (process.parent.executable like~ ("*gpustack*", "*/gpustack*")) and (process.executable like~ ("*/bin/sh", "*/bin/bash", "*/bin/dash"))
+any where (process.parent.executable:"*gpustack*" or ((process.parent.executable like~ ("*/python", "*/python3")) and process.parent.command_line:"*gpustack*")) and (process.executable like~ ("*/bin/sh", "*/bin/bash", "*/bin/dash", "*/bin/zsh", "*/bin/ash", "*/curl", "*/wget", "*/python3", "*/nc"))

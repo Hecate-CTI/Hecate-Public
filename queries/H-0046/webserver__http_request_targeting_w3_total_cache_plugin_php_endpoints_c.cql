@@ -1,1 +1,1 @@
-"cs-uri-stem"=/\/wp-content\/plugins\/w3-total-cache\//i "cs-uri-stem"=/\.php$/i not ("cs-uri-stem"=/\.css/i or "cs-uri-stem"=/\.js/i or "cs-uri-stem"=/\.png/i or "cs-uri-stem"=/\.jpg/i or "cs-uri-stem"=/\.gif/i or "cs-uri-stem"=/\.woff/i or "cs-uri-stem"=/\.svg/i or "cs-uri-stem"=/\.ico/i)
+"cs-uri-stem"=/\/wp-content\/plugins\/w3-total-cache\//i "cs-uri-stem"=/\.php$/i "cs-uri-query"=/f_array/i or "cs-uri-query"=/f_array%5B/i or "cs-uri-query"=/\.\.\//i or "cs-uri-query"=/%2e%2e/i or "cs-uri-query"=/wp-config/i or "cs-uri-query"=/\/etc\/passwd/i

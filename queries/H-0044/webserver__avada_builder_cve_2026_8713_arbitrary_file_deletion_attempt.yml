@@ -1,10 +1,7 @@
 title: Avada Builder CVE-2026-8713 Arbitrary File Deletion Exploit Attempt
 id: 7ebd0619-9a1e-49f4-9a7f-57bb5bd00955
 status: experimental
-description: Detects HTTP requests targeting the Avada (Fusion) Builder plugin for WordPress exploiting
-  CVE-2026-8713 in the maybe_delete_files function. Attackers supply directory traversal strings
-  via the file_path parameter in the fusion_form_maybe_delete_files AJAX action to delete arbitrary files
-  such as wp-config.php, enabling complete site takeover and remote code execution.
+description: Detects HTTP requests targeting the Avada (Fusion) Builder plugin for WordPress exploiting CVE-2026-8713 in the maybe_delete_files function. Attackers supply directory traversal strings via the file_path parameter in the fusion_form_maybe_delete_files AJAX action to delete arbitrary files such as wp-config.php, enabling complete site takeover and remote code execution.
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-8713
 - https://github.com/advisories/ghsa-47xm-33q8-pw6w
@@ -18,20 +15,23 @@ logsource:
 detection:
   selection_endpoint:
     cs-uri-stem|contains:
-      - /admin-ajax.php
-      - /wp-admin/
-      - /wp-content/plugins/fusion-builder/
-      - /wp-content/plugins/avada-builder/
+    - /admin-ajax.php
+    - /wp-admin/
+    - /wp-content/plugins/fusion-builder/
+    - /wp-content/plugins/avada-builder/
   selection_action:
     cs-uri-query|contains:
-      - fusion_form_maybe_delete_files
-      - maybe_delete_files
+    - fusion_form_maybe_delete_files
+    - maybe_delete_files
   selection_traversal:
     cs-uri-query|contains:
-      - '../'
-      - '..%'
-      - '%2e%2e'
-      - wp-config
+    - ../
+    - ..%
+    - '%2e%2e'
+    - wp-config
+    - .htaccess
+    - .user.ini
+    - index.php
   condition: selection_endpoint and selection_action and selection_traversal
 falsepositives:
 - Authorized penetration testing targeting WordPress Avada builder forms

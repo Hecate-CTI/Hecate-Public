@@ -1,0 +1,2 @@
+DeviceProcessEvents
+| where (FolderPath endswith "/curl" and (ProcessCommandLine contains "/tmp/." or ProcessCommandLine contains "-o .")) or (FolderPath endswith "/xattr" and ProcessCommandLine contains "com.apple.quarantine") or ((FolderPath endswith "/sh" or FolderPath endswith "/bash" or FolderPath endswith "/zsh" or FolderPath endswith "/osascript") and (ProcessCommandLine contains "/tmp/." or ProcessCommandLine contains "/Users/Shared/."))

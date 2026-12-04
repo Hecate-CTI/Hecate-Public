@@ -1,2 +1,2 @@
 DeviceFileEvents
-| where InitiatingProcessFolderPath endswith "\\FortiVRS.exe" and (FolderPath endswith ".exe" or FolderPath endswith ".dll" or FolderPath endswith ".bat" or FolderPath endswith ".ps1" or FolderPath endswith ".vbs" or FolderPath endswith ".cmd")
+| where InitiatingProcessFolderPath endswith "\\FortiVRS.exe" and (FolderPath endswith ".exe" or FolderPath endswith ".dll" or FolderPath endswith ".bat" or FolderPath endswith ".ps1" or FolderPath endswith ".vbs" or FolderPath endswith ".cmd" or FolderPath endswith ".js" or FolderPath endswith ".jse" or FolderPath endswith ".py" or FolderPath endswith ".hta" or FolderPath endswith ".msi")

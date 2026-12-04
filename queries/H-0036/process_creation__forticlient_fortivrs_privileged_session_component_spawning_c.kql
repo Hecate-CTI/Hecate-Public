@@ -1,2 +1,2 @@
 DeviceProcessEvents
-| where InitiatingProcessFolderPath endswith "\\FortiVRS.exe" and (not(FolderPath endswith "\\FortiVRS.exe"))
+| where InitiatingProcessFolderPath endswith "\\FortiVRS.exe" and (FolderPath endswith "\\cmd.exe" or FolderPath endswith "\\powershell.exe" or FolderPath endswith "\\pwsh.exe" or FolderPath endswith "\\wscript.exe" or FolderPath endswith "\\cscript.exe" or FolderPath endswith "\\mshta.exe" or FolderPath endswith "\\curl.exe" or FolderPath endswith "\\certutil.exe" or FolderPath endswith "\\bitsadmin.exe" or FolderPath endswith "\\rundll32.exe" or FolderPath endswith "\\regsvr32.exe" or FolderPath endswith "\\python.exe" or FolderPath endswith "\\python3.exe" or FolderPath endswith "\\python.exe" or FolderPath endswith "\\python3.exe")

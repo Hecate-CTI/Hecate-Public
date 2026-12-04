@@ -1,1 +1,1 @@
-where(file.path=/^\/etc\/cron\.d\/.*$/i)
+where(file.path=/^\/etc\/cron\.d\/.*$/i OR file.path=/^\/var\/spool\/cron\/.*$/i OR file.path=/^\/var\/appweb\/sslvpndocs\/.*$/i)

@@ -1,2 +1,2 @@
 DeviceProcessEvents
-| where (InitiatingProcessFolderPath contains "gpustack" or InitiatingProcessFolderPath contains "/gpustack") and (FolderPath endswith "/bin/sh" or FolderPath endswith "/bin/bash" or FolderPath endswith "/bin/dash")
+| where (InitiatingProcessFolderPath contains "gpustack" or ((InitiatingProcessFolderPath endswith "/python" or InitiatingProcessFolderPath endswith "/python3") and InitiatingProcessCommandLine contains "gpustack")) and (FolderPath endswith "/bin/sh" or FolderPath endswith "/bin/bash" or FolderPath endswith "/bin/dash" or FolderPath endswith "/bin/zsh" or FolderPath endswith "/bin/ash" or FolderPath endswith "/curl" or FolderPath endswith "/wget" or FolderPath endswith "/python3" or FolderPath endswith "/nc")

@@ -1,1 +1,1 @@
-any where process.parent.executable:"*/node" and process.parent.command_line:"*node-red*" and (process.executable like~ ("*/bin/sh", "*/bin/dash", "*/bin/bash", "*/usr/bin/sh", "*/usr/bin/bash")) and process.command_line:"* -c *"
+any where ((process.parent.executable like~ ("*/node", "*/nodejs")) and process.parent.command_line:"*node-red*") and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/ash", "*/zsh", "*/busybox", "*/curl", "*/wget", "*/python3", "*/nc"))

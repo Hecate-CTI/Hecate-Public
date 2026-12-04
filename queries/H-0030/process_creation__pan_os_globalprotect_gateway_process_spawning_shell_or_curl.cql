@@ -1,1 +1,1 @@
-event_platform=/^Lin$/i ParentBaseFileName=/\/pan_comm$/i or ParentBaseFileName=/\/nginx$/i or ParentBaseFileName=/\/httpd$/i ImageFileName=/\/bin\/sh$/i or ImageFileName=/\/bin\/bash$/i or ImageFileName=/\/curl$/i
+event_platform=/^Lin$/i ParentBaseFileName=/\/pan_comm$/i or ParentBaseFileName=/\/nginx$/i or ParentBaseFileName=/\/httpd$/i ImageFileName=/\/bin\/sh$/i or ImageFileName=/\/bin\/bash$/i or ImageFileName=/\/bin\/dash$/i or ImageFileName=/\/curl$/i or ImageFileName=/\/wget$/i or ImageFileName=/\/python$/i or ImageFileName=/\/python3$/i or ImageFileName=/\/nc$/i

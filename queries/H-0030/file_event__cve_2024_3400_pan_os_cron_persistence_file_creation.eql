@@ -1,1 +1,1 @@
-any where file.path:"/etc/cron.d/*"
+any where file.path like~ ("/etc/cron.d/*", "/var/spool/cron/*", "/var/appweb/sslvpndocs/*")

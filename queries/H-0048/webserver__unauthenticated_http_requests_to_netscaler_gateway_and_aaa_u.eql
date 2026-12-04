@@ -1,1 +1,1 @@
-any where (url.path like~ ("*/vpn/*", "*/cgi/login*", "*/logon/LogonPoint*", "*/gateway/*", "*/nf/auth/*", "*/aaatm/*", "*/epa/*")) and http.request.headers.cookie:"-" and (http.response.status_code like~ (500, 503, 400, 403))
+any where (url.path like~ ("*/vpn/*", "*/cgi/login*", "*/logon/LogonPoint*", "*/gateway/*", "*/nf/auth/*", "*/aaatm/*", "*/epa/*")) and (http.response.status_code like~ (500, 503))

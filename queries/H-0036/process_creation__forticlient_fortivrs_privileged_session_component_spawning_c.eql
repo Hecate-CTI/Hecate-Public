@@ -1,1 +1,1 @@
-any where process.parent.executable.caseless:"*\\FortiVRS.exe" and (not process.executable.caseless:"*\\FortiVRS.exe")
+any where process.parent.executable.caseless:"*\\FortiVRS.exe" and (process.executable.caseless like~ ("*\\cmd.exe", "*\\powershell.exe", "*\\pwsh.exe", "*\\wscript.exe", "*\\cscript.exe", "*\\mshta.exe", "*\\curl.exe", "*\\certutil.exe", "*\\bitsadmin.exe", "*\\rundll32.exe", "*\\regsvr32.exe", "*\\python.exe", "*\\python3.exe", "*\\python.exe", "*\\python3.exe"))

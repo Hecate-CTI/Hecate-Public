@@ -1,2 +1,2 @@
 DeviceProcessEvents
-| where FolderPath endswith "\\wslc" and ProcessCommandLine contains "wslc run --rm -it -v C:\\Users:/host ubuntu:latest bash -c \""
+| where (FolderPath endswith "\\wslc.exe" or FolderPath endswith "\\container.exe") and (ProcessCommandLine contains " run " or ProcessCommandLine contains " exec ") and (ProcessCommandLine contains "-v " or ProcessCommandLine contains "--volume" or ProcessCommandLine contains "bash" or ProcessCommandLine contains "sh -c")

@@ -1,1 +1,1 @@
-TargetFilename=/\/hs_err_pid/i or TargetFilename=/\/core\./i Image=/\/java/i
+TargetFilename=/\/hs_err_pid/i Image=/\/java$/i

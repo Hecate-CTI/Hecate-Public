@@ -1,1 +1,1 @@
-any where process.executable:"*/wp-content/upgrade/*"
+any where ((process.parent.executable like~ ("*/php-fpm*", "*/php-cgi*", "*/apache2*", "*/httpd*")) and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget"))) or process.command_line:"*/wp-content/upgrade/*"

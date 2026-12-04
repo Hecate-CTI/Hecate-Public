@@ -1,2 +1,2 @@
 DeviceProcessEvents
-| where (FolderPath endswith "\\java.exe" or FolderPath endswith "\\javaw.exe") and ProcessCommandLine contains "JagexLauncher.jar"
+| where (FolderPath endswith "/java" or FolderPath endswith "/javaw" or FolderPath endswith "\\java.exe" or FolderPath endswith "\\javaw.exe") and ProcessCommandLine contains "JagexLauncher.jar"

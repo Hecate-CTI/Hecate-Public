@@ -1,1 +1,1 @@
-event_platform=/^Lin$/i ImageFileName=/\/wp-content\/upgrade\//i
+event_platform=/^Lin$/i (ParentBaseFileName=/\/php-fpm/i or ParentBaseFileName=/\/php-cgi/i or ParentBaseFileName=/\/apache2/i or ParentBaseFileName=/\/httpd/i ImageFileName=/\/sh$/i or ImageFileName=/\/bash$/i or ImageFileName=/\/dash$/i or ImageFileName=/\/curl$/i or ImageFileName=/\/wget$/i) or CommandLine=/\/wp-content\/upgrade\//i

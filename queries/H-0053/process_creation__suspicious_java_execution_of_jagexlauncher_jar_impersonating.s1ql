@@ -1,1 +1,1 @@
-EventType = "Process Creation" AND (EndpointOS = "windows" AND ((TgtProcImagePath endswithCIS "\java.exe" OR TgtProcImagePath endswithCIS "\javaw.exe") AND TgtProcCmdLine containsCIS "JagexLauncher.jar"))
+EventType = "Process Creation" AND (EndpointOS = "windows" AND ((TgtProcImagePath endswithCIS "/java" OR TgtProcImagePath endswithCIS "/javaw" OR TgtProcImagePath endswithCIS "\java.exe" OR TgtProcImagePath endswithCIS "\javaw.exe") AND TgtProcCmdLine containsCIS "JagexLauncher.jar"))

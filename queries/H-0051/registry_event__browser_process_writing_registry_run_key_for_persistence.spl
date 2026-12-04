@@ -1,1 +1,0 @@
-Image IN ("*\\chrome.exe", "*\\firefox.exe", "*\\msedge.exe", "*\\brave.exe") TargetObject IN ("*\\Software\\Microsoft\\Windows\\CurrentVersion\\Run*", "*\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce*", "*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run*", "*\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce*")

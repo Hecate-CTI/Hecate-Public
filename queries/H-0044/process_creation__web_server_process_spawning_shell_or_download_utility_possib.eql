@@ -1,1 +1,1 @@
-any where (process.parent.executable like~ ("*/apache2", "*/nginx", "*/php-fpm", "*/php-fpm7", "*/php-fpm8", "*/php7.4-fpm", "*/php8.1-fpm", "*/php8.2-fpm")) and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget"))
+any where (process.parent.executable like~ ("*/apache2*", "*/nginx*", "*/php-fpm*", "*/php-cgi*", "*/httpd*")) and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget"))
