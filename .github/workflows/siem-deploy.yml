@@ -20,7 +20,7 @@ on:
       dry_run:
         description: 'Simulate deployment only (dry-run)'
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -79,9 +79,10 @@ jobs:
           HUNT_INPUT: ${{ inputs.hunt_id || 'all' }}
           TARGET_INPUT: ${{ inputs.target }}
           DRY_RUN_INPUT: ${{ inputs.dry_run }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           # Determine deployment mode
-          if [ "$DRY_RUN_INPUT" = "true" ] || [ -z "$SPLUNK_TOKEN" ] || [ -z "$SPLUNK_HOST" ]; then
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$DRY_RUN_INPUT" != "false" ] || [ -z "$SPLUNK_TOKEN" ] || [ -z "$SPLUNK_HOST" ]; then
             DEPLOY_MODE="--dry-run"
           else
             DEPLOY_MODE="--live"
@@ -104,8 +105,9 @@ jobs:
           SPLUNK_TOKEN: ${{ secrets.SPLUNK_TOKEN }}
           SPLUNK_VERIFY_SSL: ${{ secrets.SPLUNK_VERIFY_SSL || 'true' }}
           DRY_RUN_INPUT: ${{ inputs.dry_run }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$DRY_RUN_INPUT" = "true" ] || [ -z "$SPLUNK_TOKEN" ] || [ -z "$SPLUNK_HOST" ]; then
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$DRY_RUN_INPUT" != "false" ] || [ -z "$SPLUNK_TOKEN" ] || [ -z "$SPLUNK_HOST" ]; then
             AUDIT_MODE="--dry-run"
           else
             AUDIT_MODE="--live"

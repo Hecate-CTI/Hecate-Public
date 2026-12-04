@@ -92,9 +92,10 @@ and [release controls](https://github.com/Hecate-Org/Hecate-Runner/blob/main/doc
 ## GitHub Actions deployment settings
 
 Review `.github/workflows/siem-*.yml` before adding repository credentials. They use
-GitHub secrets/variables, not local `.env` flags. With endpoint/token configured,
-the deploy workflow can push saved queries on relevant `main` updates. Missing
-credentials or explicit workflow dry-run selects preview. Review triggers,
+GitHub secrets/variables, not local `.env` flags. Relevant `main` updates run the
+deploy workflow in dry-run mode. Live deployment requires a manual workflow
+dispatch with dry-run explicitly disabled and an endpoint/token configured.
+Missing credentials select preview. Review triggers,
 permissions and destination namespaces before enabling live access.
 
 This checkout has no `catalog/catalog.yaml` or community-release workflow.
