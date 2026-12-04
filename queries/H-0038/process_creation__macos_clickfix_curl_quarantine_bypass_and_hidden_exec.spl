@@ -1,1 +1,1 @@
-Image="*/curl" (CommandLine IN ("*/tmp/.*", "*-o .*")) OR Image="*/xattr" CommandLine="*com.apple.quarantine*" OR (Image IN ("*/sh", "*/bash", "*/zsh", "*/osascript")) (CommandLine IN ("*/tmp/.*", "*/Users/Shared/.*"))
+(Image="*/curl" AND CommandLine IN ("*/tmp/.*", "*-o .*")) OR (Image="*/xattr" AND CommandLine="*com.apple.quarantine*") OR (Image IN ("*/sh", "*/bash", "*/zsh", "*/osascript") AND CommandLine IN ("*/tmp/.*", "*/Users/Shared/.*"))

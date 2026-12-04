@@ -89,6 +89,14 @@ Synthetic replay, local BAS matches, smoke checks, native search matches and
 correlated fired alerts remain distinct evidence. See [BAS boundaries](https://github.com/Hecate-Org/Hecate-Runner/blob/main/docs/BAS_AUTOMATION.md)
 and [release controls](https://github.com/Hecate-Org/Hecate-Runner/blob/main/docs/COMMUNITY_RELEASES.md).
 
+## Synthetic lab query checks
+
+From this workspace, run `../Hecate-Runner/.venv/bin/python scripts/synthetic_lab_check.py`
+to ingest isolated synthetic fixtures into `hecate_synthetic` and test the current
+Splunk queries for the five active hunts. The check needs the configured lab HEC
+and read credentials. It generates cases from the rule predicates, so a pass is a
+query and fixture compatibility check, not independent attack or alert validation.
+
 ## GitHub Actions deployment settings
 
 Review `.github/workflows/siem-*.yml` before adding repository credentials. They use
