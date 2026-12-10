@@ -1,7 +1,7 @@
-title: PAN-OS GlobalProtect Gateway Process Outbound HTTPS Connection
+title: PAN-OS GlobalProtect Gateway Process Outbound Connection
 id: 1bc76660-558f-4d4f-a381-0176af73dab0
 status: experimental
-description: Detects outbound HTTPS connections initiated by PAN-OS GlobalProtect gateway processes (pan_comm, nginx, httpd), which may indicate data exfiltration following CVE-2024-3400 exploitation. After successful command injection, adversaries deploy the UPSTYLE backdoor to harvest credentials and session tokens, then exfiltrate data via outbound HTTPS connections from the compromised gateway.
+description: Detects outbound connections from pan_comm on any port or from nginx/httpd on port 443. Investigate in appliance and network context; the connection alone does not establish exploitation or exfiltration.
 references:
 - https://security.paloaltonetworks.com/CVE-2024-3400
 author: hecate (auto-generated draft - requires analyst review)
