@@ -1,7 +1,7 @@
 # Environment Profile — Verified Lab Profile
 
 **Profile status:** verified-lab-profile
-**Last verified:** 2026-11-27
+**Last verified:** 2026-12-12
 **Owner:** Hecate Detection & Threat Hunting Team
 **Review cadence:** Monthly; recheck after sensor, schema, or simulation changes.
 
@@ -24,7 +24,7 @@ from elsewhere.
 | Included hosts, groups and critical assets | `fw-edge-01`, `ai-worker-01`, `salt-master-01`, `web-drupal-01`, `mac-workstation-09`, `192.168.65.1` | Splunk events & BAS verification / 2026-11-27 |
 | Operating systems / versions | Linux (Ubuntu 24.04 LTS / Debian container base), macOS 15 (Sequoia / Mach-O) | Sensor telemetry / 2026-11-27 |
 | Applications / exposed services | PAN-OS GlobalProtect (`hipreport.esp`), GPUStack AI (`/v2/inference-backends`), SaltStack / HPE Juniper SSR Conductor, Drupal Core (`/jsonapi/`) | Service telemetry / 2026-11-27 |
-| Cloud / SaaS / identity platforms | Splunk Enterprise (`https://localhost:8089`), Docker / Container runtime | Ingestion API / 2026-11-27 |
+| Cloud / SaaS / identity platforms | Elasticsearch / Kibana (primary SIEM, Elastic Security), Splunk Enterprise (`https://localhost:8089`), Docker / Container runtime | Elastic & Splunk config / 2026-12-12 |
 | Exclusions and prohibited actions | Production destructive commands; out-of-scope non-lab subnets | Execution policy / 2026-11-27 |
 | Threat priorities and business impact | Initial access exploitation (CVE-2024-3400, CVE-2026-102895, CVE-2026-103406, CVE-2026-9082), macOS ClickFix infostealers | Threat matrix / 2026-11-27 |
 
@@ -47,8 +47,8 @@ For each verified row, actual provider and sourcetypes are mapped to native sche
 
 ## Query access and validation
 
-- **Backend / endpoint reference:** Splunk Enterprise API (`https://localhost:8089`) configured via `.env` (`SPLUNK_HOST`, `SPLUNK_TOKEN`).
-- **Permitted indexes/tables and role:** `main`, `hecate_synthetic`; role: `admin` / `hecate-reader`.
+- **Backend / endpoint reference:** Elasticsearch / Kibana primary SIEM (`hecate-synthetic`, `HECATE_RUNNER_QUERY_PROVIDER=elastic`, EQL detection rules); Splunk Enterprise API (`https://localhost:8089`) secondary via `.env` (`SPLUNK_HOST`, `SPLUNK_TOKEN`).
+- **Permitted indexes/tables and role:** Elastic `hecate-synthetic`, Splunk `main` / `hecate_synthetic`; role: `admin` / `hecate-reader`.
 - **Known-event control query / expected result:** `index=* | head 1` (returns verified event; non-zero count).
 - **Last successful authentication/query check:** 2026-11-27T04:20:00Z.
 - **Event counts and required-field population for the relevant window:** Verified populated for `Image`, `ParentImage`, `CommandLine`, `QueryName`, `TargetFilename`, `DestinationIp`, `cs-uri-stem`, `cs-cookie`.
