@@ -7,7 +7,7 @@ description: Detects outbound network connections to hostnames associated with t
   browser sessions. The three hostnames are named indicators from threat intelligence and have no known
   legitimate purpose.
 references:
-- https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
+- https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/
 author: hecate (auto-generated draft - requires analyst review)
 date: '2026-12-03'
 tags:

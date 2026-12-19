@@ -3,7 +3,7 @@ id: b1f23c4d-5e6f-4789-9abc-def012345678
 status: experimental
 description: Detects creation of unpacked browser extensions or NativeMessagingHosts manifests on macOS endpoints consistent with Falcon/XG extension sideloading.
 references:
-- https://unit42.paloaltonetworks.com/
+- https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/
 author: hecate (detection engineering review)
 date: '2026-12-04'
 tags:

@@ -7,7 +7,7 @@ description: Detects DNS queries to hostnames associated with the Falcon (XG) br
   browser sessions. A match from a browser process is especially significant given the extension-sideloading
   delivery mechanism described in the intelligence.
 references:
-- https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
+- https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/
 author: hecate (auto-generated draft - requires analyst review)
 date: '2026-12-03'
 tags:
