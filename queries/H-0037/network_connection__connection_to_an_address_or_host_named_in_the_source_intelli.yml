@@ -27,5 +27,8 @@ hecate_provenance:
   confidence: unknown
   source: cti
 hunt_id: H-0037
+hecate_review:
+  verdict: park
+  note: Matches placeholder IP 1.2.3.4; do not deploy or credit holdout pass.
 x_hecate_replay_matched: true
 x_hecate_synthetic_holdout_status: passed

@@ -33,5 +33,8 @@ hecate_provenance:
   confidence: unknown
   source: cti
 hunt_id: H-0037
+hecate_review:
+  verdict: park
+  note: Matches RFC 5737 documentation IP 203.0.113.10; do not deploy.
 x_hecate_replay_matched: true
 x_hecate_synthetic_holdout_status: failed

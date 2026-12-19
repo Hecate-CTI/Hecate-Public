@@ -19,9 +19,16 @@ detection:
     CommandLine|contains:
     - /tmp/.
     - -o .
-  selection_xattr:
+  filter_curl_relpath:
+    CommandLine|contains: -o ./
+  selection_xattr_attr:
     Image|endswith: /xattr
     CommandLine|contains: com.apple.quarantine
+  selection_xattr_flag:
+    CommandLine|contains:
+    - -d
+    - -c
+    - -r
   selection_hidden_exec:
     Image|endswith:
     - /sh
@@ -31,7 +38,7 @@ detection:
     CommandLine|contains:
     - /tmp/.
     - /Users/Shared/.
-  condition: 1 of selection_*
+  condition: (selection_curl_hidden and not filter_curl_relpath) or (selection_xattr_attr and selection_xattr_flag) or selection_hidden_exec
 falsepositives:
 - Developer installer scripts temporarily writing dotfiles under /tmp or clearing quarantine attributes in local tests
 level: high

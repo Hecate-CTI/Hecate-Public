@@ -19,7 +19,7 @@ detection:
     Image|endswith: /launchctl
     CommandLine|contains: bootstrap
   selection_plist:
-    CommandLine|endswith: /Library/LaunchAgents/com.apple.softwareupdated.plist
+    CommandLine|contains: /Library/LaunchAgents/com.apple.softwareupdated.plist
   condition: selection_launchctl and selection_plist
 falsepositives:
 - A legitimate Apple binary named com.apple.softwareupdated is unlikely, but administrators scripting

@@ -45,6 +45,7 @@ falsepositives:
 level: high
 hunt_id: H-0042
 hecate_review:
-  verdict: keep
+  verdict: park
+  note: Generic web-server/postgres to shell lead; not Drupal or CVE-2026-9082-specific. Matches BAS webworker probes and failed holdout.
 x_hecate_replay_matched: true
 x_hecate_synthetic_holdout_status: failed
