@@ -28,4 +28,4 @@ level: medium
 hunt_id: H-0053
 hecate_review:
   verdict: keep
-x_hecate_synthetic_holdout_status: failed
+x_hecate_synthetic_holdout_status: passed

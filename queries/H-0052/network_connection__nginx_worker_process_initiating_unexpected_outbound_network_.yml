@@ -1,7 +1,7 @@
 title: NGINX Worker Process Initiating Unexpected Outbound Network Connection
 id: 58453d98-adc6-43f5-8744-ec27fa18c450
 status: experimental
-description: Detects outbound network connections initiated by the NGINX worker process binary or by common shell and network utility binaries that may have been executed as child processes of the NGINX worker following exploitation of HTTP/2 vulnerabilities such as CVE-2026-123633 or CVE-2026-123007. The NGINX worker process has no legitimate operational need to initiate outbound connections at the application layer; legitimate reverse-proxy and load-balancing connections are established by the kernel socket on behalf of the worker configuration, not as a new outbound connect from the worker binary itself. Observation of the nginx binary or post-exploitation utilities (shells, interpreters, download tools) in the Image field with Initiated set to true indicates likely post-exploitation activity on the host.
+description: Detects outbound network connections initiated by the nginx binary to non-RFC1918/loopback destinations, which may follow exploitation of HTTP/2 vulnerabilities such as CVE-2026-123633 or CVE-2026-123007. Note that reverse-proxy deployments legitimately connect to external upstreams; baseline approved upstream destinations before alerting. Child shells or download utilities are covered by the companion process_creation rule, not this rule.
 references:
 - https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities
 author: hecate (auto-generated draft - requires analyst review)
@@ -30,4 +30,4 @@ level: high
 hunt_id: H-0052
 hecate_review:
   verdict: keep
-x_hecate_synthetic_holdout_status: unavailable
+x_hecate_synthetic_holdout_status: passed

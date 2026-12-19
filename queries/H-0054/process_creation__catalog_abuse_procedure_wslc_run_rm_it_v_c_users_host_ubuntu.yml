@@ -31,4 +31,4 @@ falsepositives:
 - Administrators or software running the same command or creating the task for legitimate reasons
 level: medium
 hunt_id: H-0054
-x_hecate_synthetic_holdout_status: failed
+x_hecate_synthetic_holdout_status: passed

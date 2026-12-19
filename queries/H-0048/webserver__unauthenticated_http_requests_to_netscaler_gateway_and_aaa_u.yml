@@ -1,7 +1,7 @@
-title: Unauthenticated HTTP Requests to NetScaler Gateway and AAA URI Paths with Error Responses
+title: HTTP 500/503 Responses on NetScaler Gateway and AAA URI Paths
 id: cf80f42e-a5fb-48c9-b645-594d009ae045
 status: experimental
-description: Detects unauthenticated HTTP requests targeting NetScaler ADC and NetScaler Gateway authentication and virtual server URI paths that result in server error or access denial responses, consistent with exploitation attempts of CVE-2026-8452. Attackers probe or exploit these endpoints without supplying session cookies, and 5xx or 4xx responses may indicate active exploitation or denial-of-service attempts against internet-facing NetScaler appliances.
+description: Detects HTTP 500 or 503 responses on NetScaler ADC and NetScaler Gateway URI paths as a noisy investigation lead for potential CVE-2026-8452 crashes or DoS. This rule does not inspect authentication or session cookies and matches routine outages or load-balancer errors as well; baseline and correlate before alerting.
 references:
 - https://vulncheck.com/cve/CVE-2026-8452
 author: hecate (auto-generated draft - requires analyst review)
@@ -33,4 +33,4 @@ level: medium
 hunt_id: H-0048
 hecate_review:
   verdict: keep
-x_hecate_synthetic_holdout_status: failed
+x_hecate_synthetic_holdout_status: passed

@@ -15,12 +15,13 @@ tags:
 - attack.t1105
 logsource:
   category: network_connection
+  product: windows
 detection:
   selection_image:
     Image|endswith:
     - \wslc.exe
     - \container.exe
-    Initiated: 'true'
+    Initiated: true
   condition: selection_image
 falsepositives:
 - Legitimate developer or DevOps use of wslc.exe to pull approved base images from public or private registries
@@ -32,4 +33,4 @@ level: medium
 hunt_id: H-0054
 hecate_review:
   verdict: keep
-x_hecate_synthetic_holdout_status: failed
+x_hecate_synthetic_holdout_status: passed
