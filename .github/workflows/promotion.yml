@@ -21,6 +21,7 @@ jobs:
       promotion: ${{ steps.bundle.outputs.promotion }}
       policy_change: ${{ steps.bundle.outputs.policy_change }}
       control_change: ${{ steps.bundle.outputs.control_change }}
+      maintenance: ${{ steps.bundle.outputs.maintenance }}
       decision: ${{ steps.decision.outputs.decision }}
     steps:
       - name: Checkout promotion PR
@@ -96,7 +97,7 @@ jobs:
         run: uv run --project ../Hecate-Runner hecate-runner audit "$HUNT_ID"
 
       - name: Validate Sigma and scan for credentials
-        if: steps.bundle.outputs.promotion == 'true' && steps.bundle.outputs.hunt_id != ''
+        if: steps.bundle.outputs.promotion == 'true' && (steps.bundle.outputs.hunt_id != '' || steps.bundle.outputs.maintenance == 'true')
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -109,9 +110,12 @@ jobs:
         env:
           HECATE_WORKSPACE: ${{ github.workspace }}
           HUNT_ID: ${{ steps.bundle.outputs.hunt_id }}
+          MAINTENANCE: ${{ steps.bundle.outputs.maintenance }}
         run: |
           if [ -n "$HUNT_ID" ]; then
             decision="$(uv run --project ../Hecate-Runner hecate-runner promotion-check "$HUNT_ID" --json)"
+          elif [ "$MAINTENANCE" = "true" ]; then
+            decision='{"eligible":false,"review_required":true,"reasons":["multi-hunt or query maintenance PR requires human approval"]}'
           else
             decision='{"eligible":false,"review_required":true,"reasons":["promotion policy change requires approval"]}'
           fi

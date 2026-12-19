@@ -152,6 +152,38 @@ def inspect_bundle(base_ref: str, head_ref: str) -> dict[str, Any]:
         else:
             fail(f"Changed path is outside the promotion allowlist: {path}")
 
+    if not manifests and artifact_ids and (
+        len(hunts) != 1 or (hunts and bool(artifact_ids - {hunts[0][0]}))
+    ):
+        # Multi-hunt, query-only, or hunt-deletion maintenance PRs (e.g.
+        # bulk re-transpilation or pruning parked rules) bypass the single-hunt
+        # manifest layout, but always require credential/query validation and
+        # qualified human review (never auto-merge). Research-only PRs remain
+        # disallowed.
+        for path in changed:
+            if Path(path).is_symlink():
+                fail(f"Maintenance PR path is a symlink: {path}")
+        for _, hunt_path in hunts:
+            hunt_file = Path(hunt_path)
+            if hunt_file.exists():
+                if not hunt_file.is_file():
+                    fail(f"Hunt path is not a regular file: {hunt_path}")
+                metadata = frontmatter(hunt_file)
+                expected_id = HUNT_RE.fullmatch(hunt_path).group(3)
+                if metadata.get("hunt_id") != expected_id:
+                    fail(f"Hunt frontmatter ID does not match its path: {hunt_path}")
+        return {
+            "promotion": True,
+            "policy_change": False,
+            "control_change": False,
+            "maintenance": True,
+            "hunt_id": "",
+            "manual_edits": True,
+            "manifest_digest": None,
+            "bundle_paths": sorted(changed),
+            "changed_paths": changed,
+        }
+
     if len(hunts) != 1:
         fail(f"A promotion PR must change exactly one hunt file; found {len(hunts)}")
     hunt_id, hunt_path = hunts[0]
@@ -265,10 +297,15 @@ def inspect_bundle(base_ref: str, head_ref: str) -> dict[str, Any]:
 def validate_bundle(info: dict[str, Any]) -> None:
     import yaml
 
+    maintenance = bool(info.get("maintenance"))
     paths = sorted(set(info["changed_paths"]) | set(info.get("bundle_paths", [])))
     for path in paths:
         candidate = Path(path)
-        if candidate.is_symlink() or not candidate.is_file():
+        if candidate.is_symlink():
+            fail(f"Bundle file is a symlink: {path}")
+        if not candidate.exists() and maintenance:
+            continue
+        if not candidate.is_file():
             fail(f"Bundle file is missing or is a symlink: {path}")
         text = candidate.read_text(encoding="utf-8")
         for pattern in SECRET_PATTERNS:
@@ -558,12 +595,18 @@ def main() -> None:
     if not info.get("promotion"):
         print(json.dumps(info, sort_keys=True))
         set_output(
-            {"promotion": "false", "policy_change": "false", "control_change": "false"}
+            {
+                "promotion": "false",
+                "policy_change": "false",
+                "control_change": "false",
+                "maintenance": "false",
+            }
         )
         return
     if args.command == "validate":
         validate_bundle(info)
-        print(f"Validated {len(info['changed_paths'])} allowlisted file(s) for {info['hunt_id']}.")
+        label = info["hunt_id"] or "maintenance"
+        print(f"Validated {len(info['changed_paths'])} allowlisted file(s) for {label}.")
         return
     print(json.dumps(info, sort_keys=True))
     set_output(
@@ -573,6 +616,7 @@ def main() -> None:
             "promotion": str(info["promotion"]).lower(),
             "policy_change": str(info["policy_change"]).lower(),
             "control_change": str(info.get("control_change", False)).lower(),
+            "maintenance": str(info.get("maintenance", False)).lower(),
         }
     )
 
