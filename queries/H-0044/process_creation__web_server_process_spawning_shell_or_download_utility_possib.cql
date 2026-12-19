@@ -1,1 +1,0 @@
-event_platform=/^Lin$/i ParentBaseFileName=/\/apache2/i or ParentBaseFileName=/\/nginx/i or ParentBaseFileName=/\/php-fpm/i or ParentBaseFileName=/\/php-cgi/i or ParentBaseFileName=/\/httpd/i ImageFileName=/\/sh$/i or ImageFileName=/\/bash$/i or ImageFileName=/\/dash$/i or ImageFileName=/\/curl$/i or ImageFileName=/\/wget$/i

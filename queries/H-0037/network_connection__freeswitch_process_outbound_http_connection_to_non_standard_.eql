@@ -1,1 +1,1 @@
-any where process.executable:"*/freeswitch" and (destination.port like~ (8000, 8080, 8443, 8888, 8899, 9000, 9090, 9999))
+any where process.executable:"*/freeswitch" and (destination.port==8000 or destination.port==8080 or destination.port==8443 or destination.port==8888 or destination.port==8899 or destination.port==9000 or destination.port==9090 or destination.port==9999)

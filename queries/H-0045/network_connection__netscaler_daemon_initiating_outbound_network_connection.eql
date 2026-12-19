@@ -1,1 +1,1 @@
-any where ((process.executable like~ ("*/nsppe", "*/httpd", "*/apache2", "*/apache", "*/lighttpd", "*/fetch", "*/curl")) and network.direction:true) and (destination.port like~ (80, 443, 8080, 8443, 4444, 1337))
+any where ((process.executable like~ ("*/nsppe", "*/httpd", "*/apache2", "*/apache", "*/lighttpd", "*/fetch", "*/curl")) and network.direction=="egress") and (destination.port==80 or destination.port==443 or destination.port==8080 or destination.port==8443 or destination.port==4444 or destination.port==1337)
