@@ -3,7 +3,7 @@ id: 4fc4d79a-1555-4de0-a3cb-3226d3f16f80
 status: experimental
 description: Detects macOS Chrome, Firefox, or Chromium spawning shell or scripting utilities (/sh, /bash, /zsh, /osascript, /python3, /curl, /wget) as child processes. This behavior is consistent with the Falcon/XG browser-based C2 framework, which sideloads malicious extensions into browsers and relays operator commands through the browser context. Legitimate browsers rarely spawn these processes under normal operation.
 references:
-- https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8.jpg
+- https://unit42.paloaltonetworks.com/falcon-c2-browser-compromise/
 author: hecate (auto-generated draft - requires analyst review)
 date: '2026-12-03'
 tags:
