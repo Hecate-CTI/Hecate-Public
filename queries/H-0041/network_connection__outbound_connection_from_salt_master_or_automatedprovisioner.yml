@@ -32,4 +32,4 @@ level: high
 hunt_id: H-0041
 hecate_review:
   verdict: keep
-x_hecate_synthetic_holdout_status: unavailable
+x_hecate_synthetic_holdout_status: passed
