@@ -1,1 +1,1 @@
-any where dns.question.name like~ ("profitnow.io", "*.profitnow.io")
+network where dns.question.name like~ ("profitnow.io", "*.profitnow.io")

@@ -1,1 +1,1 @@
-QueryName=/^profitnow\.io$/i or QueryName=/\.profitnow\.io$/i
+#event_simpleName=/^DnsRequest$/i (DomainName=/^profitnow\.io$/i or DomainName=/\.profitnow\.io$/i)

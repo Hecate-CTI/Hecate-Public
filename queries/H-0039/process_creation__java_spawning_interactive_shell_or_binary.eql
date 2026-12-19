@@ -1,1 +1,1 @@
-any where process.parent.executable:"*/java" and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/zsh", "*/curl", "*/wget", "*/python3", "*/nc", "*/whoami", "*/id"))
+process where process.parent.executable:"*/java" and (process.executable like~ ("*/sh", "*/bash", "*/dash", "*/zsh", "*/curl", "*/wget", "*/python3", "*/nc", "*/whoami", "*/id"))

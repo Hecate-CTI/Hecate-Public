@@ -1,1 +1,1 @@
-event_platform=/^Lin$/i ParentBaseFileName=/\/sogod$/i ImageFileName=/\/sh$/i or ImageFileName=/\/bash$/i or ImageFileName=/\/dash$/i or ImageFileName=/\/python3$/i or ImageFileName=/\/curl$/i or ImageFileName=/\/wget$/i or ImageFileName=/\/nc$/i
+#event_simpleName=/^ProcessRollup2$/i event_platform=/^Lin$/i ParentBaseFileName=/\/sogod$/i (ImageFileName=/\/sh$/i or ImageFileName=/\/bash$/i or ImageFileName=/\/dash$/i or ImageFileName=/\/python3$/i or ImageFileName=/\/curl$/i or ImageFileName=/\/wget$/i or ImageFileName=/\/nc$/i)
