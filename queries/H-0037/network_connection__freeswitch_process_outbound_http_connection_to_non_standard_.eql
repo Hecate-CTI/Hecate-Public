@@ -1,1 +1,1 @@
-any where process.executable:"*/freeswitch" and (destination.port==8000 or destination.port==8080 or destination.port==8443 or destination.port==8888 or destination.port==8899 or destination.port==9000 or destination.port==9090 or destination.port==9999)
+network where process.executable:"*/freeswitch" and (destination.port==8000 or destination.port==8080 or destination.port==8443 or destination.port==8888 or destination.port==8899 or destination.port==9000 or destination.port==9090 or destination.port==9999)

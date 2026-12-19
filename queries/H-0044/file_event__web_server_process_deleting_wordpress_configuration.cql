@@ -1,1 +1,1 @@
-TargetFilename=/\/wp-config\.php$/i or TargetFilename=/\/wp-config-sample\.php$/i or TargetFilename=/\/\.htaccess$/i or TargetFilename=/\/\.user\.ini$/i Image=/\/php-fpm/i or Image=/\/php-cgi/i or Image=/\/apache2/i or Image=/\/httpd/i or Image=/\/nginx/i
+(TargetFileName=/\/wp-config\.php$/i or TargetFileName=/\/wp-config-sample\.php$/i or TargetFileName=/\/\.htaccess$/i or TargetFileName=/\/\.user\.ini$/i) (Image=/\/php-fpm/i or Image=/\/php-cgi/i or Image=/\/apache2/i or Image=/\/httpd/i or Image=/\/nginx/i)

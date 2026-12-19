@@ -1,1 +1,1 @@
-TargetFilename=/\/Library\/Application Support\/Google\/Chrome\/External Extensions\//i or TargetFilename=/\/Library\/Application Support\/Google\/Chrome\/NativeMessagingHosts\//i or TargetFilename=/\/Library\/Application Support\/Firefox\/Extensions\//i
+TargetFileName=/\/Library\/Application Support\/Google\/Chrome\/External Extensions\//i or TargetFileName=/\/Library\/Application Support\/Google\/Chrome\/NativeMessagingHosts\//i or TargetFileName=/\/Library\/Application Support\/Firefox\/Extensions\//i
