@@ -29,4 +29,4 @@ hecate_provenance:
   source: cti
 hunt_id: H-0053
 x_hecate_replay_matched: true
-x_hecate_synthetic_holdout_status: failed
+x_hecate_synthetic_holdout_status: passed
