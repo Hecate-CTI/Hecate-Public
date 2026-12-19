@@ -22,11 +22,14 @@ detection:
     cs-uri-query|contains:
     - ''''
     - '%27'
-    - --
-    - /*
+    - '-- '
+    - '%2d%2d'
+    - '/*!'
     - pg_sleep
-    - union
-    - select
+    - 'union '
+    - 'union%20'
+    - 'select '
+    - 'select%20'
     - chr(
     - 'copy '
     - 'program '

@@ -1,1 +1,0 @@
-any where process.executable:"*/python3" and process.command_line:"*tooling/checker/checker.py*"

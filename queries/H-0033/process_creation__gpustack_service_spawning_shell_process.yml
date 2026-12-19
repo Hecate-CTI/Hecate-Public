@@ -35,3 +35,6 @@ falsepositives:
 - Legitimate administrative scripts or container entrypoint wrappers
 level: high
 hunt_id: H-0033
+hecate_review:
+  verdict: keep
+  note: Behavioral GPUStack daemon-to-shell rule; validate against customer container entrypoint wrappers before alerting.
