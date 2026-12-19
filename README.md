@@ -89,6 +89,28 @@ Synthetic replay, local BAS matches, smoke checks, native search matches and
 correlated fired alerts remain distinct evidence. See [BAS boundaries](https://github.com/Hecate-Org/Hecate-Runner/blob/main/docs/BAS_AUTOMATION.md)
 and [release controls](https://github.com/Hecate-Org/Hecate-Runner/blob/main/docs/COMMUNITY_RELEASES.md).
 
+## Native query caveats before production deployment
+
+All rules in `queries/` remain `status: experimental` until baselined and validated on
+production telemetry. Before enabling a native query in a customer SIEM:
+
+- **Splunk (`.spl`):** Generated queries omit `index=` and `sourcetype=` scoping and use
+  raw Sysmon/W3C field names (e.g. `Image`, `CommandLine`, `DestinationIp`, `Hashes`,
+  `cs-uri-stem`) rather than CIM data-model fields. Add your environment's index/sourcetype
+  or map fields to CIM before scheduling alerts.
+- **Elastic (`.eql`):** Non-Windows and OS-neutral `process_creation`/`image_load` hash rules
+  map to ECS `process.hash.*`/`file.hash.*`; `webserver` HTTP cookie rules reference
+  `http.request.headers.cookie`, which may require custom ingestion mapping.
+- **Microsoft Sentinel / MDE (`.kql`):** HTTP/proxy/webserver and `Initiated`-directional
+  network rules are omitted where KQL table mappings are unavailable; DNS rules target
+  `_Im_Dns` (ASIM).
+- **CrowdStrike CQL (`.cql`), SentinelOne S1QL (`.s1ql`), Rapid7 LEQL (`.leql`):** Rules
+  using unsupported predicates (e.g. non-Windows `Initiated`, combined `Hashes` on CQL/S1QL)
+  are intentionally omitted rather than emitting broken queries.
+- **Holdout tags:** `x_hecate_synthetic_holdout_status: failed` acts as a deployment safety
+  blocker in `Hecate-Runner` and must only be cleared by re-running the holdout evaluation,
+  not edited away manually.
+
 ## Synthetic lab query checks
 
 From this workspace, run `../Hecate-Runner/.venv/bin/python scripts/synthetic_lab_check.py`

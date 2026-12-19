@@ -208,3 +208,46 @@ class FixtureCleanupPathTests(unittest.TestCase):
         with patch.object(gate, "git_changed_paths", return_value=["research/R-0100.md"]), patch.object(Path, "exists", return_value=False), patch.object(Path, "is_symlink", return_value=True):
             with self.assertRaises(SystemExit):
                 gate.inspect_bundle("base", "head")
+
+
+class MaintenanceBundleGateTests(unittest.TestCase):
+    def test_multi_hunt_and_query_only_changes_require_manual_review(self):
+        paths = [
+            "hunts/2026/Q4/H-0030.md",
+            "queries/H-0030/rule.yml",
+            "queries/H-0053/rule.eql",
+        ]
+        with patch.object(gate, "git_changed_paths", return_value=paths), patch.object(Path, "exists", return_value=False):
+            result = gate.inspect_bundle("base", "head")
+        self.assertTrue(result["promotion"])
+        self.assertTrue(result["maintenance"])
+        self.assertTrue(result["manual_edits"])
+        self.assertFalse(result["control_change"])
+        self.assertEqual(result["hunt_id"], "")
+
+    def test_manifest_with_multiple_hunts_is_still_rejected(self):
+        paths = [
+            "hunts/2026/Q4/H-0030.md",
+            "hunts/2026/Q4/H-0033.md",
+            "promotion-manifests/H-0030-abcdef123456.json",
+        ]
+        with patch.object(gate, "git_changed_paths", return_value=paths):
+            with self.assertRaises(SystemExit):
+                gate.inspect_bundle("base", "head")
+
+    def test_maintenance_pr_cannot_smuggle_outside_allowlist(self):
+        paths = [
+            "queries/H-0030/rule.eql",
+            "scripts/promotion_gate.py",
+        ]
+        with patch.object(gate, "git_changed_paths", return_value=paths):
+            with self.assertRaises(SystemExit):
+                gate.inspect_bundle("base", "head")
+
+    def test_maintenance_validate_skips_deleted_files_but_rejects_symlinks(self):
+        info = {"maintenance": True, "changed_paths": ["queries/H-0030/deleted.eql"]}
+        with patch.object(Path, "is_symlink", return_value=False), patch.object(Path, "exists", return_value=False):
+            gate.validate_bundle(info)
+        with patch.object(Path, "is_symlink", return_value=True):
+            with self.assertRaises(SystemExit):
+                gate.validate_bundle(info)
