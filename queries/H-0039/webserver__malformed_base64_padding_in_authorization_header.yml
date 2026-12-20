@@ -26,3 +26,4 @@ hunt_id: H-0039
 hecate_review:
   verdict: keep
   notes: Primary exploit-surface lead; field names vary by web pipeline — map Authorization at deploy time.
+x_hecate_synthetic_holdout_status: passed

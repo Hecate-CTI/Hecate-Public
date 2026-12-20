@@ -37,4 +37,5 @@ level: medium
 hunt_id: H-0021
 hecate_review:
   verdict: pass
-  reason: Scoped to Node-RED worker execution spawning standard POSIX shells with command execution flags.
+  reason: Scoped to Node-RED worker execution (node/nodejs with node-red in ParentCommandLine) spawning POSIX shells or download/interpreter utilities regardless of flags.
+x_hecate_synthetic_holdout_status: passed

@@ -1,7 +1,7 @@
 title: Process Execution From WordPress Upgrade Staging Directory
 id: c7c306d0-59a6-4e6c-9ab2-26742b629c87
 status: experimental
-description: Detects process execution originating from WordPress upgrade staging directories (/wp-content/upgrade/*), which indicates exploitation of CVE-2026-119977 TOCTOU race condition during WordPress core upgrades. Attackers exploit predictable staging paths to execute arbitrary code during the upgrade window.
+description: Detects either web/PHP workers spawning shells or download utilities (/sh, /bash, /dash, /curl, /wget), OR any command line referencing /wp-content/upgrade/. Both branches can fire on routine WordPress upgrades and maintenance; correlate with CVE-2026-119977 upgrade windows and unexpected payloads before alerting.
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-119977
 author: hecate (reviewed)
@@ -31,7 +31,8 @@ detection:
 falsepositives:
 - Legitimate WordPress upgrade processes that spawn helper utilities (rare)
 - Custom WordPress maintenance scripts executed from staging directories
-level: high
+level: medium
 hunt_id: H-0031
 hecate_review:
   verdict: keep
+x_hecate_synthetic_holdout_status: passed

@@ -28,3 +28,4 @@ level: critical
 hunt_id: H-0043
 hecate_review:
   verdict: keep
+x_hecate_synthetic_holdout_status: passed

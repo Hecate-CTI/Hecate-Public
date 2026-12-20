@@ -36,3 +36,4 @@ hunt_id: H-0036
 hecate_review:
   verdict: keep
   notes: Requires local API host plus cross-origin Origin/Referer; dropped bare product API POST.
+x_hecate_synthetic_holdout_status: passed
