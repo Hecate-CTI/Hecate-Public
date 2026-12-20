@@ -1,7 +1,7 @@
 title: SOGo Webmail Calendar .ics XSS Payload Attempt (CVE-2026-8496)
 id: a7f902e3-1c4d-4d62-9e5a-4f38b1234567
 status: experimental
-description: Detects HTTP requests targeting SOGo webmail calendar endpoints containing SVG/event-handler XSS primitives consistent with CVE-2026-8496 (.ics DESCRIPTION payload). Correlate with email/MIME gateway inspection for text/calendar attachments containing <svg or onrepeat handlers.
+description: Detects HTTP requests targeting SOGo webmail endpoints whose URL query string (cs-uri-query) contains SVG or event-handler XSS primitives associated with CVE-2026-8496 (.ics DESCRIPTION payload). This rule only inspects URL query strings and will miss payloads delivered exclusively in POST bodies or email text/calendar attachments; correlate with email/MIME gateway inspection.
 references:
 - https://vulncheck.com/cve/CVE-2026-8496
 author: hecate (detection engineering review)
@@ -29,3 +29,4 @@ level: medium
 hunt_id: H-0047
 hecate_review:
   verdict: keep
+x_hecate_synthetic_holdout_status: passed
