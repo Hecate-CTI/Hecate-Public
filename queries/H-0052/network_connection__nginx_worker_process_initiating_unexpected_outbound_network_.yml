@@ -26,7 +26,7 @@ falsepositives:
 - NGINX modules or third-party integrations that legitimately open outbound sockets (e.g., upstream health checks implemented via a custom dynamic module)
 - System monitoring or diagnostic scripts running under the same user account as the NGINX worker that happen to share a binary path fragment
 - Package managers or update scripts invoked by an administrator that briefly run curl or wget under the web server account
-level: high
+level: medium
 hunt_id: H-0052
 hecate_review:
   verdict: keep

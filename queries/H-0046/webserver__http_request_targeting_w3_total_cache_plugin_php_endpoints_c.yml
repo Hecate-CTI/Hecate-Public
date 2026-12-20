@@ -18,16 +18,14 @@ detection:
   selection_disclosure:
     cs-uri-query|contains:
     - f_array
-    - f_array%5B
     - ../
     - '%2e%2e'
     - wp-config
     - /etc/passwd
   condition: selection_plugin_path and selection_php_endpoint and selection_disclosure
 falsepositives:
-- Legitimate WordPress installations with W3 Total Cache where administrators or automated processes access plugin PHP endpoints directly
-- Security scanners and vulnerability assessment tools performing routine web application scanning against WordPress installations
-- WordPress cron jobs or internal health checks that invoke plugin PHP files
+- Authorized vulnerability scanners or penetration tests probing W3 Total Cache PHP endpoints with traversal or file-disclosure parameters
+- Custom WordPress plugins or monitoring tools passing f_array, wp-config, or traversal-like query strings to W3 Total Cache PHP endpoints (rare)
 level: high
 hunt_id: H-0046
 hecate_review:

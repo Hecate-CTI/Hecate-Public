@@ -1,1 +1,1 @@
-where(uri_path=/^.*\/wp-content\/plugins\/w3-total-cache\/.*$/i AND uri_path=/^.*\.php$/i AND (uri_query=/^.*f_array.*$/i OR uri_query=/^.*f_array%5B.*$/i OR uri_query=/^.*\.\.\/.*$/i OR uri_query=/^.*%2e%2e.*$/i OR uri_query=/^.*wp-config.*$/i OR uri_query=/^.*\/etc\/passwd.*$/i))
+where(uri_path=/^.*\/wp-content\/plugins\/w3-total-cache\/.*$/i AND uri_path=/^.*\.php$/i AND (uri_query=/^.*f_array.*$/i OR uri_query=/^.*\.\.\/.*$/i OR uri_query=/^.*%2e%2e.*$/i OR uri_query=/^.*wp-config.*$/i OR uri_query=/^.*\/etc\/passwd.*$/i))

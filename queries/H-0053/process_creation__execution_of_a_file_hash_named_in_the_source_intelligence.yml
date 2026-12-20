@@ -1,15 +1,14 @@
 title: Execution of a file hash named in the source intelligence
 id: 668652c8-f8b3-4f07-a81a-94ff43919a35
 status: experimental
-description: 'Deterministic IOC rule built from the indicators the source intelligence published, with
-  no model involvement. Matches a process whose image hash is an executable the source published. Hashes
-  of archives, documents, network content and in-memory payloads are excluded: no process image carries
-  them.'
+description: 'Deterministic IOC rule built from the indicators the source intelligence published, with no model involvement. Matches a process whose executable image hash equals the published Unknown Stealer SHA256. Caveat: process_creation Hashes only matches if the hash belongs to an executed binary image (not a JAR or script loaded by java.exe), and process.hash telemetry coverage was not verified in the lab profile.'
 references:
 - https://threatfox.abuse.ch/ioc/2065054/
 author: hecate (auto-generated from source indicators - requires analyst review)
 date: '2026-12-03'
-tags: []
+tags:
+- attack.t1059
+- attack.t1105
 logsource:
   category: process_creation
 detection:
