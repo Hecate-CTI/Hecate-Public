@@ -25,7 +25,6 @@ detection:
     - '||'
     - ../
     - '%3b'
-    - '%3B'
     - '%60'
     - '%24('
   condition: selection_uri and selection_cookie

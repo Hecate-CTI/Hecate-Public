@@ -17,19 +17,18 @@ detection:
     cs-uri-query|contains:
     - filter[
     - filter%5B
-    - filter%5b
   selection_sqli:
     cs-uri-query|contains:
     - ''''
     - '%27'
     - '-- '
     - '%2d%2d'
-    - '/*!'
+    - /*!
     - pg_sleep
     - 'union '
-    - 'union%20'
+    - union%20
     - 'select '
-    - 'select%20'
+    - select%20
     - chr(
     - 'copy '
     - 'program '
