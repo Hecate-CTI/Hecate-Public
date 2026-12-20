@@ -33,8 +33,6 @@ detection:
     - \regsvr32.exe
     - \python.exe
     - \python3.exe
-    - \python.exe
-    - \python3.exe
   condition: selection_parent and selection_child
 falsepositives:
 - Rare FortiClient maintenance that legitimately shells out (validate publisher and command line)
@@ -43,3 +41,4 @@ hunt_id: H-0036
 hecate_review:
   verdict: keep
   notes: Narrowed from any FortiVRS child to script/LOLBIN children only.
+x_hecate_synthetic_holdout_status: passed

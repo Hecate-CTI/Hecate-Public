@@ -22,3 +22,4 @@ falsepositives:
 - Unrelated JVM crashes due to OutOfMemory or native library segmentation faults
 level: medium
 hunt_id: H-0039
+x_hecate_synthetic_holdout_status: passed

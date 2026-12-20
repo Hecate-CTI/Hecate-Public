@@ -41,3 +41,4 @@ hunt_id: H-0039
 hecate_review:
   verdict: keep
   notes: Demoted from primary to secondary post-exploit; prefer Base64 auth anomaly + crash correlation.
+x_hecate_synthetic_holdout_status: passed

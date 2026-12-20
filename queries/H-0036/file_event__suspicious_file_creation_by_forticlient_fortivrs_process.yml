@@ -36,3 +36,4 @@ hecate_review:
   verdict: pass
   reviewed_by: analyst
   notes: Requires payload/script extensions (.exe/.dll/.bat/.ps1/.vbs/.cmd). Removed dead benign filters that could never match the target selection.
+x_hecate_synthetic_holdout_status: passed
