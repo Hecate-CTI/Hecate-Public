@@ -1,14 +1,13 @@
-title: macOS ClickFix Stealer Outbound Connection to Campaign Infrastructure
+title: macOS connection to reported ClickFix infrastructure
 id: dc242e07-b8ae-4c91-aede-fb9fc79dec55
 status: experimental
-description: Detects outbound connections to Huntress-reported ClickFix delivery hosts or
-  to the stealer C2 address on the nonstandard HTTP port 8133/tcp. Address match alone is a
-  lead; port 8133 to the C2 IP is higher confidence and should be prioritized.
+description: Review destination and process context. Prioritize the reported port and address pair, and recheck
+  ownership before using any address match.
 references:
 - https://www.huntress.com/blog/mac-crypto-draining-malware
-author: hecate (portfolio triage)
-date: "2026-11-25"
-modified: "2026-11-26"
+author: Hecate
+date: '2026-11-25'
+modified: '2026-12-20'
 tags:
 - attack.t1105
 - attack.t1071.001
@@ -27,29 +26,30 @@ detection:
 falsepositives:
 - Lab replay against published infrastructure
 - IP reuse after hosting churn (verify ASN/port/process)
-level: high
+level: medium
 hecate_provenance:
 - value: 193.29.224.151
   type: ipv4
   role: download
-  status: active
+  status: historical
   confidence: medium
   source: https://www.huntress.com/blog/mac-crypto-draining-malware
   evidence: Delivery hosting in Aeza pool
 - value: 77.221.152.34
   type: ipv4
   role: staging
-  status: active
+  status: historical
   confidence: medium
   source: https://www.huntress.com/blog/mac-crypto-draining-malware
   evidence: Delivery hosting in Aeza pool
 - value: 138.124.118.69
   type: ipv4
   role: c2
-  status: active
+  status: historical
   confidence: high
   source: https://www.huntress.com/blog/mac-crypto-draining-malware
   evidence: Stealer C2 over HTTP on 8133/tcp
 hunt_id: H-0038
 hecate_review:
-  verdict: keep
+  verdict: pending
+  use: investigation only

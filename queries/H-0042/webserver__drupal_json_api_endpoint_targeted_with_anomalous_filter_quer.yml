@@ -1,10 +1,11 @@
-title: Drupal JSON:API Endpoint Targeted with Anomalous Filter Query Parameters
+title: Drupal JSON:API filters with SQL-like syntax
 id: 12b71978-9ee3-4efe-ae63-8469a9885e27
 status: experimental
-description: Detects a narrow set of SQL-like strings in JSON:API filter parameters. This is an investigation lead and does not prove CVE-2026-9082 exploitation or cover all vulnerable Drupal endpoints, encodings, or payloads.
+description: Optional PostgreSQL lead. Look for stronger SQL markers or a quote coupled with comment syntax. An
+  isolated apostrophe or ordinary name is insufficient.
 references:
 - https://www.drupal.org/sa-core-2026-004
-author: hecate (auto-generated draft - requires analyst review)
+author: Hecate
 date: '2026-11-27'
 tags:
 - attack.t1190
@@ -12,33 +13,45 @@ logsource:
   category: webserver
 detection:
   selection_path:
-    cs-uri-stem|contains: /jsonapi/
+    cs-uri-stem|startswith: /jsonapi/
   selection_filter:
     cs-uri-query|contains:
     - filter[
     - filter%5B
   selection_sqli:
     cs-uri-query|contains:
+    - pg_sleep(
+    - pg_sleep%28
+    - union select
+    - union%20select
+    - union+select
+    - union%20all%20select
+    - chr(
+    - copy%20program
+  condition: selection_path and selection_filter and (selection_sqli or selection_version_comment or (selection_quote
+    and selection_comment))
+  selection_version_comment:
+    cs-uri-query|contains|all:
+    - '!'
+    - select
+    - '*/'
+  selection_quote:
+    cs-uri-query|contains:
     - ''''
     - '%27'
-    - '-- '
+  selection_comment:
+    cs-uri-query|contains:
+    - --
     - '%2d%2d'
-    - /*!
-    - pg_sleep
-    - 'union '
-    - union%20
-    - 'select '
-    - select%20
-    - chr(
-    - 'copy '
-    - 'program '
-  condition: selection_path and selection_filter and selection_sqli
 falsepositives:
-- Legitimate decoupled Drupal front-end applications querying the JSON:API with filter parameters for content retrieval
+- Legitimate decoupled Drupal front-end applications querying the JSON:API with filter parameters for content
+  retrieval
 - Automated content management scripts or CI/CD pipelines interacting with Drupal JSON:API endpoints
 - Security scanners and vulnerability assessment tools probing web application endpoints
 level: medium
 hunt_id: H-0042
 hecate_review:
-  verdict: keep
-x_hecate_synthetic_holdout_status: passed
+  verdict: pending
+  use: investigation only
+x_hecate_synthetic_holdout_status: pending
+modified: '2026-12-20'

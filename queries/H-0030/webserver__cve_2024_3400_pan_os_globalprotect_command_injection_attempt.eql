@@ -1,1 +1,1 @@
-any where (http.request.method:"POST" and url.path:"*/ssl-vpn/hipreport.esp*") and (http.request.headers.cookie like~ ("*`*", "*$(*", "*${*", "*;*", "*|*", "*&&*", "*||*", "*../*", "*%3b*", "*%60*", "*%24(*"))
+any where (http.request.method:"POST" and url.path:"*/ssl-vpn/hipreport.esp") and http.request.headers.cookie regex~ " *(.*; *)?SESSID=[^;]*([`]|[$][({]|[|]|[.][.][/]|%3[bB]|%60|%24[(]|%7[cC]|%26%26|[&][&]).*"

@@ -1,1 +1,1 @@
-EventType = "Process Creation" AND (EndpointOS = "osx" AND ((TgtProcImagePath endswithCIS "/launchctl" AND TgtProcCmdLine containsCIS "bootstrap") AND TgtProcCmdLine containsCIS "/Library/LaunchAgents/com.apple.softwareupdated.plist"))
+EventType = "Process Creation" AND (EndpointOS = "osx" AND ((TgtProcImagePath endswithCIS "/launchctl" AND TgtProcCmdLine containsCIS " bootstrap ") AND TgtProcCmdLine containsCIS "/Library/LaunchAgents/com.apple.softwareupdated.plist"))
