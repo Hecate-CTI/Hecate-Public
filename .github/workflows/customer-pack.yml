@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: Hecate-CTI/Hecate-Core
-          ref: 9a58ca4d90e6bb9a613b0e4b36cfcb2d4a8da7a2  # Core PR 91
+          ref: ${{ vars.HECATE_CORE_REF || 'main' }}
           path: Hecate-Core
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
           repository: Hecate-CTI/Hecate-Runner
-          ref: 5725f2ab53bc5824e44b5ab2e87116832c63fa9f  # Runner PR 160
+          ref: ${{ vars.HECATE_RUNNER_REF || 'main' }}
           path: Hecate-Runner
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
