@@ -134,3 +134,39 @@ publication workflow; ordinary hunt/query content is not a release bundle.
 
 Review [LICENSE](LICENSE), [LICENSES.md](LICENSES.md) and source attribution before
 redistributing imported content.
+
+## Customer pack checks
+
+Use the matching Runner and Core revisions in sibling checkouts. The fixed selection in
+`scripts/customer_pack.py` excludes planning and retired material. Work in a private copy
+for testing and keep real telemetry, reviewer identities and credentials there.
+
+```bash
+export HECATE_WORKSPACE="$PWD"
+../Hecate-Runner/.venv/bin/hecate-agent hunt validate
+../Hecate-Runner/.venv/bin/python -m pytest -q tests
+../Hecate-Runner/.venv/bin/python scripts/customer_pack.py build ../candidate --preview
+../Hecate-Runner/.venv/bin/python scripts/customer_pack.py verify ../candidate --preview
+```
+
+Preview is for review only. The package keeps the catalog's directory layout and copies
+the reviewed Markdown verbatim. Hunt metadata binds the exact Sigma and native file
+inventory. Refresh controls, regenerate supported translations and update the inventory
+before submitting changed content for review. Old holdouts do not transfer to new rules.
+
+1. Check sources, redistribution rights, privacy, rule scope, ambiguous cases and
+   telemetry evidence. Review the actual fields and native queries, including any
+   platform-specific assumptions. Resolve findings through the normal analyst review.
+2. Finalize the lifecycle decision, validation evidence and publication checks before
+   source attestation. Keep an unvalidated or pending revision blocked.
+3. Run `hecate-runner source-review H-XXXX` against the final review workspace.
+   Only the reviewer should attest the inspected digest using the command's approval
+   option and a public-safe role identifier. Keep the identity mapping private.
+4. Build into a fresh directory and verify it with the same commands without the preview
+   flag. The release checks fail on stale content, unmatched translations, broken links,
+   unapproved hunts and failed regression examples. CI only checks preview and test
+   fixtures. It never approves, publishes or deploys an artifact.
+
+Replay examples under `tests/replay_cases` are synthetic review material. They are
+separate from private continuous replay and withheld evaluations. Never use these
+examples as a production baseline.
