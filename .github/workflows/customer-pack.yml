@@ -1,0 +1,41 @@
+name: Customer pack integrity
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: Hecate-Public
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: Hecate-CTI/Hecate-Core
+          ref: 9a58ca4d90e6bb9a613b0e4b36cfcb2d4a8da7a2  # Core PR 91
+          path: Hecate-Core
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: Hecate-CTI/Hecate-Runner
+          ref: 5725f2ab53bc5824e44b5ab2e87116832c63fa9f  # Runner PR 160
+          path: Hecate-Runner
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Check translations, regression cases, privacy and review gates
+        working-directory: Hecate-Public
+        env:
+          HECATE_WORKSPACE: ${{ github.workspace }}/Hecate-Public
+        run: |
+          uv sync --project ../Hecate-Runner --dev --frozen --python 3.13
+          ../Hecate-Runner/.venv/bin/hecate-agent hunt validate
+          ../Hecate-Runner/.venv/bin/python -m pytest -q tests
+          ../Hecate-Runner/.venv/bin/python scripts/customer_pack.py build "$RUNNER_TEMP/pack" --preview
+          ../Hecate-Runner/.venv/bin/python scripts/customer_pack.py verify "$RUNNER_TEMP/pack" --preview

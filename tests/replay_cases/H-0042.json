@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "hunt_id": "H-0042",
+  "rules": {
+    "webserver__drupal_json_api_endpoint_targeted_with_anomalous_filter_quer.yml": {
+      "rule_sha256": "c983499f28fcffff669e20b0b5fa14f039d793fee1b4bac3fe628c969820f2d5",
+      "source_reference": "https://www.drupal.org/sa-core-2026-004",
+      "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
+      "positive": [
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[x][path]=title&filter[x][value]=a%27%20union%20select%201"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/user/user",
+          "cs-uri-query": "filter[u][path]=pg_sleep(5)"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/page",
+          "cs-uri-query": "filter%5Ba%5D%5Bpath%5D=title&filter%5Ba%5D%5Bvalue%5D=1%27%2d%2d"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/taxonomy_term/tags",
+          "cs-uri-query": "filter[t][path]=name&filter[t][value]=/*!50000select%201*/"
+        }
+      ],
+      "benign": [
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[status]=1&filter[category]=select-menu"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[slug]=union-square-event"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/page",
+          "cs-uri-query": "filter[title]=copy-edit-guide"
+        },
+        {
+          "cs-uri-stem": "/api/v1/items",
+          "cs-uri-query": "filter[q]=pg_sleep(5)"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[author]=O%27Connor"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[author]=O'Connor"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=union%20meeting"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=/sale!"
+        }
+      ]
+    }
+  }
+}
