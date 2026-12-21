@@ -1,1 +1,1 @@
-file where file.path like~ ("/etc/cron.d/*", "/var/spool/cron/*", "/var/appweb/sslvpndocs/*")
+file where (file.path like~ ("/etc/cron.d/*", "/var/spool/cron/*")) or (file.path:"/var/appweb/sslvpndocs/*" and ((process.executable like~ ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget")) or (file.path like~ ("*.sh", "*.py", "*.pl", "*.php", "*.jsp", "*.cgi", "*.elf", "*.tar", "*.tgz", "*.tar.gz", "*.zip")) or (file.path:"*/images/*" and (not (file.path like~ ("*.png", "*.jpg", "*.jpeg", "*.gif", "*.svg", "*.ico", "*.webp", "*.avif"))))))
