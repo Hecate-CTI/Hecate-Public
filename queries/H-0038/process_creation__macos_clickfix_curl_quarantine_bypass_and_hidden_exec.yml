@@ -1,10 +1,11 @@
-title: macOS ClickFix Behavioral Curl Staging, Quarantine Removal, or Hidden /tmp Execution
+title: macOS hidden staging or quarantine attribute change
 id: e4d12f0c-9a3b-4c5e-8d1a-3b9f7e12c042
 status: experimental
-description: 'Detects behavioral macOS ClickFix loader patterns independent of specific C2 IPs: curl downloading hidden dotfiles into /tmp, xattr stripping com.apple.quarantine, or shells/osascript executing hidden files in /tmp or /Users caches.'
+description: Look for hidden temporary paths, explicit quarantine deletion or clearing attributes on a hidden
+  staging path. Require related execution evidence to identify a chain.
 references:
 - https://www.huntress.com/blog/mac-crypto-draining-malware
-author: hecate (detection engineering review)
+author: Hecate
 date: '2026-12-04'
 tags:
 - attack.t1105
@@ -14,34 +15,39 @@ logsource:
   category: process_creation
   product: macos
 detection:
-  selection_curl_hidden:
-    Image|endswith: /curl
-    CommandLine|contains:
-    - /tmp/.
-    - -o .
-  filter_curl_relpath:
-    CommandLine|contains: -o ./
   selection_xattr_attr:
     Image|endswith: /xattr
     CommandLine|contains: com.apple.quarantine
   selection_xattr_flag:
     CommandLine|contains:
-    - -d
-    - -c
-    - -r
-  selection_hidden_exec:
+    - ' -d '
+    - ' -dr '
+    - ' -rd '
+  condition: (selection_staging and (selection_temp_tools or selection_clear_hidden)) or (selection_xattr_attr
+    and selection_xattr_flag)
+  selection_clear_hidden:
+    Image|endswith: /xattr
+    CommandLine|contains:
+    - ' -c '
+    - ' -cr '
+    - ' -rc '
+  selection_staging:
+    CommandLine|contains:
+    - /tmp/.
+    - /Users/Shared/.
+  selection_temp_tools:
     Image|endswith:
+    - /curl
     - /sh
     - /bash
     - /zsh
     - /osascript
-    CommandLine|contains:
-    - /tmp/.
-    - /Users/Shared/.
-  condition: (selection_curl_hidden and not filter_curl_relpath) or (selection_xattr_attr and selection_xattr_flag) or selection_hidden_exec
 falsepositives:
-- Developer installer scripts temporarily writing dotfiles under /tmp or clearing quarantine attributes in local tests
-level: high
+- Developer installer scripts temporarily writing dotfiles under /tmp or clearing quarantine attributes in local
+  tests
+level: medium
 hunt_id: H-0038
 hecate_review:
-  verdict: keep
+  verdict: pending
+  use: investigation only
+modified: '2026-12-20'

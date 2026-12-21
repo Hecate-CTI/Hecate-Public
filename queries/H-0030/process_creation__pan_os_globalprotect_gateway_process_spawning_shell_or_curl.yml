@@ -1,10 +1,11 @@
-title: PAN-OS GlobalProtect Gateway Process Spawning Shell or Curl
+title: GlobalProtect gateway service child process
 id: 853fe915-5dd7-4540-bc83-12e24224ba54
 status: experimental
-description: Detects PAN-OS GlobalProtect gateway processes (pan_comm, nginx, httpd) spawning shell interpreters (/bin/sh, /bin/bash) or curl, indicating potential exploitation of CVE-2024-3400 command injection vulnerability. The gateway process executing arbitrary commands with root privileges is consistent with successful remote code execution.
+description: Scope to known gateways. Inspect service lineage and correlate with anomalous sessions. Administrative
+  diagnostics and routine workers also match.
 references:
 - https://security.paloaltonetworks.com/CVE-2024-3400
-author: hecate (auto-generated draft - requires analyst review)
+author: Hecate
 date: '2026-11-09'
 tags:
 - attack.t1059.004
@@ -32,7 +33,9 @@ detection:
 falsepositives:
 - Legitimate administrative scripts executed by PAN-OS gateway processes during maintenance or updates
 - Vendor-authorized diagnostic or troubleshooting commands spawned by gateway services
-level: high
+level: medium
 hunt_id: H-0030
 hecate_review:
-  verdict: keep
+  verdict: pending
+  use: investigation only
+modified: '2026-12-20'

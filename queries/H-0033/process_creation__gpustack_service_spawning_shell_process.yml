@@ -1,10 +1,11 @@
-title: GPUStack Service Spawning Shell Process
+title: GPUStack service shell or network utility child
 id: 89b9c8e8-43f6-5676-c56e-b6d94edf82ef
 status: experimental
-description: Detects GPUStack service process spawning interactive shell interpreters. Following exploitation of CVE-2026-102895 via the inference backends endpoint, attackers may execute arbitrary commands, causing the server process to spawn child shell interpreters like sh, bash, or dash.
+description: Require an executable named gpustack or a Python invocation of the GPUStack service. Investigate
+  service jobs and container entrypoints before escalation.
 references:
-- https://nvd.nist.gov/vuln/detail/CVE-2026-102895
-author: hecate
+- https://github.com/advisories/GHSA-gj9m-f8ph-pmhr
+author: Hecate
 date: '2026-11-11'
 tags:
 - attack.t1059.004
@@ -13,12 +14,15 @@ logsource:
   product: linux
 detection:
   selection_parent_img:
-    ParentImage|contains: gpustack
+    ParentImage|endswith: /gpustack
   selection_parent_py:
     ParentImage|endswith:
     - /python
     - /python3
-    ParentCommandLine|contains: gpustack
+    ParentCommandLine|contains:
+    - ' -m gpustack '
+    - '/gpustack '
+    - ' -m gpustack.'
   selection_child:
     Image|endswith:
     - /bin/sh
@@ -28,13 +32,13 @@ detection:
     - /bin/ash
     - /curl
     - /wget
-    - /python3
     - /nc
   condition: (selection_parent_img or selection_parent_py) and selection_child
 falsepositives:
 - Legitimate administrative scripts or container entrypoint wrappers
-level: high
+level: medium
 hunt_id: H-0033
 hecate_review:
-  verdict: keep
-  note: Behavioral GPUStack daemon-to-shell rule; validate against customer container entrypoint wrappers before alerting.
+  verdict: pending
+  use: investigation only
+modified: '2026-12-20'

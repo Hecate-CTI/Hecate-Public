@@ -1,10 +1,11 @@
-title: CVE-2024-3400 PAN-OS Cron Persistence File Creation
+title: GlobalProtect staging or cron path change on an appliance
 id: 49e72e3a-1552-4930-90b3-f68bd6d0ac73
 status: experimental
-description: Broad persistence-path lead detecting file creation or modification in /etc/cron.d/, /var/spool/cron/, or /var/appweb/sslvpndocs/. On general Linux hosts this matches routine cron administration and package updates; correlate with writer process lineage and file content before attributing to CVE-2024-3400.
+description: Scope to inventoried gateways. Cron changes alone include backup jobs and patching. Confirm writer,
+  change window and subsequent execution.
 references:
 - https://security.paloaltonetworks.com/CVE-2024-3400
-author: hecate (auto-generated draft - requires analyst review)
+author: Hecate
 date: '2026-11-09'
 tags:
 - attack.t1053.003
@@ -24,7 +25,9 @@ falsepositives:
 - Legitimate PAN-OS system updates or administrative cron job configuration
 - Authorized maintenance scripts deployed by network administrators
 - Vendor-supplied patches or configuration management tools
-level: medium
+level: low
 hunt_id: H-0030
 hecate_review:
-  verdict: keep
+  verdict: pending
+  use: investigation only
+modified: '2026-12-20'

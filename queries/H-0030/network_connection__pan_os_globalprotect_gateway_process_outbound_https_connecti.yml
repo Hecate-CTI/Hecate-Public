@@ -1,10 +1,11 @@
-title: PAN-OS GlobalProtect Gateway Process Outbound Connection
+title: GlobalProtect appliance service egress
 id: 1bc76660-558f-4d4f-a381-0176af73dab0
 status: experimental
-description: Detects outbound connections from pan_comm on any port or from nginx/httpd on port 443. Investigate in appliance and network context; the connection alone does not establish exploitation or exfiltration.
+description: On verified gateways, inspect pan_comm on any port or nginx and httpd on port 443. Confirm the process
+  and destination against authorized updates. The filename is retained for deployment identity.
 references:
 - https://security.paloaltonetworks.com/CVE-2024-3400
-author: hecate (auto-generated draft - requires analyst review)
+author: Hecate
 date: '2026-11-09'
 tags:
 - attack.t1071.001
@@ -37,4 +38,6 @@ falsepositives:
 level: medium
 hunt_id: H-0030
 hecate_review:
-  verdict: keep
+  verdict: pending
+  use: investigation only
+modified: '2026-12-20'

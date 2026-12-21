@@ -1,1 +1,2 @@
-"cs-method"="POST" "cs-uri-stem"="*/ssl-vpn/hipreport.esp*" ("cs-cookie" IN ("*`*", "*$(*", "*${*", "*;*", "*|*", "*&&*", "*||*", "*../*", "*%3b*", "*%60*", "*%24(*"))
+"cs-method"="POST" "cs-uri-stem"="*/ssl-vpn/hipreport.esp"
+| regex cs-cookie="^ *(.*; *)?SESSID=[^;]*([`]|[$][({]|[|]|[.][.][/]|%3[bB]|%60|%24[(]|%7[cC]|%26%26|[&][&]).*$"
