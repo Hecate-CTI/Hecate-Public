@@ -1,1 +1,1 @@
-any where (url.path like~ ("*/salt/*", "*/salt/key*", "*/minion/*")) and (url.query like~ ("*;*", "*|*", "*`*", "*$(*", "*${*", "*&&*", "*||*", "*%3b*", "*%7c*", "*%60*", "*%24(*", "*%26%26*"))
+any where (url.path like~ ("/salt/*", "/minion/*")) and url.query regex~ "(.*[&])?(minion_id|id)=[^&]*([;|`]|[$][({]|%3[bB]|%7[cC]|%60|%24[(]|%26%26|[&][&]).*"

@@ -1,1 +1,1 @@
-(ParentImage="*gpustack*" OR (ParentImage IN ("*/python", "*/python3")) ParentCommandLine="*gpustack*") (Image IN ("*/bin/sh", "*/bin/bash", "*/bin/dash", "*/bin/zsh", "*/bin/ash", "*/curl", "*/wget", "*/python3", "*/nc"))
+(ParentImage="*/gpustack" OR ((ParentImage IN ("*/python", "*/python3")) (ParentCommandLine IN ("* -m gpustack *", "*/gpustack *", "* -m gpustack.*")))) (Image IN ("*/bin/sh", "*/bin/bash", "*/bin/dash", "*/bin/zsh", "*/bin/ash", "*/curl", "*/wget", "*/nc"))
