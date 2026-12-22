@@ -1,1 +1,1 @@
-where(http_method=/^POST$/i AND uri_path=/^.*\/ssl-vpn\/hipreport\.esp$/i AND cookie=/^ *(.*; *)?SESSID=[^;]*([`]|[$][({]|[|]|[.][.][\/]|%3[bB]|%60|%24[(]|%7[cC]|%26%26|[&][&]).*$/i)
+where(http_method=/^POST$/i AND uri_path=/^.*\/ssl-vpn\/hipreport\.esp$/i AND cookie=/^ *(.*; *)?SESSID=[^;]*([`]|[$][({]|[|]|[.][.][\/]|%3[bB]|%60|%24[(]|%7[cC]|%26%26|[&][&]).*$/)
