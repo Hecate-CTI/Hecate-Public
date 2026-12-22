@@ -202,6 +202,17 @@ def build(destination: Path, *, preview: bool = False, source: Path = ROOT) -> N
             record = Path("hunts/2026/Q4") / f"{h}.md"
             fixtures = Path("replay_cases") / f"{h}.json"
             files = {record: record, fixtures: Path("tests") / fixtures}
+            # The promotion gate reviews fixture changes separately from hunt
+            # updates. Select a staged fixture only for its exact set of rule bytes.
+            # verify() still checks every rule digest and native translation.
+            version = hashlib.sha256()
+            for rule in sorted((source / "queries" / h).glob("*.yml")):
+                raw = read_artifact(rule, source)
+                version.update(hashlib.sha256(raw.encode()).digest())
+            revision = version.hexdigest()
+            staged = Path("tests/replay_cases") / revision / fixtures.name
+            if (source / staged).is_file():
+                files[fixtures] = staged
             folder = Path("queries") / h
             files.update(
                 {folder / p.name: folder / p.name for p in (source / folder).iterdir()}
