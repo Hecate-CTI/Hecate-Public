@@ -1,1 +1,1 @@
-where((uri_path=/^\/salt\/.*$/i OR uri_path=/^\/minion\/.*$/i) AND uri_query=/^(.*[&])?(minion_id|id)=[^&]*([;|`]|[$][({]|%3[bB]|%7[cC]|%60|%24[(]|%26%26|[&][&]).*$/i)
+where((uri_path=/^\/salt\/.*$/i OR uri_path=/^\/minion\/.*$/i) AND uri_query=/^(.*[&])?(minion_id|id)=[^&]*([;|`]|[$][({]|%3[bB]|%7[cC]|%60|%24[(]|%26%26|[&][&]).*$/)

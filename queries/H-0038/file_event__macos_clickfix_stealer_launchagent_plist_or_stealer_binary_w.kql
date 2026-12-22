@@ -1,2 +1,3 @@
 DeviceFileEvents
-| where FolderPath endswith "/Library/LaunchAgents/com.apple.softwareupdated.plist" or FolderPath endswith "/Library/Caches/com.apple.trustd/com.apple.verified" or FolderPath endswith "/Library/Caches/homeenergyd/com.apple.homeenergyd" or (FolderPath startswith "/Users/" and FolderPath endswith "/Library/Caches/com.apple.softwareupdate/SoftwareUpdate")
+| extend HecateTargetPath = iff(isempty(FolderPath) or isempty(FileName) or FolderPath endswith_cs strcat("/", FileName), FolderPath, strcat(trim_end("/+", FolderPath), "/", FileName))
+| where HecateTargetPath endswith "/Library/LaunchAgents/com.apple.softwareupdated.plist" or HecateTargetPath endswith "/Library/Caches/com.apple.trustd/com.apple.verified" or HecateTargetPath endswith "/Library/Caches/homeenergyd/com.apple.homeenergyd" or (HecateTargetPath startswith "/Users/" and HecateTargetPath endswith "/Library/Caches/com.apple.softwareupdate/SoftwareUpdate")

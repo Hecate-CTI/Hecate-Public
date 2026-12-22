@@ -1,2 +1,3 @@
 DeviceProcessEvents
-| where (FolderPath endswith "/launchctl" and ProcessCommandLine contains " bootstrap ") and ProcessCommandLine contains "/Library/LaunchAgents/com.apple.softwareupdated.plist"
+| extend HecateProcessPath = iff(isempty(FolderPath) or isempty(FileName) or FolderPath endswith_cs strcat("/", FileName), FolderPath, strcat(trim_end("/+", FolderPath), "/", FileName))
+| where (HecateProcessPath endswith "/launchctl" and ProcessCommandLine contains " bootstrap ") and ProcessCommandLine contains "/Library/LaunchAgents/com.apple.softwareupdated.plist"

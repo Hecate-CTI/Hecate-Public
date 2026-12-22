@@ -1,2 +1,3 @@
 DeviceProcessEvents
-| where FolderPath endswith "/curl" and (ProcessCommandLine contains "193.29.224.151/" or ProcessCommandLine contains "77.221.152.34/") and ProcessCommandLine contains "force=1"
+| extend HecateProcessPath = iff(isempty(FolderPath) or isempty(FileName) or FolderPath endswith_cs strcat("/", FileName), FolderPath, strcat(trim_end("/+", FolderPath), "/", FileName))
+| where HecateProcessPath endswith "/curl" and (ProcessCommandLine contains "193.29.224.151/" or ProcessCommandLine contains "77.221.152.34/") and ProcessCommandLine contains "force=1"

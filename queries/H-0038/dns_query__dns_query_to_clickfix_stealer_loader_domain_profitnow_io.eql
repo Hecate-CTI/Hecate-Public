@@ -1,1 +1,1 @@
-network where dns.question.name like~ ("profitnow.io", "*.profitnow.io")
+network where host.os.type:"macos" and (dns.question.name like~ ("profitnow.io", "*.profitnow.io"))
