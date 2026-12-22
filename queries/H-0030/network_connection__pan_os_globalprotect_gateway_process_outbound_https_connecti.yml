@@ -2,7 +2,8 @@ title: GlobalProtect appliance service egress
 id: 1bc76660-558f-4d4f-a381-0176af73dab0
 status: experimental
 description: On verified gateways, inspect pan_comm on any port or nginx and httpd on port 443. Confirm the process
-  and destination against authorized updates. The filename is retained for deployment identity.
+  and destination against authorized updates. The filename is retained for deployment identity. Require a valid
+  IPv4 or IPv6 destination. Exclude the listed private and loopback IPv4 ranges. Check local routes separately.
 references:
 - https://security.paloaltonetworks.com/CVE-2024-3400
 author: Hecate
@@ -29,7 +30,11 @@ detection:
     - 172.16.0.0/12
     - 192.168.0.0/16
     - 127.0.0.0/8
-  condition: (selection_pan_comm or selection_web_outbound) and not filter_internal
+  selection_address:
+    DestinationIp|cidr:
+    - 0.0.0.0/0
+    - ::/0
+  condition: (selection_pan_comm or selection_web_outbound) and selection_address and not filter_internal
 falsepositives:
 - Legitimate software updates or telemetry from PAN-OS gateway processes
 - Certificate validation or CRL checks initiated by gateway services
@@ -40,4 +45,4 @@ hunt_id: H-0030
 hecate_review:
   verdict: pending
   use: investigation only
-modified: '2026-12-20'
+modified: '2026-12-21'

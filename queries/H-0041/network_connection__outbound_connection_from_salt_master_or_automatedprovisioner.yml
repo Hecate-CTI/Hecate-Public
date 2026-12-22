@@ -2,7 +2,8 @@ title: Salt service egress outside selected IPv4 ranges
 id: 49a834cc-c2d2-40ea-9c98-87466ff766fb
 status: experimental
 description: Scope to verified Conductor assets. Compare destinations with update services and provisioning activity.
-  The exclusions cover private and loopback IPv4 ranges only.
+  Require a valid IPv4 or IPv6 destination. Exclude the listed private and loopback IPv4 ranges. Check local routes
+  separately.
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-103406
 author: Hecate
@@ -24,7 +25,11 @@ detection:
     - 172.16.0.0/12
     - 192.168.0.0/16
     - 127.0.0.0/8
-  condition: selection_bin and not filter
+  selection_address:
+    DestinationIp|cidr:
+    - 0.0.0.0/0
+    - ::/0
+  condition: selection_bin and selection_address and not filter
 falsepositives:
 - Legitimate Salt master communication with external package repositories or update servers
 - AutomatedProvisioner downloading firmware or configuration updates from vendor infrastructure
@@ -35,4 +40,4 @@ hecate_review:
   verdict: pending
   use: investigation only
 x_hecate_synthetic_holdout_status: pending
-modified: '2026-12-20'
+modified: '2026-12-21'

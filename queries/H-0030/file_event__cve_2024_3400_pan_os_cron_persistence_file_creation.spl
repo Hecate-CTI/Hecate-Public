@@ -1,1 +1,1 @@
-TargetFilename IN ("/etc/cron.d/*", "/var/spool/cron/*", "/var/appweb/sslvpndocs/*")
+TargetFilename IN ("/etc/cron.d/*", "/var/spool/cron/*") OR (TargetFilename="/var/appweb/sslvpndocs/*" (Image IN ("*/sh", "*/bash", "*/dash", "*/curl", "*/wget") OR TargetFilename IN ("*.sh", "*.py", "*.pl", "*.php", "*.jsp", "*.cgi", "*.elf", "*.tar", "*.tgz", "*.tar.gz", "*.zip") OR (TargetFilename="*/images/*" NOT (TargetFilename IN ("*.png", "*.jpg", "*.jpeg", "*.gif", "*.svg", "*.ico", "*.webp", "*.avif")))))
