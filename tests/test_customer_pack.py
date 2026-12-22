@@ -1,8 +1,10 @@
 """Release regressions use copies. No production approvals or network access."""
 
+import json
 from pathlib import Path
 import shutil
 
+from hecate_agent.core.sigma_evaluator import SigmaEvaluator
 from hecate_runner.deploy_safety import live_deploy_blockers
 from hecate_runner.source_review import approve_source_review, inspect_source_review
 import pytest
@@ -108,3 +110,26 @@ def test_reviewed_fixture_survives_export_and_stale_content_fails(
     path.write_text(path.read_text() + "\nChanged claim.\n")
     with pytest.raises(ValueError, match="stale"):
         verify(out)
+
+
+@pytest.mark.parametrize("hunt", ["H-0030", "H-0041"])
+def test_egress_requires_an_address_on_every_process_branch(hunt: str) -> None:
+    path = next((ROOT / "queries" / hunt).glob("network_connection__*.yml"))
+    evaluator = SigmaEvaluator(path.read_text())
+    cases = json.loads((ROOT / f"tests/replay_cases/{hunt}.json").read_text())
+    assert not evaluator.errors
+    for observed in cases["rules"][path.name]["positive"]:
+        assert evaluator.matches(observed)
+        no_ip = {k: v for k, v in observed.items() if k != "DestinationIp"}
+        assert not evaluator.matches(no_ip)
+        for invalid in (
+            None,
+            "",
+            "unknown",
+            "198.51.100.999",
+            "2001:db8:::1",
+            "192.0.2.1:443",
+            {"invalid": True},
+            {"previous": "203.0.113.4"},
+        ):
+            assert not evaluator.matches({**no_ip, "DestinationIp": invalid})

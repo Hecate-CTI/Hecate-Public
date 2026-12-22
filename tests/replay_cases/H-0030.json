@@ -3,7 +3,7 @@
   "hunt_id": "H-0030",
   "rules": {
     "file_event__cve_2024_3400_pan_os_cron_persistence_file_creation.yml": {
-      "rule_sha256": "7880afb467878caa0b02c8d30cf0bc816ff69c7d1f2a7ec6518dd8b09bda613d",
+      "rule_sha256": "5f68169f4d2c7d960a869a4b52802f4d483365a469e6cb949c6c4887e1fd341f",
       "source_reference": "https://security.paloaltonetworks.com/CVE-2024-3400",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -12,6 +12,23 @@
         },
         {
           "TargetFilename": "/etc/cron.d/gp_update"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/themes/site.js",
+          "Image": "/bin/sh"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/images/brand.png",
+          "Image": "/usr/bin/curl"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/resources/transfer.tar.gz"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/themes/cache.php"
+        },
+        {
+          "TargetFilename": "/var/spool/cron/service-user"
         }
       ],
       "benign": [
@@ -20,6 +37,28 @@
         },
         {
           "TargetFilename": "/tmp/app_config.json"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/css/brand.css",
+          "Image": "/usr/bin/install"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/icons/header.ico"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/images/banner.png",
+          "Image": "/usr/bin/install"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs/global-protect/portal/images/logo.SVG"
+        },
+        {
+          "TargetFilename": "/var/appweb/sslvpndocs-old/images/cache.sh",
+          "Image": "/bin/sh"
+        },
+        {
+          "TargetFilename": "/tmp/themes/test.sh",
+          "Image": "/bin/sh"
         }
       ],
       "context_only": [
@@ -29,7 +68,7 @@
       ]
     },
     "network_connection__pan_os_globalprotect_gateway_process_outbound_https_connecti.yml": {
-      "rule_sha256": "443eead7462aff293705210c29e782599ada1f24d198e39960ff2082a77c2f65",
+      "rule_sha256": "f992c85c63c9b993532a5efc3ccbf35172a877d7426df0eb41cfe95700e9d5a2",
       "source_reference": "https://security.paloaltonetworks.com/CVE-2024-3400",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -50,6 +89,12 @@
           "DestinationPort": 80,
           "Initiated": true,
           "DestinationIp": "192.0.2.1"
+        },
+        {
+          "Image": "/opt/bin/pan_comm",
+          "Initiated": true,
+          "DestinationPort": 9444,
+          "DestinationIp": "2001:db8:aa::18"
         }
       ],
       "benign": [
@@ -70,6 +115,17 @@
           "DestinationIp": "198.51.100.44",
           "DestinationPort": 80,
           "Initiated": true
+        },
+        {
+          "Image": "/opt/bin/pan_comm",
+          "Initiated": true,
+          "DestinationPort": 9444
+        },
+        {
+          "Image": "/opt/bin/pan_comm",
+          "Initiated": true,
+          "DestinationPort": 9444,
+          "DestinationIp": "127.0.0.2"
         }
       ]
     },
