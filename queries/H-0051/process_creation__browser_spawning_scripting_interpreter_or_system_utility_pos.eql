@@ -1,1 +1,1 @@
-process where (process.parent.executable like~ ("*Google Chrome*", "*Firefox*", "*Chromium*", "*/chrome*", "*/firefox*")) and (process.executable like~ ("*/sh", "*/bash", "*/zsh", "*/osascript", "*/python3", "*/curl", "*/wget"))
+process where host.os.type:"macos" and ((process.parent.executable like~ ("*/Google Chrome", "*/Firefox", "*/Chromium", "*/chrome")) and (process.executable like~ ("*/sh", "*/bash", "*/zsh", "*/osascript", "*/python3", "*/curl", "*/wget")))

@@ -1,1 +1,1 @@
-(ParentImage IN ("*Google Chrome*", "*Firefox*", "*Chromium*", "*/chrome*", "*/firefox*")) (Image IN ("*/sh", "*/bash", "*/zsh", "*/osascript", "*/python3", "*/curl", "*/wget"))
+(ParentImage IN ("*/Google Chrome", "*/Firefox", "*/Chromium", "*/chrome")) (Image IN ("*/sh", "*/bash", "*/zsh", "*/osascript", "*/python3", "*/curl", "*/wget"))
