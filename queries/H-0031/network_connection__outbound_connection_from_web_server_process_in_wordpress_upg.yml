@@ -1,7 +1,9 @@
-title: Outbound Connection From Web Server Process in WordPress Upgrade Staging Directory
+title: Web worker or WordPress upgrade path egress outside selected IPv4 ranges
 id: 00977c6b-217e-43d2-aa31-17cad72220f4
 status: experimental
-description: Detects outbound non-RFC1918/loopback network connections initiated by web server/PHP worker binaries (/php-fpm, /php-cgi, /apache2, /httpd) OR binaries under /wp-content/upgrade/. Because those worker paths are OR-ed with /wp-content/upgrade/, this rule fires on routine outbound API/update traffic from WordPress hosts; baseline legitimate destinations before alerting for CVE-2026-119977.
+description: Look for initiated connections from web worker image paths or a binary under /wp-content/upgrade/.
+  Worker matches do not require a staging path. Check the image, update window and approved destinations.
+  The exclusions cover selected IPv4 ranges only.
 references:
 - https://nvd.nist.gov/vuln/detail/CVE-2026-119977
 author: hecate (auto-generated draft - requires analyst review)
@@ -26,12 +28,20 @@ detection:
     - 172.16.0.0/12
     - 192.168.0.0/16
     - 127.0.0.0/8
-  condition: selection_proc and not filter_internal
+  selection_address:
+    DestinationIp|cidr:
+    - 0.0.0.0/0
+    - ::/0
+  condition: selection_proc and selection_address and not filter_internal
 falsepositives:
-- Legitimate WordPress plugins or themes that execute update scripts from staging directories and require external connectivity (rare)
+- Routine plugin updates, web API calls and scheduled maintenance from web workers
+- Legitimate WordPress plugins or themes that execute update scripts from staging directories and require
+  external connectivity (rare)
 - Custom WordPress deployment automation that uses staging paths as temporary execution contexts
 level: medium
 hunt_id: H-0031
 hecate_review:
-  verdict: keep
-x_hecate_synthetic_holdout_status: passed
+  verdict: pending
+  use: investigation only
+x_hecate_synthetic_holdout_status: pending
+modified: '2026-12-23'

@@ -1,7 +1,9 @@
-title: NGINX Worker Process Initiating Unexpected Outbound Network Connection
+title: NGINX egress outside selected IPv4 ranges
 id: 58453d98-adc6-43f5-8744-ec27fa18c450
 status: experimental
-description: Detects outbound network connections initiated by the nginx binary to non-RFC1918/loopback destinations, which may follow exploitation of HTTP/2 vulnerabilities such as CVE-2026-123633 or CVE-2026-123007. Note that reverse-proxy deployments legitimately connect to external upstreams; baseline approved upstream destinations before alerting. Child shells or download utilities are covered by the companion process_creation rule, not this rule.
+description: Investigate initiated connections from an nginx executable to a valid destination outside
+  the listed IPv4 ranges. Compare with upstream configuration and approved health checks. The image
+  alone cannot distinguish workers from the master process.
 references:
 - https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities
 author: hecate (auto-generated draft - requires analyst review)
@@ -21,13 +23,17 @@ detection:
     - 172.16.0.0/12
     - 192.168.0.0/16
     - 127.0.0.0/8
-  condition: selection_nginx and not filter_internal
+  selection_address:
+    DestinationIp|cidr:
+    - 0.0.0.0/0
+    - ::/0
+  condition: selection_nginx and selection_address and not filter_internal
 falsepositives:
-- NGINX modules or third-party integrations that legitimately open outbound sockets (e.g., upstream health checks implemented via a custom dynamic module)
-- System monitoring or diagnostic scripts running under the same user account as the NGINX worker that happen to share a binary path fragment
-- Package managers or update scripts invoked by an administrator that briefly run curl or wget under the web server account
+- Configured reverse proxy upstreams, health checks and approved integrations
 level: medium
 hunt_id: H-0052
 hecate_review:
-  verdict: keep
-x_hecate_synthetic_holdout_status: passed
+  verdict: pending
+  use: investigation only
+x_hecate_synthetic_holdout_status: pending
+modified: '2026-12-23'
