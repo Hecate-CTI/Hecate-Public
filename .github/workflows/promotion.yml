@@ -114,9 +114,67 @@ jobs:
           HECATE_WORKSPACE: ${{ github.workspace }}
           HUNT_ID: ${{ steps.bundle.outputs.hunt_id }}
           MAINTENANCE: ${{ steps.bundle.outputs.maintenance }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ -n "$HUNT_ID" ]; then
+            set +e
             decision="$(uv run --project ../Hecate-Runner hecate-runner promotion-check "$HUNT_ID" --json)"
+            rc=$?
+            set -e
+            if [ "$rc" -ne 0 ]; then
+              if [ "$rc" -eq 2 ] && printf '%s' "$decision" | tr '\n' ' ' | grep -q 'execution_run_count < 1' && uv run --project ../Hecate-Runner python - <<'PY'
+          import os, subprocess, sys, yaml
+          from pathlib import Path
+
+          def load_fm(text: str) -> dict:
+              if not text.startswith("---"):
+                  return {}
+              parts = text.split("---", 2)
+              if len(parts) < 3:
+                  return {}
+              data = yaml.safe_load(parts[1])
+              return data if isinstance(data, dict) else {}
+
+          hunt_id = os.environ["HUNT_ID"]
+          base_sha = os.environ["BASE_SHA"]
+          head_sha = os.environ["HEAD_SHA"]
+          diff_out = subprocess.check_output(
+              ["git", "diff", "--no-renames", "--name-only", f"{base_sha}...{head_sha}"],
+              text=True,
+          ).splitlines()
+          hunt_paths = [p for p in diff_out if p.startswith("hunts/") and p.endswith(f"/{hunt_id}.md")]
+          if len(hunt_paths) != 1:
+              sys.exit(1)
+          hp = hunt_paths[0]
+          base_proc = subprocess.run(
+              ["git", "show", f"{base_sha}:{hp}"], capture_output=True, text=True
+          )
+          if base_proc.returncode != 0:
+              sys.exit(1)
+          head_file = Path(hp)
+          if not head_file.is_file() or head_file.is_symlink():
+              sys.exit(1)
+          base_fm = load_fm(base_proc.stdout)
+          head_fm = load_fm(head_file.read_text(encoding="utf-8"))
+          ok = (
+              str(base_fm.get("status", "")).strip().lower() == "active"
+              and str(head_fm.get("status", "")).strip().lower() == "active"
+              and str(base_fm.get("publish_check", "")).strip().lower() == "block"
+              and str(head_fm.get("publish_check", "")).strip().lower() == "block"
+              and str(base_fm.get("readiness", "")).strip().lower() == "unvalidated"
+              and str(head_fm.get("readiness", "")).strip().lower() == "unvalidated"
+              and head_fm.get("source_claims_reviewed") is not True
+          )
+          sys.exit(0 if ok else 1)
+          PY
+              then
+                decision='{"eligible":false,"review_required":true,"reasons":["maintenance edit to an already-active unvalidated/blocked hunt requires human approval"]}'
+              else
+                printf '%s\n' "$decision" >&2
+                exit "$rc"
+              fi
+            fi
           elif [ "$MAINTENANCE" = "true" ]; then
             decision='{"eligible":false,"review_required":true,"reasons":["multi-hunt or query maintenance PR requires human approval"]}'
           else
