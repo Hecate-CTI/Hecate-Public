@@ -18,9 +18,17 @@ detection:
   selection_launchctl:
     Image|endswith: /launchctl
     CommandLine|contains: ' bootstrap '
-  selection_plist:
-    CommandLine|contains: /Library/LaunchAgents/com.apple.softwareupdated.plist
-  condition: selection_launchctl and selection_plist
+  selection_plist_end:
+    CommandLine|endswith:
+    - /Library/LaunchAgents/com.apple.softwareupdated.plist
+    - /Library/LaunchAgents/com.apple.softwareupdated.plist"
+    - /Library/LaunchAgents/com.apple.softwareupdated.plist'
+  selection_plist_next_argument:
+    CommandLine|contains:
+    - '/Library/LaunchAgents/com.apple.softwareupdated.plist '
+    - '/Library/LaunchAgents/com.apple.softwareupdated.plist" '
+    - '/Library/LaunchAgents/com.apple.softwareupdated.plist'' '
+  condition: selection_launchctl and 1 of selection_plist_*
 falsepositives:
 - A legitimate Apple binary named com.apple.softwareupdated is unlikely, but administrators scripting LaunchAgent
   management with similarly named plists could trigger this; verify the plist content and parent process context.
@@ -29,4 +37,4 @@ hunt_id: H-0038
 hecate_review:
   verdict: pending
   use: investigation only
-modified: '2026-12-20'
+modified: '2026-12-25'

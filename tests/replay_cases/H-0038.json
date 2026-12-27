@@ -140,9 +140,9 @@
       ]
     },
     "process_creation__macos_clickfix_stealer_launchagent_persistence_via_launchctl.yml": {
-      "rule_sha256": "41b15cdb09dc78790dadfe55321af9bbdf015f228a4254d66dc65f3c53f59858",
+      "rule_sha256": "83407690ea39ea169d6b05ac421a0ba814037594d3f9b20f511e03c38a2ef923",
       "source_reference": "https://www.huntress.com/blog/mac-crypto-draining-malware",
-      "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
+      "review_method": "Prior regression cases and additional engineering controls for filename boundaries. Independent review pending.",
       "positive": [
         {
           "Image": "/bin/launchctl",
@@ -155,6 +155,22 @@
         {
           "Image": "/bin/launchctl",
           "CommandLine": "launchctl bootstrap gui/501 /Users/demo/Library/LaunchAgents/com.apple.softwareupdated.plist"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 '/Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist'"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 \"/Users/Test User/Library/LaunchAgents/com.apple.softwareupdated.plist\""
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 /Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist /Library/LaunchAgents/com.example.other.plist"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 \"/Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist\" /Library/LaunchAgents/com.example.other.plist"
         }
       ],
       "benign": [
@@ -173,6 +189,34 @@
         {
           "Image": "/bin/launchctl",
           "CommandLine": "launchctl bootstrap gui/501 /Users/demo/Library/LaunchAgents/org.example.updater.plist"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 /Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist.bak"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 \"/Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist.bak\""
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 /Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist.tmp"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 /Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plistold"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 \"/Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist\".bak"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl bootstrap gui/501 /Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist/other"
+        },
+        {
+          "Image": "/bin/launchctl",
+          "CommandLine": "launchctl help gui/501 /Users/alice/Library/LaunchAgents/com.apple.softwareupdated.plist"
         }
       ]
     }
