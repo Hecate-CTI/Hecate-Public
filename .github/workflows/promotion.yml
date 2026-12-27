@@ -32,7 +32,10 @@ jobs:
 
       - name: Install uv for promotion-gate tests
         if: hashFiles('tests/test_promotion_gate.py') != ''
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          # This step runs before Runner and its lockfile are checked out.
+          enable-cache: false
 
       - name: Test promotion gate
         if: hashFiles('tests/test_promotion_gate.py') != ''
@@ -65,7 +68,7 @@ jobs:
 
       - name: Install uv and Python
         if: steps.bundle.outputs.promotion == 'true'
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
           enable-cache: true
           cache-dependency-glob: .hecate-runner-checkout/uv.lock
@@ -169,7 +172,7 @@ jobs:
           path: .hecate-runner-checkout
 
       - name: Install uv and Python
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
           enable-cache: true
           cache-dependency-glob: .hecate-runner-checkout/uv.lock
