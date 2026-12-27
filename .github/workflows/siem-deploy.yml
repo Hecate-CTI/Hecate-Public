@@ -25,7 +25,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  actions: write
 
 jobs:
   siem-deploy:
@@ -88,14 +87,15 @@ jobs:
             DEPLOY_MODE="--live"
           fi
 
-          TARGET_OPT=""
+          target_args=()
           if [ -n "$TARGET_INPUT" ]; then
-            TARGET_OPT="--target $TARGET_INPUT"
+            target_args=("--target=$TARGET_INPUT")
           fi
 
           echo "Deploying hunt queries ($HUNT_INPUT) in $DEPLOY_MODE mode..."
-          uv run --project ../Hecate-Runner hecate-runner deploy-queries "$HUNT_INPUT" \
-            $DEPLOY_MODE $TARGET_OPT --github-step-summary
+          uv run --project ../Hecate-Runner hecate-runner deploy-queries \
+            "$DEPLOY_MODE" "${target_args[@]}" --github-step-summary -- "$HUNT_INPUT"
+          echo "mode=$DEPLOY_MODE" >> "$GITHUB_OUTPUT"
 
       - name: Audit & Record Deployment Sweeps
         id: audit_record
@@ -104,23 +104,22 @@ jobs:
           SPLUNK_HOST: ${{ secrets.SPLUNK_HOST }}
           SPLUNK_TOKEN: ${{ secrets.SPLUNK_TOKEN }}
           SPLUNK_VERIFY_SSL: ${{ secrets.SPLUNK_VERIFY_SSL || 'true' }}
-          DRY_RUN_INPUT: ${{ inputs.dry_run }}
-          EVENT_NAME: ${{ github.event_name }}
+          AUDIT_MODE: ${{ steps.deploy.outputs.mode }}
         run: |
-          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$DRY_RUN_INPUT" != "false" ] || [ -z "$SPLUNK_TOKEN" ] || [ -z "$SPLUNK_HOST" ]; then
-            AUDIT_MODE="--dry-run"
-          else
-            AUDIT_MODE="--live"
-          fi
-
+          case "$AUDIT_MODE" in
+            --dry-run|--live) ;;
+            *) echo "Deployment mode missing or invalid" >&2; exit 1 ;;
+          esac
           echo "Recording audit sweep and query versions..."
           uv run --project ../Hecate-Runner hecate-runner audit-siem \
-            $AUDIT_MODE \
+            "$AUDIT_MODE" \
             --format markdown \
             --output-markdown deployment_audit.md \
             --github-step-summary
 
       - name: Commit & Push Updated Detection-as-Code State
+        # Simulated sweeps stay in the job summary and artifact, including credential fallbacks.
+        if: steps.deploy.outputs.mode == '--live'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
