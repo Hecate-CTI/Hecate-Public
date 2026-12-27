@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -251,3 +252,94 @@ class MaintenanceBundleGateTests(unittest.TestCase):
         with patch.object(Path, "is_symlink", return_value=True):
             with self.assertRaises(SystemExit):
                 gate.validate_bundle(info)
+
+
+class ReplayBundleGateTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(directory.name)
+        self.hunt = "hunts/2026/Q4/H-0038.md"
+        self.fixture = "tests/replay_cases/H-0038.json"
+        self.payload = {"schema": 1, "hunt_id": "H-0038", "rules": {"example.yml": {}}}
+        Path(self.hunt).parent.mkdir(parents=True)
+        Path(self.hunt).write_text("---\nhunt_id: H-0038\n---\n")
+        Path(self.fixture).parent.mkdir(parents=True)
+        Path(self.fixture).write_text(json.dumps(self.payload))
+
+    def inspect(self, *paths):
+        with patch.object(gate, "git_changed_paths", return_value=list(paths)):
+            return gate.inspect_bundle("base", "head")
+
+    def test_matching_replay_is_scanned_and_requires_review(self):
+        result = self.inspect(self.hunt, self.fixture)
+        self.assertEqual(result["hunt_id"], "H-0038")
+        self.assertTrue(result["manual_edits"])
+        self.assertIn(self.fixture, result["bundle_paths"])
+        gate.validate_bundle(result)
+        Path(self.fixture).write_text(json.dumps(dict(self.payload, example="ghp_" + "a" * 32)))
+        with self.assertRaises(SystemExit):
+            gate.validate_bundle(result)
+
+    def test_valid_manifest_cannot_skip_review_of_replay_edits(self):
+        files = {self.hunt: Path(self.hunt).read_text()}
+        digest = gate.bundle_digest(files)
+        path = f"promotion-manifests/H-0038-{digest[:12]}.json"
+        Path(path).parent.mkdir()
+        Path(path).write_text(json.dumps({
+            "schema_version": 1, "publisher": "hecate-runner", "hunt_id": "H-0038",
+            "files": list(files), "sha256": digest,
+        }))
+        self.assertFalse(self.inspect(self.hunt, path)["manual_edits"])
+        self.assertTrue(self.inspect(self.hunt, path, self.fixture)["manual_edits"])
+
+    def test_replays_must_belong_to_one_changed_hunt(self):
+        for paths in [
+            [self.fixture],
+            ["queries/H-0038/new.yml", self.fixture],
+            [self.hunt, "tests/replay_cases/H-0041.json"],
+            [self.hunt, self.fixture, "queries/H-0041/new.yml"],
+            [self.hunt, self.fixture, "hunts/2026/Q4/H-0041.md"],
+            [self.hunt, "tests/replay_cases/nested/H-0038.json"],
+            [self.hunt, "tests/replay_cases/H-0038.py"],
+            [self.hunt, "tests/test_customer_pack.py"],
+        ]:
+            with self.subTest(paths=paths), self.assertRaises(SystemExit):
+                self.inspect(*paths)
+
+    def test_replay_file_must_exist_and_be_regular(self):
+        path = Path(self.fixture)
+        path.unlink()
+        with self.assertRaises(SystemExit):
+            self.inspect(self.hunt, self.fixture)
+        path.symlink_to(Path(self.hunt).resolve())
+        with self.assertRaises(SystemExit):
+            self.inspect(self.hunt, self.fixture)
+
+    def test_renaming_a_fixture_cannot_hide_its_removal(self):
+        subprocess.run(["git", "init", "-q"], check=True)
+        subprocess.run(["git", "add", "."], check=True)
+        base = subprocess.check_output(["git", "write-tree"], text=True).strip()
+        Path(self.fixture).rename("elsewhere.json")
+        subprocess.run(["git", "add", "-A"], check=True)
+        head = subprocess.check_output(["git", "write-tree"], text=True).strip()
+        # Trees have no merge base. Use commits to exercise the real three-dot diff.
+        def commit(tree, *parents):
+            return subprocess.check_output([
+                "git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                "commit-tree", tree, *parents, "-m", "test",
+            ], text=True).strip()
+        base = commit(base)
+        head = commit(head, "-p", base)
+        with self.assertRaises(SystemExit):
+            gate.inspect_bundle(base, head)
+
+    def test_invalid_replay_payload_is_rejected(self):
+        for text in [
+            "{", "[]", "{}", json.dumps(dict(self.payload, hunt_id="H-0041")),
+            json.dumps(dict(self.payload, schema=True)), json.dumps(dict(self.payload, rules={})),
+        ]:
+            Path(self.fixture).write_text(text)
+            with self.subTest(text=text), self.assertRaises(SystemExit):
+                gate.validate_bundle(self.inspect(self.hunt, self.fixture))
