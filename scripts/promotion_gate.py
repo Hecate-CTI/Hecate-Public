@@ -21,6 +21,7 @@ QUERY_RE = re.compile(
     r"^queries/(H-\d{4,})/[^/]+\.(?:yml|yaml|kql|eql|leql|spl|cql|s1ql)$",
     re.IGNORECASE,
 )
+REPLAY_RE = re.compile(r"^tests/replay_cases/(H-\d{4,})\.json$")
 SIGMA_QUERY_RE = re.compile(r"\.ya?ml$", re.IGNORECASE)
 NATIVE_QUERY_TARGETS = {
     ".kql": "sentinel_kql",
@@ -48,7 +49,7 @@ def fail(message: str) -> NoReturn:
 
 def git_changed_paths(base_ref: str, head_ref: str) -> list[str]:
     result = subprocess.run(
-        ["git", "diff", "--name-only", "-z", f"{base_ref}...{head_ref}"],
+        ["git", "diff", "--no-renames", "--name-only", "-z", f"{base_ref}...{head_ref}"],
         check=True,
         stdout=subprocess.PIPE,
     )
@@ -120,7 +121,7 @@ def inspect_bundle(base_ref: str, head_ref: str) -> dict[str, Any]:
             "manifest_digest": None,
             "changed_paths": changed,
         }
-    relevant_prefixes = ("hunts/", "queries/", "research/", "promotion-manifests/")
+    relevant_prefixes = ("hunts/", "queries/", "research/", "promotion-manifests/", "tests/replay_cases/")
     if "promotion-policy.yaml" not in changed and not any(
         path.startswith(relevant_prefixes) for path in changed
     ):
@@ -137,6 +138,7 @@ def inspect_bundle(base_ref: str, head_ref: str) -> dict[str, Any]:
             "changed_paths": changed,
         }
     hunts: list[tuple[str, str]] = []
+    replays: list[str] = []
     manifests: list[str] = []
     artifact_ids: set[str] = set()
     for path in changed:
@@ -145,12 +147,27 @@ def inspect_bundle(base_ref: str, head_ref: str) -> dict[str, Any]:
             artifact_ids.add(match.group(3))
         elif match := QUERY_RE.fullmatch(path):
             artifact_ids.add(match.group(1))
+        elif REPLAY_RE.fullmatch(path):
+            replays.append(path)
         elif match := RESEARCH_RE.fullmatch(path):
             continue
         elif MANIFEST_RE.fullmatch(path):
             manifests.append(path)
         else:
             fail(f"Changed path is outside the promotion allowlist: {path}")
+
+    # Replay examples are reviewed alongside one hunt, never as bulk maintenance.
+    # They stay outside the publisher manifest, so edits always require review.
+    if replays:
+        if (
+            len(hunts) != 1
+            or artifact_ids != {hunts[0][0]}
+            or replays != [f"tests/replay_cases/{hunts[0][0]}.json"]
+        ):
+            fail("Replay changes require a single matching hunt bundle")
+        replay = Path(replays[0])
+        if replay.is_symlink() or not replay.is_file() or any(p.is_symlink() for p in replay.parents):
+            fail(f"Replay file is missing or is a symlink: {replay}")
 
     if not manifests and artifact_ids and (
         len(hunts) != 1 or (hunts and bool(artifact_ids - {hunts[0][0]}))
@@ -311,7 +328,21 @@ def validate_bundle(info: dict[str, Any]) -> None:
         for pattern in SECRET_PATTERNS:
             if pattern.search(text):
                 fail(f"High-confidence credential material found in {path}")
-        if QUERY_RE.fullmatch(path) and SIGMA_QUERY_RE.search(path):
+        if replay := REPLAY_RE.fullmatch(path):
+            try:
+                cases = json.loads(text)
+            except json.JSONDecodeError:
+                fail(f"Invalid replay JSON: {path}")
+            if (
+                not isinstance(cases, dict)
+                or type(cases.get("schema")) is not int
+                or cases["schema"] != 1
+                or cases.get("hunt_id") != replay.group(1)
+                or not isinstance(cases.get("rules"), dict)
+                or not cases["rules"]
+            ):
+                fail(f"Invalid replay schema or hunt ID: {path}")
+        elif QUERY_RE.fullmatch(path) and SIGMA_QUERY_RE.search(path):
             value = yaml.safe_load(text)
             if not isinstance(value, dict) or not {"title", "logsource", "detection"}.issubset(value):
                 fail(f"Sigma rule is missing required fields: {path}")
