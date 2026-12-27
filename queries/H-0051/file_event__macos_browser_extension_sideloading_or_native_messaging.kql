@@ -1,2 +1,3 @@
 DeviceFileEvents
-| where FolderPath contains "/Library/Application Support/Google/Chrome/External Extensions/" or FolderPath contains "/Library/Application Support/Google/Chrome/NativeMessagingHosts/" or FolderPath contains "/Library/Application Support/Firefox/Extensions/"
+| extend HecateTargetPath = iff(isempty(FolderPath) or isempty(FileName) or FolderPath endswith_cs strcat("/", FileName), FolderPath, strcat(trim_end("/+", FolderPath), "/", FileName))
+| where HecateTargetPath contains "/Library/Application Support/Google/Chrome/External Extensions/" or HecateTargetPath contains "/Library/Application Support/Google/Chrome/NativeMessagingHosts/" or HecateTargetPath contains "/Library/Application Support/Firefox/Extensions/"
