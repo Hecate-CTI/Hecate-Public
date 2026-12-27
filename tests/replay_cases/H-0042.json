@@ -3,7 +3,7 @@
   "hunt_id": "H-0042",
   "rules": {
     "webserver__drupal_json_api_endpoint_targeted_with_anomalous_filter_quer.yml": {
-      "rule_sha256": "c983499f28fcffff669e20b0b5fa14f039d793fee1b4bac3fe628c969820f2d5",
+      "rule_sha256": "fa6b5000d9a521eefd1ecfdfc3824d1ee9b5de075f193914c5ee6b3a09ec1184",
       "source_reference": "https://www.drupal.org/sa-core-2026-004",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -22,6 +22,34 @@
         {
           "cs-uri-stem": "/jsonapi/taxonomy_term/tags",
           "cs-uri-query": "filter[t][path]=name&filter[t][value]=/*!50000select%201*/"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=sample'--"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=sample'-%2D"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=sample'%2D-"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=sample'%2D%2D"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=sample%27--"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=sample%27-%2D"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=sample%27%2D-"
         }
       ],
       "benign": [
@@ -56,6 +84,42 @@
         {
           "cs-uri-stem": "/jsonapi/node/article",
           "cs-uri-query": "filter[title]=/sale!"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=O%27Connor%20--%20field%20notes"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter%5Btitle%5D=O%27Connor%20--%20field%20notes"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=O'Connor -- field notes"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=D%27Angelo%20%2D%2D%20memo"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[author]=O%27Connor&filter[slug]=summer--sale"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=winter--spring&filter[author]=O'Neil"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=O'Connor-Notes"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=2026--report"
+        },
+        {
+          "cs-uri-stem": "/jsonapi/node/article",
+          "cs-uri-query": "filter[title]=O%27Connor%2d%2Dnotes"
         }
       ]
     }
