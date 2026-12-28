@@ -1,8 +1,8 @@
 title: Drupal JSON:API filters with SQL-like syntax
 id: 12b71978-9ee3-4efe-ae63-8469a9885e27
 status: experimental
-description: Optional PostgreSQL lead. Look for stronger SQL markers or a quote coupled with comment syntax. An
-  isolated apostrophe or ordinary name is insufficient.
+description: Optional PostgreSQL lead. Look for stronger SQL markers or an apostrophe immediately
+  followed by two hyphens. The punctuation may be literal or percent-encoded.
 references:
 - https://www.drupal.org/sa-core-2026-004
 author: Hecate
@@ -28,21 +28,22 @@ detection:
     - union%20all%20select
     - chr(
     - copy%20program
-  condition: selection_path and selection_filter and (selection_sqli or selection_version_comment or (selection_quote
-    and selection_comment))
   selection_version_comment:
     cs-uri-query|contains|all:
     - '!'
     - select
     - '*/'
-  selection_quote:
+  selection_quote_comment:
     cs-uri-query|contains:
-    - ''''
-    - '%27'
-  selection_comment:
-    cs-uri-query|contains:
-    - --
-    - '%2d%2d'
+    - "'--"
+    - "'-%2D"
+    - "'%2D-"
+    - "'%2D%2D"
+    - "%27--"
+    - "%27-%2D"
+    - "%27%2D-"
+    - "%27%2D%2D"
+  condition: selection_path and selection_filter and (selection_sqli or selection_version_comment or selection_quote_comment)
 falsepositives:
 - Legitimate decoupled Drupal front-end applications querying the JSON:API with filter parameters for content
   retrieval
@@ -54,4 +55,4 @@ hecate_review:
   verdict: pending
   use: investigation only
 x_hecate_synthetic_holdout_status: pending
-modified: '2026-12-20'
+modified: '2026-12-27'
