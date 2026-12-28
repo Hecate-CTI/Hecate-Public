@@ -1,0 +1,35 @@
+title: Script host referencing a script under Downloads or local Temp
+id: 1bc7ac50-13d1-5606-a8bb-45cca86b28e3
+status: experimental
+description: Review Windows Script Host or PowerShell command lines ending in a script
+  path within a standard user profile. Arguments after the script are outside this
+  narrow pass.
+references:
+- https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
+author: Hecate draft for review
+date: '2026-12-28'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  powershell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    CommandLine|re|i: ' -file +("[a-zA-Z]:\\users\\[^\\":]+\\(downloads|appdata\\local\\temp)\\[^":]+\.ps1"|[a-zA-Z]:\\users\\[^
+      \\":]+\\(downloads|appdata\\local\\temp)\\[^ ":]+\.ps1)$'
+  wsh:
+    Image|endswith:
+    - \wscript.exe
+    - \cscript.exe
+    CommandLine|re|i: ^"?([a-zA-Z]:\\([^"\\]+\\)*)?(cscript|wscript)\.exe"? +("[a-zA-Z]:\\users\\[^\\":]+\\(downloads|appdata\\local\\temp)\\[^":]+\.(js|vbs|wsf)"|[a-zA-Z]:\\users\\[^
+      \\":]+\\(downloads|appdata\\local\\temp)\\[^ ":]+\.(js|vbs|wsf))$
+  condition: powershell or wsh
+falsepositives:
+- IT support scripts and approved installations
+- Developer test scripts
+level: low
+hunt_id: H-0098
