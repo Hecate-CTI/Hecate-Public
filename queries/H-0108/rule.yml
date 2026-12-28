@@ -1,0 +1,36 @@
+title: Global Administrator and Privileged Role Administrator grants or activations
+id: 2163fcab-0008-5596-a89f-7cabdd741d26
+status: experimental
+description: Did an unexpected principal obtain a direct grant, a permanent assignment or a completed PIM activation
+  of either monitored role? Requires the documented scalar field mapping.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference
+- https://learn.microsoft.com/en-us/graph/api/resources/unifiedroleassignmentschedule?view=graph-rest-1.0
+- https://attack.mitre.org/techniques/T1098/003/
+author: Hecate
+date: '2026-12-28'
+tags:
+- attack.t1098.003
+logsource:
+  product: m365
+  service: auditlogs
+detection:
+  selection0:
+    event.outcome: success
+    event.dataset: m365.directory
+    m365.category: RoleManagement
+    m365.role_template_id:
+    - 62e90394-69f5-4237-9190-012177145e10
+    - e8611ab8-c189-46e8-94e1-60213ab1f814
+    event.action:
+    - Add member to role
+    - Add member to role in PIM completed (permanent)
+    - Add member to role outside of PIM (permanent)
+    - Add member to role completed (PIM activation)
+  condition: selection0
+falsepositives:
+- Approved PIM activation
+- Authorized emergency administration
+level: low
+hunt_id: H-0108
