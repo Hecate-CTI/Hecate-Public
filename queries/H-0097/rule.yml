@@ -1,0 +1,36 @@
+title: Office directly starts a Windows interpreter
+id: daa8a2af-1559-5fbb-9873-5c347cfde241
+status: experimental
+description: Investigate direct child interpreters of Word, Excel, PowerPoint, OneNote
+  or Access. Review approved automation before escalation.
+references:
+- https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference
+author: Hecate draft for review
+date: '2026-12-28'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  office:
+    ParentImage|endswith:
+    - \winword.exe
+    - \excel.exe
+    - \powerpnt.exe
+    - \onenote.exe
+    - \msaccess.exe
+  interpreter:
+    Image|endswith:
+    - \cmd.exe
+    - \powershell.exe
+    - \pwsh.exe
+    - \cscript.exe
+    - \wscript.exe
+  condition: office and interpreter
+falsepositives:
+- Approved document automation and macros
+- Business add-ins launching approved helpers
+level: low
+hunt_id: H-0097
