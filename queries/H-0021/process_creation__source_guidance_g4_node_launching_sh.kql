@@ -1,2 +1,0 @@
-DeviceProcessEvents
-| where ((InitiatingProcessFolderPath endswith "/node" or InitiatingProcessFolderPath endswith "/nodejs") and InitiatingProcessCommandLine contains "node-red") and (FolderPath endswith "/sh" or FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/ash" or FolderPath endswith "/zsh" or FolderPath endswith "/busybox" or FolderPath endswith "/curl" or FolderPath endswith "/wget" or FolderPath endswith "/python3" or FolderPath endswith "/nc")

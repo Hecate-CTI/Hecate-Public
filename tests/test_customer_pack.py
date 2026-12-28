@@ -25,15 +25,7 @@ def test_catalog_privacy() -> None:
     assert "unverified-template" in profile.read_text()
     check_public_text(profile, profile.read_text())
     for record in (ROOT / "hunts").rglob("H-*.md"):
-        # Two historical examples use private addresses in quoted source material.
-        text = record.read_text().replace("[.]", ".")
-        if record.stem == "H-0036":
-            text = text.replace("connectaddress=192.168.1.1", "connectaddress=EXAMPLE")
-        if record.stem == "H-0037":
-            text = text.replace("-t 10.0.0.5", "-t EXAMPLE").replace(
-                "target 10.0.0.5:", "target EXAMPLE:"
-            )
-        check_public_text(record, text)
+        check_public_text(record, record.read_text().replace("[.]", "."))
 
 
 @pytest.mark.parametrize(

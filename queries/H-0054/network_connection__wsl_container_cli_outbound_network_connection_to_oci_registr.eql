@@ -1,1 +1,0 @@
-network where (process.executable.caseless like~ ("*\\wslc.exe", "*\\container.exe")) and network.direction:"egress"

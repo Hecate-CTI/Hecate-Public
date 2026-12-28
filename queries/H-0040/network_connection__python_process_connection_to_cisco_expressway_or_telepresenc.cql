@@ -1,1 +1,0 @@
-(ImageFileName=/\/python$/i or ImageFileName=/\/python3$/i or ImageFileName=/\/python2$/i or ImageFileName=/\/usr\/bin\/python$/i or ImageFileName=/\/usr\/bin\/python3$/i or ImageFileName=/\/usr\/local\/bin\/python$/i or ImageFileName=/\/usr\/local\/bin\/python3$/i) (RemotePort=4372 or RemotePort=443 or RemotePort=8443)

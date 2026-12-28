@@ -1,1 +1,0 @@
-process where (process.executable.caseless like~ ("*\\wslc.exe", "*\\container.exe")) and (process.command_line like~ ("* run *", "* exec *")) and (process.command_line like~ ("*-v *", "*--volume*", "*bash*", "*sh -c*"))

@@ -1,2 +1,0 @@
-DeviceProcessEvents
-| where InitiatingProcessFolderPath endswith "/java" and (FolderPath endswith "/sh" or FolderPath endswith "/bash" or FolderPath endswith "/dash" or FolderPath endswith "/zsh" or FolderPath endswith "/curl" or FolderPath endswith "/wget" or FolderPath endswith "/python3" or FolderPath endswith "/nc" or FolderPath endswith "/whoami" or FolderPath endswith "/id")

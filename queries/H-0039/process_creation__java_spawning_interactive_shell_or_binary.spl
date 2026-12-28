@@ -1,1 +1,0 @@
-ParentImage="*/java" (Image IN ("*/sh", "*/bash", "*/dash", "*/zsh", "*/curl", "*/wget", "*/python3", "*/nc", "*/whoami", "*/id"))

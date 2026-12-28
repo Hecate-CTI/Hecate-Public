@@ -1,1 +1,0 @@
-(Image IN ("*\\python.exe", "*\\python3.exe", "*\\python2.exe")) (CommandLine IN ("*expressway*", "*telepresence*")) CommandLine="*https://*"

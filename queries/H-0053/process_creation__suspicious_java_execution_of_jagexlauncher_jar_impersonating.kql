@@ -1,2 +1,0 @@
-DeviceProcessEvents
-| where (FileName in~ ("java", "javaw", "java.exe", "javaw.exe")) and ProcessCommandLine contains "JagexLauncher.jar"

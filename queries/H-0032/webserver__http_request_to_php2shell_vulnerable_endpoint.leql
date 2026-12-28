@@ -1,1 +1,0 @@
-where(uri_path=/^.*\/ping\.php$/i)

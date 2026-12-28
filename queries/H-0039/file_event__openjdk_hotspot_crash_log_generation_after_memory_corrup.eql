@@ -1,1 +1,0 @@
-file where file.path:"*/hs_err_pid*" and process.executable:"*/java"
