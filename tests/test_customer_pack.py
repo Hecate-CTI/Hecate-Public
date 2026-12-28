@@ -77,7 +77,11 @@ def test_reviewed_fixture_survives_export_and_stale_content_fails(
 ) -> None:
     source = tmp_path / "fixtures"
     for folder in ("hunts", "queries", "tests/replay_cases"):
-        shutil.copytree(ROOT / folder, source / folder)
+        shutil.copytree(
+            ROOT / folder,
+            source / folder,
+            ignore=shutil.ignore_patterns(".hunt_id*", "*.lock"),
+        )
     shutil.copyfile(ROOT / "customer-pack.md", source / "customer-pack.md")
     for h in HUNTS:
         path = source / f"hunts/2026/Q4/{h}.md"
