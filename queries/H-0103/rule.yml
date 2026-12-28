@@ -1,0 +1,29 @@
+title: Directory replication extended right outside expected activity
+id: 1ee72a27-28e6-5e28-913a-bf00806fabcb
+status: experimental
+description: Inspect domain controller event 4662 with the exact control access mask 0x100 and the
+  braced DS-Replication-Get-Changes-All GUID in Properties. Keep expected clients visible for comparison.
+references:
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4662
+- https://learn.microsoft.com/en-us/windows/win32/adschema/r-ds-replication-get-changes-all
+- https://attack.mitre.org/techniques/T1003/006/
+author: Hecate
+date: '2026-12-28'
+tags:
+- attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    Channel: Security
+    Provider_Name: Microsoft-Windows-Security-Auditing
+    EventID: 4662
+    AccessMask: '0x100'
+    Properties|contains: '{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}'
+  condition: selection
+falsepositives:
+- Authorized directory synchronization
+- Domain controller replication or backup
+level: low
+hunt_id: H-0103

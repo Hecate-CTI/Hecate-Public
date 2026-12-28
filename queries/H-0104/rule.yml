@@ -1,0 +1,34 @@
+title: Added values on Active Directory delegation attributes
+id: 7b2bdd81-3453-5411-abc0-35ba02394519
+status: experimental
+description: Review domain controller 5136 Value Added records for msDS-AllowedToDelegateTo or msDS-AllowedToActOnBehalfOfOtherIdentity.
+  Accept the raw operation code %%14674 or English Value Added.
+references:
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5136
+- https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-allowedtodelegateto
+- https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-allowedtoactonbehalfofotheridentity
+- https://attack.mitre.org/techniques/T1098/
+author: Hecate
+date: '2026-12-28'
+tags:
+- attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    Channel: Security
+    Provider_Name: Microsoft-Windows-Security-Auditing
+    EventID: 5136
+    AttributeLDAPDisplayName:
+    - msDS-AllowedToDelegateTo
+    - msDS-AllowedToActOnBehalfOfOtherIdentity
+    OperationType:
+    - '%%14674'
+    - Value Added
+  condition: selection
+falsepositives:
+- Application provisioning
+- Approved service migration
+level: low
+hunt_id: H-0104
