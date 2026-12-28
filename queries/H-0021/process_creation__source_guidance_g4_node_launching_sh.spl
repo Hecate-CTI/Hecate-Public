@@ -1,1 +1,0 @@
-(ParentImage IN ("*/node", "*/nodejs")) ParentCommandLine="*node-red*" (Image IN ("*/sh", "*/bash", "*/dash", "*/ash", "*/zsh", "*/busybox", "*/curl", "*/wget", "*/python3", "*/nc"))

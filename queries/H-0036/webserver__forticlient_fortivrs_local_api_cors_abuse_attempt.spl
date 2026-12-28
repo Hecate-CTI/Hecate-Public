@@ -1,3 +1,0 @@
-"cs-method"="POST" "cs-uri-stem"="*/api/v1/privileged/session" "cs-host"="*:9191*" (Origin="*://*" OR Origin="null" OR "cs-Referer"="*://*")
-| regex Origin!="^https?://(?:127\\.0\\.0\\.1|localhost):9191(?:/|$)"
-| regex cs-Referer!="^https?://(?:127\\.0\\.0\\.1|localhost):9191(?:/|$)"

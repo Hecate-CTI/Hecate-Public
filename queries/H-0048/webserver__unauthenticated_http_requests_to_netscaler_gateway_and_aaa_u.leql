@@ -1,1 +1,0 @@
-where((uri_path=/^.*\/vpn\/.*$/i OR uri_path=/^.*\/cgi\/login.*$/i OR uri_path=/^.*\/logon\/LogonPoint.*$/i OR uri_path=/^.*\/gateway\/.*$/i OR uri_path=/^.*\/nf\/auth\/.*$/i OR uri_path=/^.*\/aaatm\/.*$/i OR uri_path=/^.*\/epa\/.*$/i) AND (http_status=500 OR http_status=503))

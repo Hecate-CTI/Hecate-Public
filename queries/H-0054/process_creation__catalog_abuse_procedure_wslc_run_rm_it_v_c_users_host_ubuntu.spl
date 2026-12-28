@@ -1,1 +1,0 @@
-(Image IN ("*\\wslc.exe", "*\\container.exe")) (CommandLine IN ("* run *", "* exec *")) (CommandLine IN ("*-v *", "*--volume*", "*bash*", "*sh -c*"))

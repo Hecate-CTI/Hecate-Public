@@ -1,1 +1,0 @@
-any where url.path:"*/wp-content/plugins/w3-total-cache/*" and url.path:"*.php" and (url.query like~ ("*f_array*", "*../*", "*%2e%2e*", "*wp-config*", "*/etc/passwd*"))
