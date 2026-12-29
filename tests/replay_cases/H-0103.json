@@ -1,0 +1,654 @@
+{
+  "schema": 1,
+  "hunt_id": "H-0103",
+  "rules": {
+    "rule.yml": {
+      "rule_sha256": "ed22aa7f9d48f4d460e8aa92508f2c7b03efe960cdc30c7f6cc520255f34a019",
+      "source_reference": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4662",
+      "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
+      "positive": [
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0X100",
+          "Properties": "{1131F6AD-9C07-11D1-F79F-00C04FC2DCD2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        }
+      ],
+      "benign": [
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-21-101-202-303-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4756,
+          "TargetSid": "S-1-5-21-101-202-303-518",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4756,
+          "TargetSid": "S-1-5-21-101-202-303-519",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-21-101-202-303-519",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-21-101-202-303-518",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4729,
+          "TargetSid": "S-1-5-21-101-202-303-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4757,
+          "TargetSid": "S-1-5-21-101-202-303-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4732,
+          "TargetSid": "S-1-5-21-101-202-303-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4733,
+          "TargetSid": "S-1-5-21-101-202-303-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4720,
+          "TargetSid": "S-1-5-21-101-202-303-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "TargetSid": "S-1-5-21-101-202-303-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-21-101-202-303-513",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-21-101-202-303-5120",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "xS-1-5-21-101-202-303-519",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-32-544",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-21-101-512",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "Domain Admins",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4728,
+          "TargetSid": "S-1-5-21-101-202-303-512-extra",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4756,
+          "TargetSid": "S-1-5-21-101-202-303-519",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Application",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4756,
+          "TargetSid": "S-1-5-21-101-202-303-519",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "EventID": 4756,
+          "TargetSid": "S-1-5-21-101-202-303-519",
+          "Provider_Name": "Lab",
+          "Channel": "Security",
+          "MemberSid": "S-1-5-21-101-202-303-1103",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "10",
+          "IpAddress": "203.0.113.45"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "192.0.2.100"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "192.0.2.10"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-11101",
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "2",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4625,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "127.0.0.2"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "255.255.255.255"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "0.0.0.0"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "-"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "999.5.6.7"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "::1"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "::ffff:192.0.2.10"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "192.0.2.10.extra"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Other",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Application",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4624,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4634,
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "TargetUserSid": "S-1-5-21-101-202-303-1110",
+          "LogonType": "3",
+          "IpAddress": "198.51.100.9"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x1000",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x200",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x110",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "{1131f6ad-9c07-11d1-f79f-00c04fc2dcd20}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "{1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "other"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Other",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Application",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4634,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToActOnBehalfOfOtherIdentity",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "Value Added",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msds-allowedtoactonbehalfofotheridentity",
+          "OperationType": "VALUE ADDED",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "%%14675",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "Value Deleted",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "%%146740",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "servicePrincipalName",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "userAccountControl",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateToX",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Other",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Application",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 5136,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4634,
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        },
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "SubjectUserSid": "S-1-5-21-101-202-303-1110",
+          "AttributeLDAPDisplayName": "msDS-AllowedToDelegateTo",
+          "OperationType": "%%14674",
+          "OpCorrelationID": "test-01"
+        }
+      ],
+      "context_only": [
+        {
+          "Channel": "Security",
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4662,
+          "SubjectUserSid": "S-1-5-21-101-202-303-11107",
+          "SubjectLogonId": "0x345",
+          "AccessMask": "0x100",
+          "Properties": "%%7688\n\t{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+        }
+      ]
+    }
+  }
+}
