@@ -1,0 +1,31 @@
+id: 201d449b-3396-4062-bbad-a7a65e8bb92d
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-12-28'
+title: Scheduled task command in a Windows user folder
+status: experimental
+description: Review new and updated task definitions with the parsed Exec command in a user Downloads or local Temp
+  folder. TaskExecCommand is a local projection.
+logsource:
+  product: windows
+  service: security
+references:
+- https://attack.mitre.org/techniques/T1053/005/
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4698
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4702
+tags:
+- attack.persistence
+- attack.t1053.005
+detection:
+  selection:
+    Channel: Security
+    Provider_Name: Microsoft-Windows-Security-Auditing
+    EventID:
+    - 4698
+    - 4702
+    TaskExecCommand|re|i: ^[A-Za-z]:\\Users\\[^\\":]+\\(Downloads|AppData\\Local\\Temp)\\[^":]+\.exe$
+  condition: selection
+falsepositives:
+- Approved software update
+- Temporary management tooling
+level: low
+hunt_id: H-0112

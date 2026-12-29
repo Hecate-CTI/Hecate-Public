@@ -3,7 +3,7 @@
   "hunt_id": "H-0098",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "799c10dee90cf10105a36e768805aa5faf1beb1bba970a867142b7df712c4517",
+      "rule_sha256": "142bfc270727289e871209979b6fbcc4b99d13e1ef998e36787495eba309bd47",
       "source_reference": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

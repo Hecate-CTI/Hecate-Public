@@ -1,0 +1,39 @@
+title: Privileged network logon outside an approved source list
+id: caca0a4e-b0d0-5d3a-9a93-8766c85ba119
+status: experimental
+description: Review successful network or remote interactive Windows logons for one monitored account
+  outside its approved IPv4 source set. The included SID and approved address are fictional lab values.
+  Replace both before operational use.
+references:
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+- https://attack.mitre.org/techniques/T1078/002/
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-12-28'
+tags:
+- attack.t1078.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    Channel: Security
+    Provider_Name: Microsoft-Windows-Security-Auditing
+    EventID: 4624
+    TargetUserSid: S-1-5-21-101-202-303-1110
+    LogonType:
+    - '3'
+    - '10'
+    IpAddress|re: ^(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])[.](25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])[.](25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])[.](25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$
+  approved:
+    IpAddress:
+    - 192.0.2.10
+    - 0.0.0.0
+    - 255.255.255.255
+  loopback:
+    IpAddress|startswith: '127.'
+  condition: selection and not approved and not loopback
+falsepositives:
+- New jump host or VPN exit
+- Approved emergency support session
+level: low
+hunt_id: H-0102

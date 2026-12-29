@@ -1,0 +1,41 @@
+title: macOS curl invocation referencing campaign infrastructure
+id: e2db23de-0a6b-44d9-98b8-6259d0056b25
+status: experimental
+description: Matches a curl command with a reported delivery address and force marker. Verify download success
+  and destination separately. Recheck indicator ownership.
+references:
+- https://www.huntress.com/blog/mac-crypto-draining-malware
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-11-25'
+modified: '2026-12-20'
+tags:
+- attack.t1105
+- attack.t1204.004
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_curl:
+    Image|endswith: /curl
+  selection_url:
+    CommandLine|contains:
+    - 193.29.224.151/
+    - 77.221.152.34/
+  selection_force:
+    CommandLine|contains: force=1
+  condition: selection_curl and selection_url and selection_force
+falsepositives:
+- Security researchers replaying the published Huntress sample command in a lab
+level: medium
+hecate_provenance:
+- value: http://193.29.224.151/92392991a0cca55?force=1
+  type: url
+  role: download
+  status: historical
+  confidence: high
+  source: https://www.huntress.com/blog/mac-crypto-draining-malware
+  evidence: Huntress ClickFix loader curl command writing .UlaccK then bash execution
+hunt_id: H-0038
+hecate_review:
+  verdict: pending
+  use: investigation only

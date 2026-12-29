@@ -3,7 +3,7 @@
   "hunt_id": "H-0033",
   "rules": {
     "process_creation__gpustack_service_spawning_shell_process.yml": {
-      "rule_sha256": "3a9a504ea997b2842eba688282476e0efc731727b952889ce7bb79a7794ada70",
+      "rule_sha256": "d476782cb4ea0af908ad4e7bf631f147d6ce364202cb1fa70ca5d0e59e925305",
       "source_reference": "https://github.com/advisories/GHSA-gj9m-f8ph-pmhr",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -39,7 +39,7 @@
       ]
     },
     "webserver__gpustack_cve_2026_102895_exploitation_via_inference_backends_yaml.yml": {
-      "rule_sha256": "1b6a1c17da8c6bf045f9cdf3d1a7b1318a4df4737d28238aad8fda3fc72bbcbf",
+      "rule_sha256": "96607961c3b04217b4de35d8610028ca7bba6cd1a7df46aff07df3647cfa1df2",
       "source_reference": "https://github.com/advisories/GHSA-gj9m-f8ph-pmhr",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [

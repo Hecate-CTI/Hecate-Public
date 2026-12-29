@@ -1,0 +1,29 @@
+title: Microsoft Defender Antivirus reports a protection component disabled
+id: a542388f-260b-5126-a8a6-2ab5c1a1b611
+status: experimental
+description: Review reported real-time or scanning protection interruptions. Compare
+  with device role, policy and subsequent recovery.
+references:
+- https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus
+- https://attack.mitre.org/detectionstrategies/DET0497/
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-12-28'
+tags:
+- attack.t1685
+logsource:
+  product: windows
+  service: windefend
+detection:
+  selection:
+    Channel: Microsoft-Windows-Windows Defender/Operational
+    Provider_Name: Microsoft-Windows-Windows Defender
+    EventID:
+    - 5001
+    - 5010
+    - 5012
+  condition: selection
+falsepositives:
+- Approved security product transition
+- Planned maintenance
+level: low
+hunt_id: H-0100

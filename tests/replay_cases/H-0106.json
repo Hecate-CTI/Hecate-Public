@@ -3,7 +3,7 @@
   "hunt_id": "H-0106",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "c350c0f82581591f947ce3f115bacf2daa991c6cec68456500b505c6da8fc235",
+      "rule_sha256": "0c45c940b1e889e71582c592fec2ec80cd6be3488b9fcaf50e0aa48e9baa0b0e",
       "source_reference": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

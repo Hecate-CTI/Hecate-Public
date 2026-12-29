@@ -3,7 +3,7 @@
   "hunt_id": "H-0101",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "6e1b84183e970885794053b1609c58ecd6ceaf56c12a085ce8f54c8c47eec48c",
+      "rule_sha256": "4fc40242bec60db9e705ca624646344c9798fab472a7c22d9a88717f7281a3e6",
       "source_reference": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

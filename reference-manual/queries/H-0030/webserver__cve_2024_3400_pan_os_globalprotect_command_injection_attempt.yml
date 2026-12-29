@@ -1,0 +1,29 @@
+title: GlobalProtect report request with anomalous SESSID value
+id: 30c63af1-73d6-4206-ab64-2fc33f261a86
+status: experimental
+description: Inspect the session cookie within the report request. A separate cookie, or the separator between
+  cookies, is insufficient. Check the gateway session log and subsequent endpoint activity.
+references:
+- https://security.paloaltonetworks.com/CVE-2024-3400
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-11-09'
+tags:
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_uri:
+    cs-method: POST
+    cs-uri-stem|endswith: /ssl-vpn/hipreport.esp
+  selection_cookie:
+    cs-cookie|re: ^ *(.*; *)?SESSID=[^;]*([`]|[$][({]|[|]|[.][.][/]|%3[bB]|%60|%24[(]|%7[cC]|%26%26|[&][&]).*$
+  condition: selection_uri and selection_cookie
+falsepositives:
+- Legitimate GlobalProtect health check requests with unusual cookie values (rare)
+- Security scanning or vulnerability assessment tools testing for CVE-2024-3400
+level: high
+hunt_id: H-0030
+hecate_review:
+  verdict: pending
+  use: investigation only
+modified: '2026-12-20'

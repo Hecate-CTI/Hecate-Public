@@ -3,7 +3,7 @@
   "hunt_id": "H-0108",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "5b2131cacafe28657d5e50120f7e84949e3bc6105ee9d62acaef4fd92252ee18",
+      "rule_sha256": "4e39c9e90cfbfa6fb5c8855ceb615e8e2d957f7e17fcba69394b48e8ca9ff809",
       "source_reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

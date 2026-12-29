@@ -10,6 +10,7 @@ import yaml
 
 from scripts.customer_pack import ROOT, check_public_text
 
+REF_ROOT = ROOT / "reference-manual"
 LIBRARY_SIGMA_HUNTS = [f"H-{n:04d}" for n in range(97, 113) if n != 107]
 EQL_SEQUENCE_HUNTS = ["H-0107"]
 
@@ -17,7 +18,7 @@ EQL_SEQUENCE_HUNTS = ["H-0107"]
 @pytest.mark.parametrize("hunt_id", LIBRARY_SIGMA_HUNTS)
 def test_library_sigma_replay_cases(hunt_id: str) -> None:
     case_path = ROOT / "tests/replay_cases" / f"{hunt_id}.json"
-    rule_path = ROOT / "queries" / hunt_id / "rule.yml"
+    rule_path = REF_ROOT / "queries" / hunt_id / "rule.yml"
     raw_cases = case_path.read_text()
     check_public_text(case_path, raw_cases)
 
@@ -46,7 +47,7 @@ def test_library_sigma_replay_cases(hunt_id: str) -> None:
 @pytest.mark.parametrize("hunt_id", EQL_SEQUENCE_HUNTS)
 def test_library_eql_sequence_replay_cases(hunt_id: str) -> None:
     case_path = ROOT / "tests/replay_cases" / f"{hunt_id}.json"
-    eql_path = ROOT / "queries" / hunt_id / "rule.eql"
+    eql_path = REF_ROOT / "queries" / hunt_id / "rule.eql"
     raw_cases = case_path.read_text()
     check_public_text(case_path, raw_cases)
 

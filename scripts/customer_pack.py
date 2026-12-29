@@ -192,24 +192,36 @@ def build(destination: Path, *, preview: bool = False, source: Path = ROOT) -> N
         root = Path(staging) / "pack"
         root.mkdir()
         instructions = read_artifact(source / "customer-pack.md", source)
+        instructions = instructions.replace("(reference-manual/hunts/", "(hunts/")
         if preview:
             instructions = (
                 "> **REVIEW ONLY** — Pending approval. Do not deploy.\n\n"
                 + instructions
             )
         (root / "README.md").write_text(instructions)
+        content_root = (
+            source / "reference-manual"
+            if (source / "reference-manual" / "hunts").is_dir()
+            else source
+        )
         for h in HUNTS:
             record = Path("hunts/2026/Q4") / f"{h}.md"
             fixtures = Path("replay_cases") / f"{h}.json"
-            files = {record: record, fixtures: Path("tests") / fixtures}
+            files = {
+                record: content_root / record,
+                fixtures: source / "tests" / fixtures,
+            }
             folder = Path("queries") / h
             files.update(
-                {folder / p.name: folder / p.name for p in (source / folder).iterdir()}
+                {
+                    folder / p.name: content_root / folder / p.name
+                    for p in (content_root / folder).iterdir()
+                }
             )
             for out, original in files.items():
                 path = root / out
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(read_artifact(source / original, source))
+                path.write_text(read_artifact(original, source))
         verify(root, preview=preview)
         root.rename(destination)
 

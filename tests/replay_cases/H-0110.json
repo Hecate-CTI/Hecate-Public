@@ -3,7 +3,7 @@
   "hunt_id": "H-0110",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "e82349c55324e0c810af4e3917ba07f8a5d58740644efad12e4a68d459bc01d5",
+      "rule_sha256": "5f2ca9413626fc8eeaa11fe3a53e192d8d1fb8d2add5365a97c9e2dbe14ef7e9",
       "source_reference": "https://attack.mitre.org/techniques/T1555/003/",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

@@ -20,11 +20,14 @@ from scripts.customer_pack import (
 )
 
 
+REF_ROOT = ROOT / "reference-manual"
+
+
 def test_catalog_privacy() -> None:
     profile = ROOT / "knowledge/environment.md"
     assert "unverified-template" in profile.read_text()
     check_public_text(profile, profile.read_text())
-    for record in (ROOT / "hunts").rglob("H-*.md"):
+    for record in (REF_ROOT / "hunts").rglob("H-*.md"):
         check_public_text(record, record.read_text().replace("[.]", "."))
 
 
@@ -56,7 +59,7 @@ def test_preview_translation_and_controls(tmp_path: Path) -> None:
     build(out, preview=True)
     for h in HUNTS:
         rel = Path(f"hunts/2026/Q4/{h}.md")
-        assert (out / rel).read_bytes() == (ROOT / rel).read_bytes()
+        assert (out / rel).read_bytes() == (REF_ROOT / rel).read_bytes()
     with pytest.raises(ValueError):
         verify(out)
     next((out / "queries/H-0030").glob("*.eql")).write_text("edited")
@@ -68,12 +71,17 @@ def test_reviewed_fixture_survives_export_and_stale_content_fails(
     tmp_path: Path,
 ) -> None:
     source = tmp_path / "fixtures"
-    for folder in ("hunts", "queries", "tests/replay_cases"):
+    for folder in ("hunts", "queries"):
         shutil.copytree(
-            ROOT / folder,
+            REF_ROOT / folder,
             source / folder,
             ignore=shutil.ignore_patterns(".hunt_id*", "*.lock"),
         )
+    shutil.copytree(
+        ROOT / "tests/replay_cases",
+        source / "tests/replay_cases",
+        ignore=shutil.ignore_patterns(".hunt_id*", "*.lock"),
+    )
     shutil.copyfile(ROOT / "customer-pack.md", source / "customer-pack.md")
     for h in HUNTS:
         path = source / f"hunts/2026/Q4/{h}.md"
@@ -110,7 +118,7 @@ def test_reviewed_fixture_survives_export_and_stale_content_fails(
 
 @pytest.mark.parametrize("hunt", ["H-0030", "H-0041"])
 def test_egress_requires_an_address_on_every_process_branch(hunt: str) -> None:
-    path = next((ROOT / "queries" / hunt).glob("network_connection__*.yml"))
+    path = next((REF_ROOT / "queries" / hunt).glob("network_connection__*.yml"))
     evaluator = SigmaEvaluator(path.read_text())
     cases = json.loads((ROOT / f"tests/replay_cases/{hunt}.json").read_text())
     assert not evaluator.errors

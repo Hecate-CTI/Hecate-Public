@@ -1,0 +1,31 @@
+id: bcd20b25-6e43-4a4a-a796-acb755c638c1
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-12-28'
+title: Unexpected process access to LSASS from a Windows user folder
+status: experimental
+description: Review Sysmon process access from a user Downloads or local Temp executable to the standard LSASS image
+  with the memory-read right. Investigate the origin and approval of the caller.
+logsource:
+  product: windows
+  category: process_access
+references:
+- https://attack.mitre.org/techniques/T1003/001/
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+tags:
+- attack.credential_access
+- attack.t1003.001
+detection:
+  selection:
+    Channel: Microsoft-Windows-Sysmon/Operational
+    Provider_Name: Microsoft-Windows-Sysmon
+    EventID: 10
+    SourceImage|re|i: ^[A-Za-z]:\\Users\\[^\\":]+\\(Downloads|AppData\\Local\\Temp)\\[^":]+\.exe$
+    TargetImage|re|i: ^[A-Za-z]:\\Windows\\System32\\lsass\.exe$
+    GrantedAccess|re|i: ^0x[0-9a-fA-F]{0,6}[13579bdfBDF][0-9a-fA-F]$
+  condition: selection
+falsepositives:
+- Approved diagnostics
+- Security support tools
+level: low
+hunt_id: H-0109
