@@ -3,7 +3,7 @@
   "hunt_id": "H-0102",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "f779464e88467c6cb6fa3e628259c09e7ca4f43bd4da1baa93d24028be9b91b5",
+      "rule_sha256": "4127fe747ca8e9e88c85f735432866e6d4245b742b6d243f75ff4219b51ac9b5",
       "source_reference": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

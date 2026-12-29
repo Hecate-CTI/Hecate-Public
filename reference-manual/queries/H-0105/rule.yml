@@ -1,0 +1,41 @@
+title: External forwarding destinations in Exchange changes
+id: b23d6c42-e966-559b-ac3d-4793b3edc4d2
+status: experimental
+description: Which successful Exchange changes set an external forwarding destination outside approved business routing?
+  Requires the documented scalar field mapping.
+references:
+- https://learn.microsoft.com/en-us/purview/audit-log-identify-mailbox-rules
+- https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps
+- https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailbox?view=exchange-ps
+- https://attack.mitre.org/techniques/T1114/003/
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-12-28'
+tags:
+- attack.t1114.003
+logsource:
+  product: m365
+  service: exchange
+detection:
+  selection0:
+    event.outcome: success
+    event.dataset: m365.exchange
+    m365.destination_scope: external
+    event.action:
+    - New-InboxRule
+    - Set-InboxRule
+    m365.parameter:
+    - ForwardTo
+    - RedirectTo
+    - ForwardAsAttachmentTo
+  selection1:
+    event.outcome: success
+    event.dataset: m365.exchange
+    m365.destination_scope: external
+    event.action: Set-Mailbox
+    m365.parameter: ForwardingSmtpAddress
+  condition: selection0 or selection1
+falsepositives:
+- Approved external archive
+- Managed support forwarding
+level: low
+hunt_id: H-0105

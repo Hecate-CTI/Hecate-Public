@@ -3,7 +3,7 @@
   "hunt_id": "H-0030",
   "rules": {
     "file_event__cve_2024_3400_pan_os_cron_persistence_file_creation.yml": {
-      "rule_sha256": "5f68169f4d2c7d960a869a4b52802f4d483365a469e6cb949c6c4887e1fd341f",
+      "rule_sha256": "1819fca21cd229aa0f07f05f0fcbe04f660b459f61e660ab1714ab6b829b3701",
       "source_reference": "https://security.paloaltonetworks.com/CVE-2024-3400",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -68,7 +68,7 @@
       ]
     },
     "network_connection__pan_os_globalprotect_gateway_process_outbound_https_connecti.yml": {
-      "rule_sha256": "f992c85c63c9b993532a5efc3ccbf35172a877d7426df0eb41cfe95700e9d5a2",
+      "rule_sha256": "61462a12ee65646c5d2e4a4bbe919d053eb2f3711a3074862a21f82f02f852ab",
       "source_reference": "https://security.paloaltonetworks.com/CVE-2024-3400",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -130,7 +130,7 @@
       ]
     },
     "process_creation__pan_os_globalprotect_gateway_process_spawning_shell_or_curl.yml": {
-      "rule_sha256": "17b6be01653e293dd1b9804b7f47e4d611a29ed282d2aeee5598160a1788696f",
+      "rule_sha256": "b517308ea6662c9f843b8cd0e7d22ba6e25d076f7f73df53b082998d31c51168",
       "source_reference": "https://security.paloaltonetworks.com/CVE-2024-3400",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -159,7 +159,7 @@
       ]
     },
     "webserver__cve_2024_3400_pan_os_globalprotect_command_injection_attempt.yml": {
-      "rule_sha256": "2a5ef81844d29a4323f3091db2893d00dd14216dcb92cc46a3dd036b4b0ac1c1",
+      "rule_sha256": "57690325bed591781439406bb7bf30f7f114b664b9fbe76ad9694f5ea70f012c",
       "source_reference": "https://security.paloaltonetworks.com/CVE-2024-3400",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [

@@ -3,7 +3,7 @@
   "hunt_id": "H-0100",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "254211edb19e2152217130de5f2016bcc11837f89f96ebc22f28156f32af9675",
+      "rule_sha256": "cba14f12ac3483d96adb46add87b5206c3012bcceedcd1e40a2620cf5c4abb3c",
       "source_reference": "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

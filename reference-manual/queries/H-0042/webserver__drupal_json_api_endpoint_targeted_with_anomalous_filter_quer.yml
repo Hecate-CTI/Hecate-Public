@@ -1,0 +1,58 @@
+title: Drupal JSON:API filters with SQL-like syntax
+id: 12b71978-9ee3-4efe-ae63-8469a9885e27
+status: experimental
+description: Optional PostgreSQL lead. Look for stronger SQL markers or an apostrophe immediately
+  followed by two hyphens. The punctuation may be literal or percent-encoded.
+references:
+- https://www.drupal.org/sa-core-2026-004
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-11-27'
+tags:
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_path:
+    cs-uri-stem|startswith: /jsonapi/
+  selection_filter:
+    cs-uri-query|contains:
+    - filter[
+    - filter%5B
+  selection_sqli:
+    cs-uri-query|contains:
+    - pg_sleep(
+    - pg_sleep%28
+    - union select
+    - union%20select
+    - union+select
+    - union%20all%20select
+    - chr(
+    - copy%20program
+  selection_version_comment:
+    cs-uri-query|contains|all:
+    - '!'
+    - select
+    - '*/'
+  selection_quote_comment:
+    cs-uri-query|contains:
+    - "'--"
+    - "'-%2D"
+    - "'%2D-"
+    - "'%2D%2D"
+    - "%27--"
+    - "%27-%2D"
+    - "%27%2D-"
+    - "%27%2D%2D"
+  condition: selection_path and selection_filter and (selection_sqli or selection_version_comment or selection_quote_comment)
+falsepositives:
+- Legitimate decoupled Drupal front-end applications querying the JSON:API with filter parameters for content
+  retrieval
+- Automated content management scripts or CI/CD pipelines interacting with Drupal JSON:API endpoints
+- Security scanners and vulnerability assessment tools probing web application endpoints
+level: medium
+hunt_id: H-0042
+hecate_review:
+  verdict: pending
+  use: investigation only
+x_hecate_synthetic_holdout_status: pending
+modified: '2026-12-27'

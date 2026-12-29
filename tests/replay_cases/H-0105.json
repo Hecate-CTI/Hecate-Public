@@ -3,7 +3,7 @@
   "hunt_id": "H-0105",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "87166248c87a1d387bf1988317553328153b778d20a57d6f98d392d8a3842463",
+      "rule_sha256": "1eb16cad5dd94306dfb38d64e4e64b639025cdfdc3ffcd1b2d423c2f7770299e",
       "source_reference": "https://learn.microsoft.com/en-us/purview/audit-log-identify-mailbox-rules",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

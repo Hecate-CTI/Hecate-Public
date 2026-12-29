@@ -1,0 +1,29 @@
+title: Windows library utilities referencing a profile DLL
+id: 13c493c8-d098-539c-8e27-439848cb0da1
+status: experimental
+description: Review DLL references in user Downloads or local Temp paths. Validate
+  the utility signer and module separately. No module load is inferred.
+references:
+- https://attack.mitre.org/detectionstrategies/DET0475/
+- https://attack.mitre.org/detectionstrategies/DET0282/
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-12-28'
+tags:
+- attack.t1218.010
+- attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+    - \rundll32.exe
+    - \regsvr32.exe
+    CommandLine|re|i: ' ("[A-Za-z]:\\Users\\[^\\":]+\\(Downloads|AppData\\Local\\Temp)\\[^":]+\.dll"|[A-Za-z]:\\Users\\[^\\":]+\\(Downloads|AppData\\Local\\Temp)\\[^
+      ":]+\.dll)(,| |$)'
+  condition: selection
+falsepositives:
+- Approved application installation
+- Vendor support or software repair
+level: low
+hunt_id: H-0099

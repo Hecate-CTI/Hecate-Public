@@ -3,7 +3,7 @@
   "hunt_id": "H-0038",
   "rules": {
     "dns_query__dns_query_to_clickfix_stealer_loader_domain_profitnow_io.yml": {
-      "rule_sha256": "d3bab59e4824d0110e35fcaf8ed1abc4e67b2f3354fb7e7d01365cba9f3ea5c0",
+      "rule_sha256": "34db0d897eda516f3db9035a1cb85621a9a4191fc6e2cd5ce8e471e72fcd1e83",
       "source_reference": "https://www.huntress.com/blog/mac-crypto-draining-malware",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -24,7 +24,7 @@
       ]
     },
     "file_event__macos_clickfix_stealer_launchagent_plist_or_stealer_binary_w.yml": {
-      "rule_sha256": "be690a9a8763189fd79b91296e680a073b023af37c742f7683bc9af63ee53f6a",
+      "rule_sha256": "b68f1e777e3f9dc9a5cb736c17760e89334a2ee6538515a3d45e0293daa3bdd5",
       "source_reference": "https://www.huntress.com/blog/mac-crypto-draining-malware",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -45,7 +45,7 @@
       ]
     },
     "network_connection__macos_clickfix_stealer_outbound_connection_to_known_maliciou.yml": {
-      "rule_sha256": "29805b65fd1f7a1e02fc03a9f4b8fd35c618aba4a07c4cdd2c4be90531aa6332",
+      "rule_sha256": "882712a29cc00e36745a10553771573e9d909e5c2f6d530eb4b658ed3e401dc0",
       "source_reference": "https://www.huntress.com/blog/mac-crypto-draining-malware",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -70,7 +70,7 @@
       ]
     },
     "process_creation__macos_clickfix_curl_download_of_stealer_loader_payload.yml": {
-      "rule_sha256": "05082312c9da73f1136f1a627f78c789bf903d9e5a59e461b5f9a727f4c57e2b",
+      "rule_sha256": "d7016973a8db23d6bae8e2c62078ab62337a5c0bc51f28896091589862b1a3d9",
       "source_reference": "https://www.huntress.com/blog/mac-crypto-draining-malware",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -91,7 +91,7 @@
       ]
     },
     "process_creation__macos_clickfix_curl_quarantine_bypass_and_hidden_exec.yml": {
-      "rule_sha256": "830033a6cfc2f70f8a6b7711bf8b194328d712bee9873569da6b7e94c9ef694b",
+      "rule_sha256": "32474cfc622da0b3d50611cca89e7017b67c2fa4b4ea09b6763f29dcbea21123",
       "source_reference": "https://www.huntress.com/blog/mac-crypto-draining-malware",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [
@@ -140,7 +140,7 @@
       ]
     },
     "process_creation__macos_clickfix_stealer_launchagent_persistence_via_launchctl.yml": {
-      "rule_sha256": "83407690ea39ea169d6b05ac421a0ba814037594d3f9b20f511e03c38a2ef923",
+      "rule_sha256": "8464e2bfec29e6465ee63343d979bf5ae6a45c3aa45dcf2c873a28de5f250298",
       "source_reference": "https://www.huntress.com/blog/mac-crypto-draining-malware",
       "review_method": "Prior regression cases and additional engineering controls for filename boundaries. Independent review pending.",
       "positive": [

@@ -3,7 +3,7 @@
   "hunt_id": "H-0042",
   "rules": {
     "webserver__drupal_json_api_endpoint_targeted_with_anomalous_filter_quer.yml": {
-      "rule_sha256": "fa6b5000d9a521eefd1ecfdfc3824d1ee9b5de075f193914c5ee6b3a09ec1184",
+      "rule_sha256": "eb7831bf2db2848d3ed0ef7c15c4d5a5401f8d556f5fc1feb031547825609943",
       "source_reference": "https://www.drupal.org/sa-core-2026-004",
       "review_method": "Offline regression examples from the prior pack plus engineering controls. Independent review pending.",
       "positive": [

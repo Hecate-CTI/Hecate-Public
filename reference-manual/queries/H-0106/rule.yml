@@ -1,0 +1,45 @@
+title: Selected Microsoft Graph permission grants to applications
+id: e036cc9d-d60f-5fa9-b3d2-8ca0016915b7
+status: experimental
+description: Did a new or unexpected client receive mail modification or directory role management permissions? Requires
+  the documented scalar field mapping.
+references:
+- https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/app-perms-audit-logs
+- https://learn.microsoft.com/en-us/graph/permissions-reference
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+- https://learn.microsoft.com/en-us/graph/permissions-grant-via-msgraph
+- https://attack.mitre.org/techniques/T1098/003/
+author: Manually curated/corrected reference (not engine-generated)
+date: '2026-12-28'
+tags:
+- attack.t1098.003
+logsource:
+  product: m365
+  service: auditlogs
+detection:
+  selection0:
+    event.outcome: success
+    event.dataset: m365.directory
+    m365.category: ApplicationManagement
+    m365.resource_app_id: 00000003-0000-0000-c000-000000000000
+    m365.permission: &id001
+    - Mail.ReadWrite
+    - RoleManagement.ReadWrite.Directory
+    event.action: Add delegated permission grant
+    m365.grant_type: delegated
+  selection1:
+    event.outcome: success
+    event.dataset: m365.directory
+    m365.category: ApplicationManagement
+    m365.resource_app_id: 00000003-0000-0000-c000-000000000000
+    m365.permission: *id001
+    event.action:
+    - Add app role assignment to service principal
+    - Add app role assignment to the service principal
+    m365.grant_type: application
+  condition: selection0 or selection1
+falsepositives:
+- Authorized mail processing
+- Approved identity governance client
+level: low
+hunt_id: H-0106

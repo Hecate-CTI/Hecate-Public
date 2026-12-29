@@ -3,7 +3,7 @@
   "hunt_id": "H-0097",
   "rules": {
     "rule.yml": {
-      "rule_sha256": "5e8d3e4ecc52548b86ec595a211f87ca779857967deeef7a29af9114e3241eb7",
+      "rule_sha256": "2cd73da32e63bb2535342cd0ec2d5c472860a78a5030b5da1327740ea25359d5",
       "source_reference": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference",
       "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
       "positive": [

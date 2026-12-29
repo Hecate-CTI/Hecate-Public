@@ -1,21 +1,26 @@
 # Hecate-Public
 
-The shared Hecate catalog contains hunt definitions, candidate detection content,
-research and starter knowledge. A catalog entry or merged PR does not prove live
-detection coverage in your environment.
+> **Provenance notice:** Autonomous hunt-pack generation from previously unseen
+> threat reports (Hecate's product goal) is **still in active development**. No
+> autonomously engine-generated hunt packs have been released here yet — top-level
+> `hunts/` and `queries/` are intentionally empty.
+>
+> Existing curated and/or manually corrected reference hunts live under
+> [`reference-manual/`](reference-manual/README.md) for supervised workflow testing
+> and regression checks only. A catalog entry or merged PR does not prove live
+> detection coverage in your environment.
 
 ## Start here
 
-- **Supervised Elastic pilot (pre-release):** Download
+- **Curated reference pack (pre-release, not engine-generated):**
   [Hecate Elastic Pilot 1.0](https://github.com/Hecate-CTI/Hecate-Runner/releases/tag/elastic-pilot-v1.0)
-  (`Hecate-Elastic-Pilot-1.0.zip` + `.sha256`) for a standalone read-only kit covering
-  19 hunts across Windows, Active Directory, Microsoft 365/Entra, credentials/persistence,
-  and recovery/lateral movement.
-- **Catalog contents (21 hunts, all unvalidated pending tenant telemetry):**
-  - **5 active experimental appliance/web hunts:** `H-0030` (GlobalProtect), `H-0033`
+  (`Hecate-Elastic-Pilot-1.0.zip` + `.sha256`) packages 19 curated/manually-corrected
+  reference hunts for testing supervised read-only Elastic execution.
+- **Reference contents under `reference-manual/` (21 hunts, all unvalidated pending tenant telemetry):**
+  - **5 older experimental appliance/web hunts:** `H-0030` (GlobalProtect), `H-0033`
     (GPUStack), `H-0038` (macOS ClickFix), `H-0041` (Session Smart Conductor), and
     `H-0042` (Drupal JSON:API) — see [customer-pack.md](customer-pack.md).
-  - **16 planning library hunts:** `H-0097`–`H-0100` (Windows endpoints),
+  - **16 curated/manually-corrected library hunts:** `H-0097`–`H-0100` (Windows endpoints),
     `H-0101`–`H-0104` (Active Directory), `H-0105`–`H-0108` (Microsoft 365/Entra;
     `H-0107` is EQL sequence-only), and `H-0109`–`H-0112` (credentials/persistence).
     Offline synthetic regression cases live under `tests/replay_cases/`.
@@ -29,8 +34,9 @@ Use a private workspace seeded with reviewed catalog content for enterprise use.
 
 | Directory | Contents |
 | --- | --- |
-| `hunts/` | LOCK-format records (`H-XXXX.md`) |
-| `queries/` | Sigma YAML and native `.spl`, `.kql`, `.eql`, `.cql`, `.leql`, `.s1ql` artifacts |
+| `hunts/` | Engine-generated LOCK-format records (intentionally empty until released) |
+| `queries/` | Engine-generated Sigma YAML and native query artifacts (intentionally empty) |
+| `reference-manual/` | 21 manually curated/corrected reference hunts and queries (not engine output) |
 | `research/` | Research dossiers (`R-XXXX.md`) |
 | `knowledge/` | Starter environment profile and hunting guidance |
 | `scripts/`, `.github/workflows/` | Review, promotion and deployment checks |
@@ -79,16 +85,16 @@ Keep credentials, `.hecate/`, logs, private evidence and findings out of public
 commits. Point `HECATE_WORKSPACE` to your private workspace for live use; applications
 do not automatically merge it with Public.
 
-## Run catalog hunts without generating new H files
+## Run reference hunts without generating new H files
 
-Configure a query provider in the private workspace and use an existing hunt ID:
+Point `HECATE_WORKSPACE` at `reference-manual/` (or a private copy of it) and use a reference hunt ID:
 
 ```bash
-hecate-agent context --hunt H-0097 --format json
-hecate-agent hunt update H-0097 --status active
-hecate-runner sweep stage --hunt-id H-0097 --days 1
-hecate-runner sweep pending
-hecate-runner sweep approve "<SWEEP-ID>"
+HECATE_WORKSPACE="$PWD/reference-manual" hecate-agent context --hunt H-0097 --format json
+HECATE_WORKSPACE="$PWD/reference-manual" hecate-agent hunt update H-0097 --status active
+HECATE_WORKSPACE="$PWD/reference-manual" hecate-runner sweep stage --hunt-id H-0097 --days 1
+HECATE_WORKSPACE="$PWD/reference-manual" hecate-runner sweep pending
+HECATE_WORKSPACE="$PWD/reference-manual" hecate-runner sweep approve "<SWEEP-ID>"
 ```
 
 Keep `HECATE_RUNNER_QUERY_PROVIDER=mock` for practice and

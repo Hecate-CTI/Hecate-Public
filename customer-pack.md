@@ -1,14 +1,16 @@
-# Hecate experimental hunt pack
+# Hecate experimental reference hunt pack
 
-This pack covers the five older experimental appliance/web hunts (`H-0030`, `H-0033`, `H-0038`, `H-0041`, `H-0042`) and 16 Sigma rules. For the 19-hunt Windows/AD/M365/credentials/recovery Elastic library, use the [Hecate Elastic Pilot 1.0 pre-release](https://github.com/Hecate-CTI/Hecate-Runner/releases/tag/elastic-pilot-v1.0). Open each hunt first to check its scope, assumptions and approval state. Use a private workspace and an authorized data source. No tenant coverage is implied.
+> **Provenance notice:** These five hunts were heavily hand-edited and are **not** autonomous end-to-end output of the Hecate engine. They are stored under `reference-manual/` for workflow and regression testing only.
+
+This pack covers the five older experimental appliance/web reference hunts (`H-0030`, `H-0033`, `H-0038`, `H-0041`, `H-0042`) and 16 Sigma rules. For the 19-hunt curated/manually-corrected Windows/AD/M365/credentials/recovery Elastic reference pack, use the [Hecate Elastic Pilot 1.0 pre-release](https://github.com/Hecate-CTI/Hecate-Runner/releases/tag/elastic-pilot-v1.0). Open each hunt first to check its scope, assumptions and approval state. Use a private workspace and an authorized data source. No tenant coverage is implied.
 
 | Hunt | Required scope | First check |
 |---|---|---|
-| [H-0030](hunts/2026/Q4/H-0030.md) | GlobalProtect gateway inventory | Verify session cookie visibility. Treat cron changes as investigation leads only. |
-| [H-0033](hunts/2026/Q4/H-0033.md) | GPUStack service and proxy logs | Identify authorized writes and correlate service children with worker jobs. |
-| [H-0038](hunts/2026/Q4/H-0038.md) | Managed macOS process logs | Compare LaunchAgent registration with removal and unrelated plists. |
-| [H-0041](hunts/2026/Q4/H-0041.md) | Session Smart Conductor | Verify the minion ID field and registration route before using the query. |
-| [H-0042](hunts/2026/Q4/H-0042.md) | Drupal on PostgreSQL | Optional JSON:API lead. Compare raw and encoded filter values. |
+| [H-0030](reference-manual/hunts/2026/Q4/H-0030.md) | GlobalProtect gateway inventory | Verify session cookie visibility. Treat cron changes as investigation leads only. |
+| [H-0033](reference-manual/hunts/2026/Q4/H-0033.md) | GPUStack service and proxy logs | Identify authorized writes and correlate service children with worker jobs. |
+| [H-0038](reference-manual/hunts/2026/Q4/H-0038.md) | Managed macOS process logs | Compare LaunchAgent registration with removal and unrelated plists. |
+| [H-0041](reference-manual/hunts/2026/Q4/H-0041.md) | Session Smart Conductor | Verify the minion ID field and registration route before using the query. |
+| [H-0042](reference-manual/hunts/2026/Q4/H-0042.md) | Drupal on PostgreSQL | Optional JSON:API lead. Compare raw and encoded filter values. |
 
 ## Before use
 
