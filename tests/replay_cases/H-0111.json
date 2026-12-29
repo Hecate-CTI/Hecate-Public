@@ -1,0 +1,787 @@
+{
+  "schema": 1,
+  "hunt_id": "H-0111",
+  "rules": {
+    "rule.yml": {
+      "rule_sha256": "f33c63088b4780cd4b53600c75aa710cb1a6f365ac152ec29b690f136d0da338",
+      "source_reference": "https://attack.mitre.org/techniques/T1547/001/",
+      "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
+      "positive": [
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce",
+          "ObjectValueName": "Example",
+          "NewValue": "D:\\Users\\Example\\Downloads\\client.exe",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\SOFTWARE\\MICROSOFT\\WINDOWS\\CURRENTVERSION\\RUNONCE",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\USERS\\TEST USER\\DOWNLOADS\\SAMPLE.EXE\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        }
+      ],
+      "benign": [
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\USERS\\TEST USER\\DOWNLOADS\\SAMPLE.EXE",
+          "TargetImage": "C:\\WINDOWS\\SYSTEM32\\LSASS.EXE",
+          "GrantedAccess": "0X0010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\AppData\\Local\\Temp\\Support\\check.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x001F"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\Nested\\x.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1438"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1000"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x0000"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x20"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x200"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x10Z"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "16"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\other.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe.bak",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Tools\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Program Files\\EDR\\service.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads-archive\\tool.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 9999,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Example-Other",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Application",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Channel": "Microsoft-Windows-Sysmon/Operational",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Sysmon",
+          "EventID": 10,
+          "SourceImage": "C:\\Users\\Test User\\Downloads\\sample.exe",
+          "TargetImage": "C:\\Windows\\System32\\lsass.exe",
+          "GrantedAccess": "0x1010"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\backup.exe",
+          "AccessMask": "0x120089"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\USERS\\TEST USER\\APPDATA\\LOCAL\\GOOGLE\\CHROME\\USER DATA\\PROFILE 12\\LOGIN DATA",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0X000B"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Users\\Test User\\Downloads\\chrome.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x2"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x100"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x80"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x120088"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data-journal",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data.bak",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Profile x\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Other\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "-",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "Key",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 9999,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Example-Other",
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Application",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Channel": "Security",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4663,
+          "ObjectType": "File",
+          "ObjectName": "C:\\Users\\Test User\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Login Data",
+          "ProcessName": "C:\\Tools\\review.exe",
+          "AccessMask": "0x1"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Child",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\RunExtra",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\OldVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "-",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "C:\\Program Files\\Other\\tool.exe",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe.bak\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads-old\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Approved\\viewer.exe\" \"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 9999,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Example-Other",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Application",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\USER\\S-1-5-21-101-202-303-1110\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\Downloads\\sample.exe\"",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4702,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\AppData\\Local\\Temp\\tool.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\AppData\\Local\\Temp\\Vendor\\updater.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\USERS\\TEST USER\\DOWNLOADS\\SAMPLE.EXE"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "Description": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Tools\\Viewer.exe",
+          "Arguments": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4699,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4701,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe.txt"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Documents\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads2\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Program Files\\Tool\\update.exe",
+          "PreviousCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 9999,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Example-Other",
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Application",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Channel": "Security",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        },
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "EventID": 4698,
+          "TaskName": "Example",
+          "TaskExecCommand": "C:\\Users\\Test User\\Downloads\\sample.exe"
+        }
+      ],
+      "context_only": [
+        {
+          "Provider_Name": "Microsoft-Windows-Security-Auditing",
+          "Channel": "Security",
+          "EventID": 4657,
+          "ObjectName": "\\REGISTRY\\MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+          "ObjectValueName": "Example",
+          "NewValue": "\"C:\\Users\\Test User\\AppData\\Local\\Temp\\Vendor\\helper.exe\" /quiet",
+          "ProcessName": "C:\\Program Files\\Example\\writer.exe"
+        }
+      ]
+    }
+  }
+}

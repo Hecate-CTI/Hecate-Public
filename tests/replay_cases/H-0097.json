@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "hunt_id": "H-0097",
+  "rules": {
+    "rule.yml": {
+      "rule_sha256": "5e8d3e4ecc52548b86ec595a211f87ca779857967deeef7a29af9114e3241eb7",
+      "source_reference": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference",
+      "review_method": "Synthetic controls ported from pack validation. Envelope-only wrong-OS or wrong-event-type negatives are omitted where SigmaEvaluator inspects only detection fields. Independent tenant review pending.",
+      "positive": [
+        {
+          "ParentImage": "C:\\Lab\\WINWORD.exe",
+          "Image": "C:\\Lab\\wscript.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\excel.exe",
+          "Image": "C:\\Lab\\cmd.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\POWERPNT.exe",
+          "Image": "C:\\Lab\\pWsh.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\OneNote.exe",
+          "Image": "C:\\Lab\\powershell.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\MSACCESS.exe",
+          "Image": "C:\\Lab\\cscript.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\winword.exe",
+          "Image": "C:\\Lab\\wscript.exe",
+          "CommandLine": "wscript.exe C:\\Users\\Lab\\Downloads\\report.vbs"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\pwsh.exe",
+          "ParentImage": "C:\\Lab\\EXCEL.exe",
+          "CommandLine": "pwsh.exe -File C:\\Users\\Example\\Downloads\\review.ps1"
+        }
+      ],
+      "benign": [
+        {
+          "ParentImage": "C:\\Lab\\notwinword.exe",
+          "Image": "C:\\Lab\\cmd.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\winword.exe",
+          "Image": "C:\\Lab\\mycmd.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\cmd.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\excel.exe",
+          "Image": "C:\\Lab\\notepad.exe"
+        },
+        {
+          "Image": "C:\\Lab\\pwsh.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\winword.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\wscript.exe",
+          "Image": "C:\\Lab\\schtasks.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\powershell.exe",
+          "CommandLine": "powershell.exe -File C:\\Users\\Lab\\Downloads\\report.ps1"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\pwsh.exe",
+          "CommandLine": "pwsh.exe -FILE \"D:\\Users\\Lab Name\\AppData\\Local\\Temp\\review notes.PS1\""
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\cscript.exe",
+          "CommandLine": "cscript.exe C:\\Users\\Lab\\Downloads\\checks.vbs"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\wscript.exe",
+          "CommandLine": "\"C:\\Lab\\wscript.exe\" \"D:\\Users\\Lab Name\\AppData\\Local\\Temp\\work.JS\""
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\wscript.exe",
+          "CommandLine": "wscript.exe C:\\Users\\Lab\\Downloads\\Folder\\notes.wsf"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\powershell.exe",
+          "CommandLine": "powershell.exe -file C:\\Users\\Lab\\Downloads\\approved.ps1"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\notepad.exe",
+          "CommandLine": "notepad.exe C:\\Users\\Lab\\Downloads\\report.ps1"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\pwsh.exe",
+          "CommandLine": "pwsh.exe -File C:\\Managed\\notes.ps1"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\pwsh.exe",
+          "CommandLine": "pwsh.exe -File C:\\Users\\Lab\\Downloads\\notes.ps1.txt"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\pwsh.exe",
+          "CommandLine": "pwsh.exe -File C:\\Users\\Lab\\Downloads\\notes.ps1 -Example"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\pwsh.exe",
+          "CommandLine": "pwsh.exe -File C:\\Users\\Lab\\DownloadsOld\\example.ps1"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\wscript.exe",
+          "CommandLine": "wscript.exe C:\\Users\\Lab\\Downloads\\notes.ps1"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\powershell.exe"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\wscript.exe",
+          "CommandLine": "wscript.exe \"C:\\Users\\Lab\\Downloads\\file.txt\" \"C:\\Managed\\notes.vbs\""
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\pwsh.exe",
+          "CommandLine": "pwsh.exe -File C:\\Users\\Lab\\Projects\\Downloads\\notes.ps1"
+        },
+        {
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "Image": "C:\\Lab\\pwsh.exe",
+          "CommandLine": "pwsh.exe -File C:\\Users\\Lab\\Downloads\\notes.txt C:\\Managed\\notes.ps1"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\cmd.exe",
+          "ParentImage": "C:\\Lab\\old-excel.exe"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Lab\\WINWORD.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\review.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\pwsh.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "pwsh.exe -File C:\\Users\\Example\\Downloads\\notes.txt report.ps1"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\wscript.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "wscript.exe C:\\Users\\Example\\Downloads\\review.vbs"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\wscript.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "notwscript.exe C:\\Users\\Example\\Downloads\\review.vbs"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\pwsh.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "pwsh.exe -File \"C:\\Users\\Example\\Downloads\\report.ps1\" -Example"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\cscript.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "cscript.exe C:\\Other\\Users\\Example\\Downloads\\review.vbs"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\RUNDLL32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\example.DLL,Sample"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\regsvr32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility \"D:\\Users\\Test User\\AppData\\Local\\Temp\\Demo Files\\sample.dll\""
+        },
+        {
+          "Image": "C:\\Windows\\System32\\regsvr32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility \"C:\\Users\\Example\\Downloads\\Repair Kit\\component.dll\" "
+        },
+        {
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\helper.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\regsvr32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\helper.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\Rundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility \"d:\\users\\test user\\appdata\\local\\temp\\File.DLL\",Example"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\notepad.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\review.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\myrundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\review.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\regsvr32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Windows\\System32\\known.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\note.dll.bak"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\regsvr32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\DownloadsOld\\note.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility \"C:\\Users\\Example\\Downloads\\notes.txt\" \"C:\\Managed\\foo.dll\""
+        },
+        {
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Lab\\Work\\Downloads\\notes.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility helper.dll"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\regsvr32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\rundll32.exe",
+          "ParentImage": "C:\\Lab\\explorer.exe",
+          "CommandLine": "utility C:\\Users\\Example\\Downloads\\demo.dll"
+        },
+        {
+          "EventID": 5001,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5010,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5012,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5000,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5009,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5011,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5004,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5007,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5013,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 50010,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5001,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Example Security"
+        },
+        {
+          "EventID": 5010,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational"
+        },
+        {
+          "EventID": 5012,
+          "Channel": "System",
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5001,
+          "Provider_Name": "Microsoft-Windows-Windows Defender"
+        },
+        {
+          "EventID": 5012,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "microsoft-windows-windows defender"
+        },
+        {
+          "EventID": 5000,
+          "Channel": "Microsoft-Windows-Windows Defender/Operational",
+          "Provider_Name": "Example Security"
+        }
+      ],
+      "context_only": [
+        {
+          "ParentImage": "C:\\Lab\\excel.exe",
+          "Image": "C:\\Lab\\cmd.exe"
+        },
+        {
+          "Image": "C:\\Windows\\System32\\wscript.exe",
+          "ParentImage": "C:\\Lab\\msaccess.exe",
+          "CommandLine": "wscript.exe \"D:\\Users\\Test User\\AppData\\Local\\Temp\\review.vbs\""
+        }
+      ]
+    }
+  }
+}
