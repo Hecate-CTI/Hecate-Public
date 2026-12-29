@@ -1,6 +1,6 @@
 # Hecate experimental hunt pack
 
-This pack contains five hunts and 16 Sigma rules. Open the hunt first to check its scope, assumptions and approval state. Use a private workspace and an authorized data source. No tenant coverage is implied.
+This pack covers the five older experimental appliance/web hunts (`H-0030`, `H-0033`, `H-0038`, `H-0041`, `H-0042`) and 16 Sigma rules. For the 19-hunt Windows/AD/M365/credentials/recovery Elastic library, use the [Hecate Elastic Pilot 1.0 pre-release](https://github.com/Hecate-CTI/Hecate-Runner/releases/tag/elastic-pilot-v1.0). Open each hunt first to check its scope, assumptions and approval state. Use a private workspace and an authorized data source. No tenant coverage is implied.
 
 | Hunt | Required scope | First check |
 |---|---|---|
