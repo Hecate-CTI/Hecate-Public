@@ -6,8 +6,8 @@ detection coverage in your environment.
 
 ## Repository responsibilities
 
-[Core](https://github.com/Hecate-Org/Hecate-Core) supplies the engine and
-`hecate-agent`; [Runner](https://github.com/Hecate-Org/Hecate-Runner) supplies
+[Core](https://github.com/Hecate-CTI/Hecate-Core) supplies the engine and
+`hecate-agent`; [Runner](https://github.com/Hecate-CTI/Hecate-Runner) supplies
 orchestration, integrations, approvals and `hecate-runner`. Public supplies content.
 Use a private workspace seeded with reviewed catalog content for enterprise use.
 
@@ -28,9 +28,9 @@ Use Python 3.11.5+, Git, uv and Bash on Linux/macOS or WSL:
 ```bash
 mkdir hecate-dev
 cd hecate-dev
-git clone https://github.com/Hecate-Org/Hecate-Core.git
-git clone https://github.com/Hecate-Org/Hecate-Runner.git
-git clone https://github.com/Hecate-Org/Hecate-Public.git
+git clone https://github.com/Hecate-CTI/Hecate-Core.git
+git clone https://github.com/Hecate-CTI/Hecate-Runner.git
+git clone https://github.com/Hecate-CTI/Hecate-Public.git
 uv venv .venv
 source .venv/bin/activate
 uv pip install -e './Hecate-Core[all,dev]' -e './Hecate-Runner[dev]'
@@ -42,7 +42,7 @@ hecate-agent hunt list
 ```
 
 The demo uses a temporary workspace, needs no keys and adds no hunt to Public.
-For persistent shell setup, see [Runner onboarding](https://github.com/Hecate-Org/Hecate-Runner/blob/main/docs/ONBOARDING.md).
+For persistent shell setup, see [Runner onboarding](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/ONBOARDING.md).
 The organization `.github` repository is optional to clone.
 
 ## Select knowledge, credentials and output locations
@@ -86,8 +86,8 @@ tuning may use models.
 Generated hunts start in planning. Publication, deployment, execution and BAS have
 separate opt-ins. Exact public snapshots require privacy/redistribution review.
 Synthetic replay, local BAS matches, smoke checks, native search matches and
-correlated fired alerts remain distinct evidence. See [BAS boundaries](https://github.com/Hecate-Org/Hecate-Runner/blob/main/docs/BAS_AUTOMATION.md)
-and [release controls](https://github.com/Hecate-Org/Hecate-Runner/blob/main/docs/COMMUNITY_RELEASES.md).
+correlated fired alerts remain distinct evidence. See [BAS boundaries](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/BAS_AUTOMATION.md)
+and [release controls](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/COMMUNITY_RELEASES.md).
 
 ## Native query caveats before production deployment
 
