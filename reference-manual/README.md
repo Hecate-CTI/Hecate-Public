@@ -6,12 +6,6 @@
 > kept strictly for workflow testing and regression checks — **not** proof of
 > autonomous detection generation or production coverage.
 
-Start with [the Windows example](hunts/2026/Q4/H-0097.md) and
-[its query files](queries/H-0097/). To list the examples with Core,
-follow [Install and browse](../README.md#install-and-browse) from the
-repository root. Keep personal notes and operational changes in your own
-private workspace.
-
 - `hunts/2026/Q4/H-0030`, `H-0033`, `H-0038`, `H-0041`, `H-0042` — five older
   experimental appliance/web hunts (heavily hand-edited across review PRs).
 - `hunts/2026/Q4/H-0097`–`H-0108` — twelve packaged Windows, Active Directory,
