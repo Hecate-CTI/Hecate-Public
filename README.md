@@ -1,16 +1,23 @@
 # Hecate-Public
 
-> **Provenance notice:** Autonomous hunt-pack generation from previously unseen
-> threat reports (Hecate's product goal) is **still in active development**. No
-> autonomously engine-generated hunt packs have been released here yet — top-level
-> `hunts/` and `queries/` are intentionally empty.
->
-> Existing curated and/or manually corrected reference hunts live under
-> [`reference-manual/`](reference-manual/README.md) for supervised workflow testing
-> and regression checks only. A catalog entry or merged PR does not prove live
-> detection coverage in your environment.
+This is the public **reference library** for Hecate, an open-source
+threat hunting toolkit. Read the examples on GitHub or inspect them with
+the Core CLI. Runner is optional for browsing.
 
-## Start here
+**Where are the hunts?** The [21 reference hunts](reference-manual/README.md)
+are curated or manually corrected. Top-level `hunts/` and `queries/` are
+intentionally empty. No autonomously generated pack has been released here.
+These examples support supervised practice and regression checks. Verify
+coverage independently in your own environment.
+
+| I want to… | Start here |
+| --- | --- |
+| Read an example without installing anything | [H-0097](reference-manual/hunts/2026/Q4/H-0097.md) and [its queries](reference-manual/queries/H-0097/) |
+| Browse these records from a terminal | [Install and browse](#install-and-browse) |
+| Create a private hunt record | [Core getting started](https://github.com/Hecate-CTI/Hecate-Core/blob/main/docs/getting-started.md) |
+| Generate a review ZIP from a report | [Runner setup](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/ONBOARDING.md) and [offline tutorial](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/first-hunt/README.md) |
+
+## Reference collections
 
 - **Curated reference pack (pre-release, not engine-generated):**
   [Hecate Elastic Pilot 1.0](https://github.com/Hecate-CTI/Hecate-Runner/releases/tag/elastic-pilot-v1.0)
@@ -45,63 +52,68 @@ Use a private workspace seeded with reviewed catalog content for enterprise use.
 
 ## Install and browse
 
-Use Python 3.11.5+, Git, uv and Bash on Linux/macOS or WSL:
+Start with Git, [uv](https://docs.astral.sh/uv/getting-started/installation/)
+and Bash on Linux, macOS or WSL. Core requires Python 3.11.5 or later.
+The commands select Python 3.13 and install Core separately from this content.
+No API keys or SIEM access are needed.
 
 ```bash
 mkdir hecate-dev
 cd hecate-dev
 git clone https://github.com/Hecate-CTI/Hecate-Core.git
-git clone https://github.com/Hecate-CTI/Hecate-Runner.git
 git clone https://github.com/Hecate-CTI/Hecate-Public.git
-uv venv .venv
+cd Hecate-Core
+uv sync --locked --no-dev --python 3.13
 source .venv/bin/activate
-uv pip install -e './Hecate-Core[all,dev]' -e './Hecate-Runner[dev]'
-export HECATE_WORKSPACE="$PWD/Hecate-Public"
-export HECATE_BIN="$PWD/.venv/bin/hecate-agent"
-cd Hecate-Public
-hecate-runner demo
-hecate-agent hunt list
+cd ../Hecate-Public
 ```
 
-The demo uses a temporary workspace, needs no keys and adds no hunt to Public.
-For persistent shell setup, see [Runner onboarding](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/ONBOARDING.md).
-The organization `.github` repository is optional to clone.
+If you installed Runner with Core already, keep that environment active
+and enter the Public checkout. From `Hecate-Public` run these commands.
+
+```bash
+ref="$PWD/reference-manual"
+HECATE_WORKSPACE="$ref" hecate-agent hunt list
+HECATE_WORKSPACE="$ref" hecate-agent context --hunt H-0097 --format json
+```
+
+Expect 21 records and the context for a Windows process hunt. The
+workspace override applies only to the command on that line. If you see
+`No hunts found`, check `pwd` and `ls "$ref/hunts"`. The repository root
+selects the empty release area. To come back later, reactivate the same
+environment and repeat the two commands from this directory.
 
 ## Select knowledge, credentials and output locations
 
-Export `HECATE_WORKSPACE` before either CLI. Both use that workspace's `.env`;
-existing environment values win and a cwd `.env` can override workspace values.
-Installation creates no `.env` symlink or working API keys. Copy `.env.example`
-only when `.env` does not already exist, and configure only enabled features.
-Isolated systemd services ignore this file and read `/etc/hecate/*.env`; after
-rotating `TAVILY_API_KEY`, run Runner's `scripts/sync-tavily-to-services.sh`.
+For your own work, switch to a private directory outside all public
+checkouts. For example, in a fresh shell after activating Core or Runner,
 
-Complete `knowledge/environment.md` with verified sources, fields, coverage and
-retention. The public profile is an **unverified template**. Adapt
-`knowledge/hunting-knowledge.md` to local guidance; `HECATE_HUNTING_KNOWLEDGE=false`
-disables that optional guidance without removing evidence or execution gates.
+```bash
+export HECATE_WORKSPACE="$HOME/hecate-workspace"
+mkdir -p "$HECATE_WORKSPACE"
+cd "$HECATE_WORKSPACE"
+hecate-agent hunt list
+```
 
-Keep credentials, `.hecate/`, logs, private evidence and findings out of public
-commits. Point `HECATE_WORKSPACE` to your private workspace for live use; applications
-do not automatically merge it with Public.
+An empty directory starts with zero records. Hecate does not automatically
+import reference content. Use [Core onboarding](https://github.com/Hecate-CTI/Hecate-Core/blob/main/docs/ONBOARDING.md)
+for record creation and [Runner onboarding](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/ONBOARDING.md)
+for private workspace setup and optional integrations.
+
+Treat [environment.md](knowledge/environment.md) as an unverified template.
+Document confirmed sources, field mappings and retention in your private copy.
+Keep `.env`, runtime state, findings and reviewer details there. A working
+directory's `.env` may override workspace settings. The Public example uses
+mock backends. Runner requires explicit permission for mocks in isolated
+tests. Do not copy the template into an operational environment unchanged.
 
 ## Run reference hunts without generating new H files
 
-Point `HECATE_WORKSPACE` at `reference-manual/` (or a private copy of it) and use a reference hunt ID:
-
-```bash
-HECATE_WORKSPACE="$PWD/reference-manual" hecate-agent context --hunt H-0097 --format json
-HECATE_WORKSPACE="$PWD/reference-manual" hecate-agent hunt update H-0097 --status active
-HECATE_WORKSPACE="$PWD/reference-manual" hecate-runner sweep stage --hunt-id H-0097 --days 1
-HECATE_WORKSPACE="$PWD/reference-manual" hecate-runner sweep pending
-HECATE_WORKSPACE="$PWD/reference-manual" hecate-runner sweep approve "<SWEEP-ID>"
-```
-
-Keep `HECATE_RUNNER_QUERY_PROVIDER=mock` for practice and
-`HECATE_AUTO_HUNT_APPROVAL_REQUIRED=true` while verifying mappings. Continuous
-scheduling uses `HECATE_AUTO_HUNT_EXECUTION_ENABLED` and `hecate-runner sweep daemon`.
-CTI intake and new-hunt generation are separate; optional analysis, pivots and
-tuning may use models.
+Inspect the source, lifecycle status and queries before staging anything.
+For an authorized trial, import reviewed content into an isolated private
+workspace through your normal review process. Follow [Runner's sweep instructions](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/docs/ONBOARDING.md#existing-hunt-execution)
+only for an approved active hunt. Sweep approval can execute the query.
+Keep the original reference files unchanged.
 
 ## Publication and validation boundaries
 
@@ -113,8 +125,7 @@ and [release controls](https://github.com/Hecate-CTI/Hecate-Runner/blob/main/doc
 
 ## Native query caveats before production deployment
 
-All rules in `queries/` remain `status: experimental` until baselined and validated on
-production telemetry. Before enabling a native query in a customer SIEM:
+Treat the artifacts in `reference-manual/queries/` as experimental until you verify them against the intended telemetry. Before enabling a native query in a customer SIEM:
 
 - **Splunk (`.spl`):** Generated queries omit `index=` and `sourcetype=` scoping and use
   raw Sysmon/W3C field names (e.g. `Image`, `CommandLine`, `DestinationIp`, `Hashes`,
@@ -135,11 +146,13 @@ production telemetry. Before enabling a native query in a customer SIEM:
 
 ## Synthetic lab query checks
 
-From this workspace, run `../Hecate-Runner/.venv/bin/python scripts/synthetic_lab_check.py`
-to ingest isolated synthetic fixtures into `hecate_synthetic` and test the current
-Splunk queries for the five active hunts. The check needs the configured lab HEC
-and read credentials. It generates cases from the rule predicates, so a pass is a
-query and fixture compatibility check, not independent attack or alert validation.
+`scripts/synthetic_lab_check.py` is an integration check for a configured
+Splunk lab. It reads `queries/` relative to the current working directory
+and expects the five older reference hunts. The repository root no longer
+has those queries. Use a private copy of the reference workspace with the
+expected rule counts, lab HEC and read credentials. It writes synthetic events
+to `hecate_synthetic` and runs searches. Skip it for offline browsing.
+Its cases derive from rule predicates and cannot establish alert delivery.
 
 ## GitHub Actions deployment settings
 
@@ -159,17 +172,38 @@ redistributing imported content.
 
 ## Customer pack checks
 
-Use the matching Runner and Core revisions in sibling checkouts. The fixed selection in
-`scripts/customer_pack.py` excludes planning and retired material. Work in a private copy
-for testing and keep real telemetry, reviewer identities and credentials there.
+These maintainer checks compare saved artifacts byte for byte with a specific
+translator. Use the revisions selected by the [customer pack workflow](.github/workflows/customer-pack.yml)
+for the Public commit you are testing. Current Core and Runner branches can
+produce different translations. No pinned checkout is needed to browse.
+
+For example, to reproduce the dependency versions of [the successful check for
+Public 849724e](https://github.com/Hecate-CTI/Hecate-Public/actions/runs/52548213741),
+start in the Public checkout with Git and uv. This creates separate temporary
+checkouts and leaves your regular environment and workspace alone.
 
 ```bash
-export HECATE_WORKSPACE="$PWD"
-../Hecate-Runner/.venv/bin/hecate-agent hunt validate
-../Hecate-Runner/.venv/bin/python -m pytest -q tests
-../Hecate-Runner/.venv/bin/python scripts/customer_pack.py build ../candidate --preview
-../Hecate-Runner/.venv/bin/python scripts/customer_pack.py verify ../candidate --preview
+(
+  set -e
+  scratch="$(mktemp -d)"
+  git clone https://github.com/Hecate-CTI/Hecate-Core.git "$scratch/Hecate-Core"
+  git clone https://github.com/Hecate-CTI/Hecate-Runner.git "$scratch/Hecate-Runner"
+  git -C "$scratch/Hecate-Core" switch --detach 8b4b53639a4a0f26315a6bcdfeefce8483e54ceb
+  git -C "$scratch/Hecate-Runner" switch --detach 0988088325d8abc8aa375d64b0cff99b32edb441
+  uv sync --project "$scratch/Hecate-Runner" --frozen --dev --python 3.13
+  source "$scratch/Hecate-Runner/.venv/bin/activate"
+  export HECATE_WORKSPACE="$PWD"
+  HECATE_WORKSPACE="$PWD/reference-manual" hecate-agent hunt validate
+  python -m pytest -q tests
+  python scripts/customer_pack.py build "$scratch/candidate" --preview
+  python scripts/customer_pack.py verify "$scratch/candidate" --preview
+  echo "Temporary checkouts and preview in $scratch"
+)
 ```
+
+If you see `differs from current translation`, check the revisions in the
+workflow logs before changing any content. Keep the original artifacts
+intact while investigating differences.
 
 Preview is for review only. The package keeps the catalog's directory layout and copies
 the reviewed Markdown verbatim. Hunt metadata binds the exact Sigma and native file
