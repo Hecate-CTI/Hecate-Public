@@ -12,6 +12,21 @@ This pack covers the five older experimental appliance/web reference hunts (`H-0
 | [H-0041](reference-manual/hunts/2026/Q4/H-0041.md) | Session Smart Conductor | Verify the minion ID field and registration route before using the query. |
 | [H-0042](reference-manual/hunts/2026/Q4/H-0042.md) | Drupal on PostgreSQL | Optional JSON:API lead. Compare raw and encoded filter values. |
 
+## Translation assumptions
+
+The Splunk examples assume flat, case-preserving JSON fields for macOS
+events and W3C request fields for web traffic. The Elastic cookie search
+requires a custom mapping to `http.request.headers.cookie`. Confirm these
+fields on your own data. Synthetic examples cannot establish availability.
+The verifier uses separate field lists for each target. It omits optional
+formats where Core cannot map all required fields.
+
+The generated format tables and the files beside each Sigma rule identify
+what this revision includes. Older validation notes and platform guidance
+refer to earlier revisions. Recheck the current queries before approval.
+For reproducible offline checks, use the Core and Runner commits pinned in
+`.github/workflows/customer-pack.yml` at the same Public revision.
+
 ## Before use
 
 1. Check event categories, logging policy, clock, ingestion delay, asset scope and field population. Bound the time window and verify a known event.

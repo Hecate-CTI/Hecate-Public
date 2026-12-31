@@ -16,16 +16,17 @@ jobs:
         with:
           path: Hecate-Public
           persist-credentials: false
+      # Keep the translator and verifier revisions with the artifacts they reproduce.
       - uses: actions/checkout@v5
         with:
           repository: Hecate-CTI/Hecate-Core
-          ref: ${{ vars.HECATE_CORE_REF || 'main' }}
+          ref: 15ec0b9694a7312cfe44fb81110dfc79844fc32b
           path: Hecate-Core
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
           repository: Hecate-CTI/Hecate-Runner
-          ref: ${{ vars.HECATE_RUNNER_REF || 'main' }}
+          ref: 3e5364560eb757cfefdd106a27ae8e5d4b781336
           path: Hecate-Runner
           persist-credentials: false
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
@@ -36,6 +37,7 @@ jobs:
         run: |
           uv sync --project ../Hecate-Runner --dev --frozen --python 3.13
           ../Hecate-Runner/.venv/bin/hecate-agent hunt validate
+          HECATE_WORKSPACE="$PWD/reference-manual" ../Hecate-Runner/.venv/bin/hecate-agent hunt validate
           ../Hecate-Runner/.venv/bin/python -m pytest -q tests
           ../Hecate-Runner/.venv/bin/python scripts/customer_pack.py build "$RUNNER_TEMP/pack" --preview
           ../Hecate-Runner/.venv/bin/python scripts/customer_pack.py verify "$RUNNER_TEMP/pack" --preview

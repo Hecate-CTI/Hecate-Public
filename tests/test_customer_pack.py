@@ -137,3 +137,43 @@ def test_egress_requires_an_address_on_every_process_branch(hunt: str) -> None:
             {"previous": "203.0.113.4"},
         ):
             assert not evaluator.matches({**no_ip, "DestinationIp": invalid})
+
+
+def test_reference_fields_are_target_specific_and_bounded():
+    from hecate_agent.core.sigma_transpiler import SigmaTranspiler
+    from scripts.customer_pack import reference_translations
+
+    compiler = SigmaTranspiler()
+    fields = {"cs-cookie": "theme=dark", "cs-method": "GET"}
+    rule = {
+        "title": "Web request",
+        "logsource": {"category": "webserver"},
+        "detection": {"s": fields, "condition": "s"},
+    }
+    raw = yaml.safe_dump(rule)
+    assert not compiler.transpile(raw)["elastic_eql"].success
+    result = reference_translations(compiler, raw, [fields])
+    assert result["splunk_spl"].success
+    assert "http.request.headers.cookie" in result["elastic_eql"].query
+    assert not result["rapid7_leql"].success
+    assert not result["crowdstrike_cql"].success
+    partial = reference_translations(compiler, raw, [{"cs-method": "GET"}])
+    assert not partial["elastic_eql"].success
+    assert not partial["splunk_spl"].success
+    fields["unknown_attribute"] = "x"
+    result = reference_translations(compiler, yaml.safe_dump(rule), [fields])
+    assert not result["splunk_spl"].success
+    assert not result["elastic_eql"].success
+
+
+def test_changed_spl_fails_translation_check_independently_of_inventory(tmp_path):
+    from hecate_agent.core.sigma_transpiler import SigmaTranspiler
+    from scripts.customer_pack import check_rules
+
+    pack = tmp_path / "preview"
+    build(pack, preview=True)
+    hunt = HUNTS[0]
+    path = next((pack / "queries" / hunt).glob("*.spl"))
+    path.write_text(path.read_text() + "\n| head 1\n")
+    with pytest.raises(ValueError, match="differs from current translation"):
+        check_rules(pack, hunt, SigmaTranspiler())

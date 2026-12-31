@@ -1,1 +1,1 @@
-DestinationIp IN ("193.29.224.151", "77.221.152.34") OR (DestinationIp="138.124.118.69" DestinationPort=8133)
+(NOT (source="*Microsoft-Windows-Sysmon/Operational" OR source="Sysmon" OR source="*:Sysmon" OR source="Sysmon:*" OR sourcetype="*Microsoft-Windows-Sysmon/Operational" OR sourcetype="Sysmon" OR sourcetype="*:Sysmon" OR sourcetype="Sysmon:*") OR (EventCode=3 OR EventID=3)) AND (DestinationIp IN ("193.29.224.151", "77.221.152.34") OR (DestinationIp="138.124.118.69" DestinationPort=8133))
