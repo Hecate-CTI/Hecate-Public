@@ -12,7 +12,7 @@ import tempfile
 
 import yaml
 from hecate_agent.core.sigma_evaluator import SigmaEvaluator
-from hecate_agent.core.sigma_transpiler import SigmaTranspiler
+from hecate_agent.core.sigma_transpiler import SigmaTranspiler, TranspiledQuery
 from hecate_runner.deploy_safety import live_deploy_blockers, release_query_blockers
 from hecate_runner.lifecycle import parse_hunt_frontmatter
 from hecate_runner.source_review import source_review_blocker
@@ -64,6 +64,45 @@ def check_links(root: Path, path: Path, text: str) -> None:
         )
 
 
+# The reference lab ingests flat JSON into Splunk and uses a custom
+# Elastic header mapping. These are pack assumptions, never tenant defaults.
+_SPLUNK_LAB_FIELDS = frozenset(
+    {
+        "cs-method",
+        "cs-cookie",
+        "cs-uri-stem",
+        "cs-uri-query",
+        "CommandLine",
+        "Image",
+        "TargetFilename",
+        "QueryName",
+        "DestinationIp",
+        "DestinationPort",
+    }
+)
+
+
+def reference_translations(
+    compiler: SigmaTranspiler, raw: str, positive: list[dict]
+) -> dict[str, TranspiledQuery]:
+    """Constrain the lab declarations to fields exercised by positive controls."""
+    observed = {name for event in positive for name in event}
+    declarations = {
+        compiler.TARGET_SPLUNK: _SPLUNK_LAB_FIELDS & observed,
+        compiler.TARGET_ELASTIC: {"http.request.headers.cookie"}
+        if "cs-cookie" in observed
+        else set(),
+    }
+    results = {}
+    for target in compiler.SUPPORTED_TARGETS:
+        results.update(
+            compiler.transpile(
+                raw, targets=[target], native_fields=declarations.get(target, ())
+            )
+        )
+    return results
+
+
 def check_rules(root: Path, hunt_id: str, compiler: SigmaTranspiler) -> None:
     directory = root / "queries" / hunt_id
     rules = sorted(directory.glob("*.yml"))
@@ -98,7 +137,9 @@ def check_rules(root: Path, hunt_id: str, compiler: SigmaTranspiler) -> None:
                 rule["level"] == "low" and SigmaEvaluator(raw).matches(event),
                 f"{path.name} changed investigation scope",
             )
-        for result in compiler.transpile(raw).values():
+        for result in reference_translations(
+            compiler, raw, examples["positive"]
+        ).values():
             native = path.with_suffix(result.file_extension)
             if not result.success:
                 require(
