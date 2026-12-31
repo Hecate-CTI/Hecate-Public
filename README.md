@@ -177,19 +177,32 @@ translator. Use the revisions selected by the [customer pack workflow](.github/w
 for the Public commit you are testing. Current Core and Runner branches can
 produce different translations. No pinned checkout is needed to browse.
 
-For example, to reproduce the dependency versions of [the successful check for
-Public 849724e](https://github.com/Hecate-CTI/Hecate-Public/actions/runs/52548213741),
-start in the Public checkout with Git and uv. This creates separate temporary
-checkouts and leaves your regular environment and workspace alone.
+Start in the Public checkout with Git, Bash and uv. The commands below
+read the commit pins from this checkout's workflow and fetch those revisions
+into temporary directories. For the older workflow that uses repository
+variables, the fallback revisions reproduce [the check for Public
+849724e](https://github.com/Hecate-CTI/Hecate-Public/actions/runs/52548213741).
+For other historical versions, confirm the values in that run's logs.
 
 ```bash
 (
   set -e
   scratch="$(mktemp -d)"
-  git clone https://github.com/Hecate-CTI/Hecate-Core.git "$scratch/Hecate-Core"
-  git clone https://github.com/Hecate-CTI/Hecate-Runner.git "$scratch/Hecate-Runner"
-  git -C "$scratch/Hecate-Core" switch --detach 8b4b53639a4a0f26315a6bcdfeefce8483e54ceb
-  git -C "$scratch/Hecate-Runner" switch --detach 0988088325d8abc8aa375d64b0cff99b32edb441
+  checkout_pack_dependency() {
+    local repo="$1" ref
+    ref=$(awk -v repo="Hecate-CTI/$repo" '
+      $1 == "repository:" { selected = ($2 == repo) }
+      selected && $1 == "ref:" { print $2; exit }
+    ' .github/workflows/customer-pack.yml)
+    if [[ "$ref" == '${{' ]]; then ref="$2"; fi
+    [[ "$ref" =~ ^[a-f0-9]{40}$ ]] || return 1
+    echo "Checking $repo at $ref"
+    git init -q "$scratch/$repo"
+    git -C "$scratch/$repo" fetch --depth=1 "https://github.com/Hecate-CTI/$repo.git" "$ref"
+    git -C "$scratch/$repo" switch --detach FETCH_HEAD
+  }
+  checkout_pack_dependency Hecate-Core 8b4b53639a4a0f26315a6bcdfeefce8483e54ceb
+  checkout_pack_dependency Hecate-Runner 0988088325d8abc8aa375d64b0cff99b32edb441
   uv sync --project "$scratch/Hecate-Runner" --frozen --dev --python 3.13
   source "$scratch/Hecate-Runner/.venv/bin/activate"
   export HECATE_WORKSPACE="$PWD"
